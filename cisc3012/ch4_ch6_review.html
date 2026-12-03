@@ -1,0 +1,2354 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>CISC3012 人工智慧 Ch4–Ch6 考前精讀與中英對照手冊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-strong: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e6f0f3;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-soft: #fbeae8;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-soft: #e6f2ec;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+      --font-en-serif: 'Source Serif 4', serif;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Header & Section Bars */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      display: inline-flex;
+      align-items: center;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .dossier-pill--secondary {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .dossier-pill--amber {
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.04em;
+    }
+
+    /* Typography */
+    h1.title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.2;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    h3.subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0 0;
+      max-width: 65ch;
+      line-height: 1.55;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Hero & Navigation Strip */
+    .hero-panel {
+      padding-top: var(--space-sm);
+    }
+    .hero-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card--emphasis {
+      border-top: 3px solid var(--primary-container);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-en-serif);
+      font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+    .figure-desc {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Jump Nav & Readiness Bar */
+    .study-control-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-bottom: var(--card-border);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-chip:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .nav-chip .index-num {
+      font-family: var(--font-label);
+      color: var(--secondary);
+      font-size: 0.8rem;
+    }
+    .readiness-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .progress-track {
+      width: 140px;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .progress-text {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn--primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn--primary:hover {
+      background: var(--secondary);
+    }
+    .btn--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-strong);
+    }
+    .btn--secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .btn--active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn--sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Bilingual Dual-Column Layout */
+    .bilingual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .concept-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .concept-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .concept-title-zh {
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--on-surface);
+    }
+    .concept-title-en {
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .bilingual-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xs);
+    }
+    .en-line {
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      color: var(--secondary);
+      background: var(--secondary-soft);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      line-height: 1.5;
+    }
+    .zh-line {
+      font-size: 0.97rem;
+      color: var(--on-surface);
+      line-height: 1.6;
+    }
+    .math-inline {
+      font-family: var(--font-label);
+      background: var(--surface-container);
+      padding: 0.1rem 0.35rem;
+      border-radius: var(--badge-radius);
+      font-size: 0.9em;
+      color: var(--on-surface);
+    }
+
+    /* Aside / Exam Tip Box */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-lg);
+    }
+    .aside-box-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Exam Example & Template Cards */
+    .exam-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .exam-card--hot {
+      border-left-color: var(--primary-container);
+    }
+    .exam-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .exam-q-block {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+    }
+    .exam-q-en {
+      font-family: var(--font-en-serif);
+      font-weight: 600;
+      font-size: 1.08rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .exam-q-zh {
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+    }
+    .thinking-box {
+      border-left: 3px solid var(--outline-strong);
+      padding-left: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .thinking-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+    .template-box {
+      background: var(--secondary-soft);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .template-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-xs);
+    }
+    .template-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      letter-spacing: 0.05em;
+    }
+    .template-text {
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: var(--on-surface);
+    }
+    .kw {
+      font-weight: 700;
+      color: var(--secondary);
+      border-bottom: 1.5px dotted var(--secondary);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .recall-hidden .kw {
+      background: var(--secondary);
+      color: transparent;
+      border-radius: var(--badge-radius);
+      cursor: pointer;
+      user-select: none;
+    }
+    .recall-hidden .kw:hover,
+    .recall-hidden .kw:focus-visible,
+    .recall-hidden .kw.is-peeked {
+      background: var(--tertiary-soft);
+      color: var(--on-surface);
+    }
+    code {
+      font-family: var(--font-label);
+      font-size: 0.88em;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: 0.1rem 0.35rem;
+      border-radius: var(--badge-radius);
+    }
+
+    /* Checklist toggle inside exam cards */
+    .mastery-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-strong);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .mastery-toggle[aria-pressed="true"] {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    /* Interactive Labs */
+    .lab-container {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-strong);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+      container-type: inline-size;
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .lab-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .lab-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    @container (max-width: 720px) {
+      .lab-split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .svg-stage {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      min-height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      max-height: 330px;
+      display: block;
+    }
+    .state-log-panel {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .mono-readout {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      line-height: 1.5;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      margin-bottom: var(--space-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.94rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: 1.5px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .td-mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.86rem;
+    }
+
+    /* Ch6 Interactive Essay & Rule Explosion */
+    .scale-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .essay-part-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-strong);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .point-item {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .point-item:first-of-type {
+      border-top: none;
+      padding-top: 0;
+      margin-top: var(--space-sm);
+    }
+    .point-heading {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+    .index-badge {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--surface-container);
+      color: var(--secondary);
+      padding: 0.125rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+
+    /* CSP Region Buttons */
+    .csp-var-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .csp-var-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      cursor: pointer;
+      text-align: left;
+      min-height: 44px;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .csp-var-box.is-selected {
+      border: 2px solid var(--secondary);
+      background: var(--secondary-soft);
+    }
+    .csp-var-box.is-conflict {
+      border: 2px solid var(--error);
+      background: var(--error-soft);
+    }
+    .color-dot-row {
+      display: flex;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+    .domain-chip {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      padding: 0.1rem 0.35rem;
+      border-radius: var(--badge-radius);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+    }
+    .domain-chip.is-pruned {
+      text-decoration: line-through;
+      opacity: 0.4;
+    }
+
+    /* MCQ Quiz Section */
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .quiz-opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      text-align: left;
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-strong);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover {
+      background: var(--surface-container);
+    }
+    .quiz-opt-btn.is-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      font-size: 0.92rem;
+      display: none;
+    }
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+
+    /* Details / Collapsible for Ch3 quick bridge */
+    details.bridge-drawer {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.bridge-drawer summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--secondary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Footer */
+    footer.dossier-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .concept-card, .exam-card, .lab-container, .essay-part-card, .quiz-card {
+        padding: var(--space-md);
+      }
+      .study-control-strip {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- HEADER / DOSSIER OPENING -->
+    <header class="hero-panel">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">EXAM BRIEFING</span>
+          <span class="dossier-meta">CISC3012 ARTIFICIAL INTELLIGENCE · CH4–CH6 BILINGUAL STUDY GUIDE</span>
+        </div>
+        <span class="dossier-meta">中英雙語對照 · 考前精讀手冊</span>
+      </div>
+
+      <h1 class="title">CISC3012 期末高頻溫習手冊：從啟發式搜尋到一階邏輯</h1>
+      <p class="standfirst">
+        專為英文試卷設計的中英對照精讀指南：將 Ch4（Informed Search 與 A*）、Ch5（CSP 約束滿足問題）、以及極高機率佔 40% 的 Ch6（PL vs FOL 申論大題）拆解為「觀念直覺 + 模擬實驗 + 可直接背誦的英文答題模板」。
+      </p>
+
+      <div class="hero-summary-grid">
+        <div class="figure-card figure-card--emphasis">
+          <div class="figure-label">HIGH-PROBABILITY ESSAY</div>
+          <div class="figure-value">40% · 15 min</div>
+          <div class="figure-desc">Ch6 Logical Agent 大題（PL vs. FOL 差異 20% + 為何 FOL 更適合建構智慧代理 20%）</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">MCQ COVERAGE</div>
+          <div class="figure-value">Ch1 – Ch6</div>
+          <div class="figure-desc">選擇題橫跨全學期，文末提供 10 題實戰模擬與中英逐項解析</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">EXAM STRATEGY</div>
+          <div class="figure-value">2 + 10 + 3</div>
+          <div class="figure-desc">審題列關鍵詞 2 分鐘、套用英文模板作答 10 分鐘、檢查語法與術語 3 分鐘</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- NAVIGATION & STUDY PROGRESS -->
+    <nav class="study-control-strip" aria-label="章節導覽與複習進度">
+      <div class="nav-links">
+        <a class="nav-chip" href="#sec-ch4"><span class="index-num">01</span> Ch4 啟發式搜尋與 A*</a>
+        <a class="nav-chip" href="#sec-ch5"><span class="index-num">02</span> Ch5 CSP 約束滿足</a>
+        <a class="nav-chip" href="#sec-ch6"><span class="index-num">03</span> Ch6 PL vs FOL（40% 大題）</a>
+        <a class="nav-chip" href="#sec-mcq"><span class="index-num">04</span> Ch1–Ch6 MCQ 實戰</a>
+      </div>
+      <div class="readiness-box">
+        <div>
+          <div class="progress-text" id="progress-label">考點掌握進度：0 / 6</div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-bar"></div>
+          </div>
+        </div>
+        <button type="button" class="btn btn--secondary btn--sm" id="reset-progress-btn" onclick="handleResetProgress(this)">重置紀錄</button>
+      </div>
+    </nav>
+
+    <!-- CH3 -> CH4 BRIDGE (COLLAPSIBLE) -->
+    <details class="bridge-drawer">
+      <summary>
+        <span>先備銜接（給僅略懂 Ch1–Ch3 的同學）：從 Ch3 Uninformed Search 到 Ch4–Ch6 的一條主線</span>
+        <span class="dossier-meta">CLICK TO EXPAND</span>
+      </summary>
+      <div style="margin-top: var(--space-md);">
+        <p><strong>Ch3 做了什麼？</strong> Ch3 把問題形式化為「搜尋樹（Search Tree = States + Actions）」，包含四個組件：Initial state、Successor functions、Goal test、Path cost。當時使用的是<strong>無資訊搜尋（Uninformed Search）</strong>——例如 BFS（FIFO、層層找，空間易爆炸）、UCS（按 <span class="math-inline">g(n)</span> 最小成本）、DFS（LIFO、PROLOG 回溯用它，可能無限迴圈）、IDS（結合 BFS 完備性與 DFS 省記憶體）。</p>
+        <p><strong>為什麼還需要 Ch4、Ch5、Ch6？</strong></p>
+        <ul>
+          <li><strong>Ch4（Informed Search）</strong>：Ch3 的搜尋樹太大了！Ch4 加入「問題專屬線索（Heuristic <span class="math-inline">h(n)</span>）」來剪枝提速，代表算法是 <strong>A*</strong> 與 <strong>IDA*</strong>。</li>
+          <li><strong>Ch5（CSP）</strong>：Ch4 的線索（例如直線距離 <span class="math-inline">h_SLD</span>）換個問題就不能用。Ch5 把所有問題統一寫成「變數 + 值域 + 約束圖」，讓<strong>通用算法（Backtracking + MRV + FC）</strong>都能套用。</li>
+          <li><strong>Ch6（Logical Agents）</strong>：當環境需要推理未知狀態（如 Wumpus World 哪裡有陷阱），我們改用「知識庫（KB）+ 邏輯推理」。因為命題邏輯（PL）規則會爆炸，所以升級到一階邏輯（FOL）。</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 1: CHAPTER 4 -->
+    <!-- ============================================================ -->
+    <section id="sec-ch4">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SECTION 01</span>
+          <span class="dossier-meta">CHAPTER 4 · INFORMED (HEURISTIC) SEARCH</span>
+        </div>
+        <span class="dossier-meta">核心考點：A* · Admissibility · IDA*</span>
+      </div>
+
+      <h2 class="section-title">Ch4 啟發式搜尋：用線索縮減搜尋樹，並靠 Admissible 守住最佳解</h2>
+      <p class="standfirst">
+        無資訊搜尋（Uninformed Search）容易實作，但遇到龐大狀態空間時時間與空間都會爆炸。Ch4 的核心思想只有一句話：利用「問題專屬資訊（Problem-specific information）」估算距離目標還有多遠，優先擴展最有希望的節點。
+      </p>
+
+      <div class="bilingual-grid" style="margin-top: var(--space-lg);">
+        <article class="concept-card">
+          <div class="concept-header">
+            <span class="concept-title-zh">評估函數與最佳優先搜尋</span>
+            <span class="concept-title-en">Best-First Search &amp; f(n)</span>
+          </div>
+          <div class="bilingual-pair">
+            <div class="en-line">Within the queue, nodes are arranged in order according to their goodness, calculated by an evaluation function <strong>f(n)</strong>.</div>
+            <div class="zh-line">佇列中的節點不再死板地按先後或深度排序，而是依據評估函數 <span class="math-inline">f(n)</span> 計算出的「優劣程度（goodness）」排列，永遠先擴展 <span class="math-inline">f(n)</span> 最好的節點。</div>
+          </div>
+          <div class="bilingual-pair">
+            <div class="en-line"><strong>A* Search:</strong> f(n) = g(n) + h(n)</div>
+            <div class="zh-line"><span class="math-inline">g(n)</span> 是起點到目前節點 <span class="math-inline">n</span> 的<strong>實際已花費成本</strong>；<span class="math-inline">h(n)</span> 是從 <span class="math-inline">n</span> 到終點的<strong>啟發式預估成本（heuristic）</strong>。</div>
+          </div>
+        </article>
+
+        <article class="concept-card">
+          <div class="concept-header">
+            <span class="concept-title-zh">可採納啟發式（必考定義）</span>
+            <span class="concept-title-en">Admissible Heuristic h(n)</span>
+          </div>
+          <div class="bilingual-pair">
+            <div class="en-line">h(n) is <strong>admissible</strong> if it <strong>never overestimates</strong> the cost from n to reach the goal (i.e., 0 &le; h(n) &le; h*(n)).</div>
+            <div class="zh-line"><strong>永不高估</strong>從節點 <span class="math-inline">n</span> 到達目標的真實成本。例如地圖尋路中的直線距離 <span class="math-inline">h_SLD</span>（Straight Line Distance），因為兩點間直線最短，永遠小於或等於實際公路里程，所以必定 admissible。</div>
+          </div>
+          <div class="bilingual-pair">
+            <div class="en-line">Why can we underestimate, but never overestimate?</div>
+            <div class="zh-line">若高估了真實路徑的成本，A* 會誤以為最佳路線很貴而跳過它，導致找不到 Optimal Solution；低估則只會多看幾個節點，仍能保證找到最佳解。</div>
+          </div>
+        </article>
+
+        <article class="concept-card">
+          <div class="concept-header">
+            <span class="concept-title-zh">記憶體受限與 IDA* 搜尋</span>
+            <span class="concept-title-en">Memory-Bounded &amp; IDA*</span>
+          </div>
+          <div class="bilingual-pair">
+            <div class="en-line">Memory is even more important than time: a solution can still be found given a long time, but <strong>cannot be found</strong> if not enough memory is available.</div>
+            <div class="zh-line">在搜尋問題中，「記憶體限制」比「時間限制」更致命。時間不夠只是算比較久，記憶體滿了程式會直接當掉、完全找不到解。</div>
+          </div>
+          <div class="bilingual-pair">
+            <div class="en-line"><strong>IDA* = Iterative Deepening (ID) + A*</strong>. It uses <strong>f-cost (g+h)</strong> for cutoff rather than depth d or cost p.</div>
+            <div class="zh-line">IDA* 把「迭代深化」省記憶體的優點與 A* 結合，因此既完備（Complete）又最佳（Optimal），差別在於每輪截斷門檻改用 <span class="math-inline">f = g + h</span>。</div>
+          </div>
+        </article>
+      </div>
+
+      <!-- INTERACTIVE LAB 1: A* vs GREEDY STEPPER -->
+      <div class="lab-container" aria-labelledby="lab-astar-title">
+        <div class="lab-header">
+          <div>
+            <span class="dossier-pill dossier-pill--secondary">INTERACTIVE LAB 01</span>
+            <h3 class="subhead" id="lab-astar-title" style="margin-top: var(--space-xs); margin-bottom: 0;">A* Search 演算法單步視覺化：為什麼不能只看 h(n)？</h3>
+            <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin: var(--space-xs) 0 0 0;">
+              起點 <strong>S</strong> 要走到終點 <strong>G</strong>。比較 <strong>A*（f = g + h）</strong> 與 <strong>Greedy（只看 h）</strong> 的出隊順序，親自看一遍為何 Greedy 會被低估的捷徑騙走、而 A* 能找到總成本最小的最佳路徑（S &rarr; B &rarr; G = 7）。
+            </p>
+          </div>
+        </div>
+
+        <div class="lab-controls">
+          <div class="control-group">
+            <span class="control-label">選擇策略 STRATEGY</span>
+            <div style="display: flex; gap: var(--space-xs); flex-wrap: wrap;">
+              <button type="button" class="btn btn--secondary btn--sm btn--active" id="mode-astar-btn" onclick="setSearchMode('astar')">A* (f = g + h)</button>
+              <button type="button" class="btn btn--secondary btn--sm" id="mode-greedy-btn" onclick="setSearchMode('greedy')">Greedy (f = h)</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <span class="control-label">單步執行 STEP CONTROL</span>
+            <div style="display: flex; gap: var(--space-xs); flex-wrap: wrap;">
+              <button type="button" class="btn btn--primary btn--sm" id="astar-next-btn" onclick="stepAstar()">下一步 Expand</button>
+              <button type="button" class="btn btn--secondary btn--sm" onclick="resetAstar()">重置 Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-split">
+          <div class="svg-stage">
+            <svg viewBox="0 0 460 270" role="img" aria-label="A* 搜尋樹狀態圖">
+              <defs>
+                <marker id="arrow-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--outline-strong)" />
+                </marker>
+              </defs>
+              <!-- Edges -->
+              <line x1="70" y1="135" x2="185" y2="65" stroke="var(--outline-strong)" stroke-width="2" marker-end="url(#arrow-head)" id="edge-S-A" />
+              <text x="115" y="88" font-family="var(--font-label)" font-size="12" fill="var(--on-surface-variant)">cost 2</text>
+
+              <line x1="70" y1="135" x2="185" y2="205" stroke="var(--outline-strong)" stroke-width="2" marker-end="url(#arrow-head)" id="edge-S-B" />
+              <text x="115" y="190" font-family="var(--font-label)" font-size="12" fill="var(--on-surface-variant)">cost 4</text>
+
+              <line x1="215" y1="65" x2="360" y2="125" stroke="var(--outline-strong)" stroke-width="2" marker-end="url(#arrow-head)" id="edge-A-G" />
+              <text x="275" y="80" font-family="var(--font-label)" font-size="12" fill="var(--on-surface-variant)">cost 8</text>
+
+              <line x1="215" y1="205" x2="360" y2="145" stroke="var(--outline-strong)" stroke-width="2" marker-end="url(#arrow-head)" id="edge-B-G" />
+              <text x="275" y="195" font-family="var(--font-label)" font-size="12" fill="var(--on-surface-variant)">cost 3</text>
+
+              <!-- Nodes -->
+              <g id="node-S">
+                <circle cx="55" cy="135" r="24" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+                <text x="55" y="139" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="15" fill="var(--on-surface)">S</text>
+                <text x="55" y="176" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">h = 6</text>
+              </g>
+
+              <g id="node-A">
+                <circle cx="205" cy="60" r="24" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+                <text x="205" y="64" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="15" fill="var(--on-surface)">A</text>
+                <text x="205" y="25" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">h = 2 (看似超近!)</text>
+              </g>
+
+              <g id="node-B">
+                <circle cx="205" cy="210" r="24" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+                <text x="205" y="214" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="15" fill="var(--on-surface)">B</text>
+                <text x="205" y="252" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">h = 3</text>
+              </g>
+
+              <g id="node-G">
+                <circle cx="385" cy="135" r="26" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+                <text x="385" y="139" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="15" fill="var(--on-primary-container)">G</text>
+                <text x="385" y="178" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)">Goal (h = 0)</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="state-log-panel">
+            <div class="control-label">步驟解說 STEP EXPLANATION</div>
+            <div class="mono-readout" id="astar-status">點擊「下一步 Expand」，開始從起點 S 擴展。</div>
+            <div class="control-label">優先佇列 FRINGE (SORTED BY f)</div>
+            <div class="mono-readout" id="astar-fringe">[ S (f=6) ]</div>
+            <div class="control-label">已擴展 CLOSED LIST</div>
+            <div class="mono-readout" id="astar-closed">[ 空 ]</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXAM EXAMPLES FOR CH4 -->
+      <article class="exam-card" id="ex-4-1">
+        <div class="exam-card-head">
+          <div style="display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+            <span class="dossier-pill">例題 4.1</span>
+            <span class="dossier-pill dossier-pill--amber">常考定義</span>
+            <strong>A* Search 與 Admissible Heuristic</strong>
+          </div>
+          <button type="button" class="mastery-toggle" data-mastery-id="ex41" aria-pressed="false" onclick="toggleMastery('ex41', this)">
+            <span>標記為已背熟</span>
+          </button>
+        </div>
+
+        <div class="exam-q-block">
+          <div class="exam-q-en">Question: Explain how A* search works and what is meant by an admissible heuristic. Why must h(n) never overestimate the true cost?</div>
+          <div class="exam-q-zh">中文題意：請解釋 A* 搜尋如何運作、何謂可採納啟發式（admissible heuristic），以及為何 h(n) 絕不能高估真實成本？</div>
+        </div>
+
+        <div class="thinking-box">
+          <div class="thinking-label">解題思路 THINKING PATH</div>
+          <p style="margin-bottom: 0;">先寫公式 <span class="math-inline">f(n) = g(n) + h(n)</span>，分別定義 <span class="math-inline">g(n)</span> 與 <span class="math-inline">h(n)</span>；接著定義 <strong>admissible</strong>（永不高估），舉例 <span class="math-inline">h_SLD</span>（直線距離）；最後補上一句：若高估就會錯失最佳解，低估才能確保 A* 完備且最佳。</p>
+        </div>
+
+        <div class="template-box" id="tpl-4-1">
+          <div class="template-header">
+            <span class="template-title">ENGLISH ANSWER TEMPLATE · 可直接背誦模板</span>
+            <button type="button" class="btn btn--secondary btn--sm" onclick="toggleRecall('tpl-4-1', this)">開啟遮罩背誦</button>
+          </div>
+          <div class="template-text">
+            A* search is a <span class="kw">best-first search</span> that evaluates nodes using <span class="kw">f(n) = g(n) + h(n)</span>, where <span class="kw">g(n)</span> is the actual path cost from the initial state to node n, and <span class="kw">h(n)</span> is the heuristic estimated cost from node n to the goal.<br><br>
+            A heuristic h(n) is <span class="kw">admissible</span> if it <span class="kw">never overestimates</span> the true cost to reach the goal from n (for example, straight-line distance <span class="kw">hSLD</span>). If h(n) overestimates the cost, A* may mistake an optimal path as too expensive and prune it, losing <span class="kw">optimality</span>. With an admissible heuristic, A* is both <span class="kw">complete and optimal</span>.
+          </div>
+        </div>
+      </article>
+
+      <article class="exam-card" id="ex-4-2">
+        <div class="exam-card-head">
+          <div style="display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+            <span class="dossier-pill">例題 4.2</span>
+            <span class="dossier-pill dossier-pill--secondary">概念辨析</span>
+            <strong>Memory-Bounded Search 與 IDA*</strong>
+          </div>
+          <button type="button" class="mastery-toggle" data-mastery-id="ex42" aria-pressed="false" onclick="toggleMastery('ex42', this)">
+            <span>標記為已背熟</span>
+          </button>
+        </div>
+
+        <div class="exam-q-block">
+          <div class="exam-q-en">Question: Why is memory constraint often more critical than time constraint in search? How does IDA* solve this issue?</div>
+          <div class="exam-q-zh">中文題意：為何在搜尋演算法中記憶體限制往往比時間限制更關鍵？IDA* 如何解決這個問題？</div>
+        </div>
+
+        <div class="thinking-box">
+          <div class="thinking-label">解題思路 THINKING PATH</div>
+          <p style="margin-bottom: 0;">兩段式作答：(1) 沒時間還能等出結果，沒記憶體直接找不到解；(2) 點出公式 <strong>IDA* = ID + A*</strong>，並強調它用 <strong>f-cost (<span class="math-inline">g+h</span>)</strong> 當作截斷門檻（cutoff），而非深度 <span class="math-inline">d</span> 或路徑成本 <span class="math-inline">p</span>。</p>
+        </div>
+
+        <div class="template-box" id="tpl-4-2">
+          <div class="template-header">
+            <span class="template-title">ENGLISH ANSWER TEMPLATE · 可直接背誦模板</span>
+            <button type="button" class="btn btn--secondary btn--sm" onclick="toggleRecall('tpl-4-2', this)">開啟遮罩背誦</button>
+          </div>
+          <div class="template-text">
+            Memory is more critical than time because a solution can still be found even if a long time is needed, whereas <span class="kw">no solution can be found</span> if insufficient memory is available.<br><br>
+            <span class="kw">IDA* (Iterative Deepening A*)</span> combines <span class="kw">Iterative Deepening (ID)</span> with <span class="kw">A*</span>. ID effectively reduces memory requirements, while A* preserves <span class="kw">completeness and optimality</span>. Unlike standard ID, IDA* uses the <span class="kw">f-cost (g + h)</span> as the cutoff rather than depth d or path cost p.
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 2: CHAPTER 5 -->
+    <!-- ============================================================ -->
+    <section id="sec-ch5">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SECTION 02</span>
+          <span class="dossier-meta">CHAPTER 5 · CONSTRAINT SATISFACTION PROBLEM (CSP)</span>
+        </div>
+        <span class="dossier-meta">核心考點：標準圖表示 · 約束類型 · MRV / FC / Min-Conflicts</span>
+      </div>
+
+      <h2 class="section-title">Ch5 約束滿足問題：把萬物化為標準圖，讓通用演算法解更大難題</h2>
+      <p class="standfirst">
+        前幾章的演算法高度依賴「問題專屬」的啟發式（例如 hSLD 只能用在地圖上）。CSP 透過一套標準、結構化的表示法——變數（N）、值域（D）與約束（A）——讓通用的回溯搜尋與啟發式可以跨問題使用，解決比 Ch3–Ch4 大得多的問題。
+      </p>
+
+      <div class="bilingual-grid" style="margin-top: var(--space-lg);">
+        <article class="concept-card">
+          <div class="concept-header">
+            <span class="concept-title-zh">約束圖與標準表示法</span>
+            <span class="concept-title-en">Constraint Graph (N, A)</span>
+          </div>
+          <div class="bilingual-pair">
+            <div class="en-line">A binary CSP is represented as a <strong>Constraint Graph (N, A)</strong>, where <strong>N</strong> = set of variables (nodes) and <strong>A</strong> = set of constraints (arcs).</div>
+            <div class="zh-line">所有狀態都是「一組變數及其賦值」，例如地圖著色：<span class="math-inline">{WA = red, NT = green, ...}</span>。後繼函數與目標測試都能寫成完全通用的程式碼。</div>
+          </div>
+          <div class="bilingual-pair">
+            <div class="en-line">Why is <strong>DFS</strong> popular in CSPs? Every solution appears at fixed depth n for n variables, so DFS becomes <strong>complete</strong>.</div>
+            <div class="zh-line">CSP 每次只選一個未賦值變數填值，搜尋樹深度最多就是變數總數 <span class="math-inline">n</span>，不會陷入無限深度的迴圈，因此 DFS 在 CSP 中變成完備的（complete）。</div>
+          </div>
+        </article>
+
+        <article class="concept-card">
+          <div class="concept-header">
+            <span class="concept-title-zh">三種約束類型與預處理</span>
+            <span class="concept-title-en">Unary · Binary · Higher-Order</span>
+          </div>
+          <div class="bilingual-pair">
+            <div class="en-line"><strong>Unary</strong> (single variable, e.g., SA &ne; green): can be <strong>preprocessed</strong> by deleting the value from its domain.</div>
+            <div class="zh-line"><strong>一元約束</strong>只牽涉單一變數，可在搜尋前直接「預處理（preprocess）」把違規值從值域刪掉（<span class="math-inline">D_SA = {red, blue}</span>），直接縮減 <span class="math-inline">O(d^n)</span> 空間。</div>
+          </div>
+          <div class="bilingual-pair">
+            <div class="en-line"><strong>Binary</strong> (2 variables, e.g., SA &ne; NSW) uses a graph. <strong>Higher-order</strong> (&ge;3 variables, e.g., Cryptarithmetic Alldiff) requires a <strong>hypergraph</strong>.</div>
+            <div class="zh-line"><strong>高階約束</strong>（如數字謎題 <span class="math-inline">TWO+TWO=FOUR</span> 的 <span class="math-inline">734+734=1468</span>）牽涉三個以上變數，需用超圖（hypergraph）或拆成多個二元約束。</div>
+          </div>
+        </article>
+
+        <article class="concept-card">
+          <div class="concept-header">
+            <span class="concept-title-zh">加速回溯的三大通用啟發式</span>
+            <span class="concept-title-en">MRV · FC · Min-Conflicts</span>
+          </div>
+          <div class="bilingual-pair">
+            <div class="en-line"><strong>MRV (Minimum Remaining Values):</strong> Choose the variable with the fewest legal values left ("fail-first").</div>
+            <div class="zh-line">回答「<strong>下一個該選哪個變數？</strong>」挑選合法選擇最少的變數先填，盡早發現死胡同、早點回溯剪枝。</div>
+          </div>
+          <div class="bilingual-pair">
+            <div class="en-line"><strong>FC (Forward Checking):</strong> When X is assigned, delete inconsistent values from unassigned neighbors' domains.</div>
+            <div class="zh-line">回答「<strong>如何提早偵測失敗？</strong>」每填好一個變數，立刻檢查相鄰未填變數的值域，刪掉衝突值；只要有人變空集合就立刻回溯。</div>
+          </div>
+          <div class="bilingual-pair">
+            <div class="en-line"><strong>Min-Conflicts:</strong> Choose the value that violates the fewest constraints with other variables.</div>
+            <div class="zh-line">回答「<strong>該賦予／修改成哪個值？</strong>」優先選擇造成衝突次數最少的值。</div>
+          </div>
+        </article>
+      </div>
+
+      <!-- INTERACTIVE LAB 2: AUSTRALIA MAP COLORING CSP -->
+      <div class="lab-container" aria-labelledby="lab-csp-title">
+        <div class="lab-header">
+          <div>
+            <span class="dossier-pill dossier-pill--secondary">INTERACTIVE LAB 02</span>
+            <h3 class="subhead" id="lab-csp-title" style="margin-top: var(--space-xs); margin-bottom: 0;">澳洲地圖著色 CSP 模擬器：親手體驗一元預處理、MRV 與 Forward Checking</h3>
+            <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin: var(--space-xs) 0 0 0;">
+              點選下方的區域卡片（或開關右方的約束選項），為澳洲七個州塗上紅、綠、藍三色，使相鄰區域不同色。觀察當啟用 <strong>Unary Preprocessing</strong> 與 <strong>Forward Checking</strong> 時，各州值域如何自動縮減！
+            </p>
+          </div>
+        </div>
+
+        <div class="lab-controls">
+          <div class="control-group">
+            <span class="control-label">CSP 加速選項 OPTIONS</span>
+            <div style="display: flex; gap: var(--space-xs); flex-wrap: wrap;">
+              <button type="button" class="btn btn--secondary btn--sm" id="btn-unary" onclick="toggleUnaryPreprocess()">一元預處理：SA ≠ green (關)</button>
+              <button type="button" class="btn btn--secondary btn--sm btn--active" id="btn-fc" onclick="toggleForwardCheck()">Forward Checking (開)</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <span class="control-label">自動推進 SOLVER</span>
+            <div style="display: flex; gap: var(--space-xs); flex-wrap: wrap;">
+              <button type="button" class="btn btn--primary btn--sm" onclick="stepCspMrv()">MRV 下一步</button>
+              <button type="button" class="btn btn--secondary btn--sm" onclick="resetCsp()">重置地圖</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-split">
+          <div class="svg-stage">
+            <svg viewBox="0 0 460 280" role="img" aria-label="澳洲地圖約束圖 (Constraint Graph)">
+              <!-- Constraint Arcs (Edges) -->
+              <line x1="85" y1="130" x2="175" y2="80" stroke="var(--outline-strong)" stroke-width="2" /> <!-- WA-NT -->
+              <line x1="85" y1="130" x2="185" y2="175" stroke="var(--outline-strong)" stroke-width="2" /> <!-- WA-SA -->
+              <line x1="175" y1="80" x2="185" y2="175" stroke="var(--outline-strong)" stroke-width="2" /> <!-- NT-SA -->
+              <line x1="175" y1="80" x2="295" y2="90" stroke="var(--outline-strong)" stroke-width="2" /> <!-- NT-Q -->
+              <line x1="185" y1="175" x2="295" y2="90" stroke="var(--outline-strong)" stroke-width="2" /> <!-- SA-Q -->
+              <line x1="185" y1="175" x2="325" y2="170" stroke="var(--outline-strong)" stroke-width="2" /> <!-- SA-NSW -->
+              <line x1="185" y1="175" x2="290" y2="230" stroke="var(--outline-strong)" stroke-width="2" /> <!-- SA-V -->
+              <line x1="295" y1="90" x2="325" y2="170" stroke="var(--outline-strong)" stroke-width="2" /> <!-- Q-NSW -->
+              <line x1="325" y1="170" x2="290" y2="230" stroke="var(--outline-strong)" stroke-width="2" /> <!-- NSW-V -->
+
+              <!-- Nodes -->
+              <g onclick="selectCspVar('WA')" style="cursor: pointer;">
+                <circle id="svg-csp-WA" cx="85" cy="130" r="24" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+                <text x="85" y="135" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="13" fill="var(--on-surface)" id="svg-txt-WA">WA</text>
+              </g>
+              <g onclick="selectCspVar('NT')" style="cursor: pointer;">
+                <circle id="svg-csp-NT" cx="175" cy="80" r="24" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+                <text x="175" y="85" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="13" fill="var(--on-surface)" id="svg-txt-NT">NT</text>
+              </g>
+              <g onclick="selectCspVar('SA')" style="cursor: pointer;">
+                <circle id="svg-csp-SA" cx="185" cy="175" r="26" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+                <text x="185" y="180" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="13" fill="var(--on-surface)" id="svg-txt-SA">SA</text>
+              </g>
+              <g onclick="selectCspVar('Q')" style="cursor: pointer;">
+                <circle id="svg-csp-Q" cx="295" cy="90" r="24" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+                <text x="295" y="95" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="13" fill="var(--on-surface)" id="svg-txt-Q">Q</text>
+              </g>
+              <g onclick="selectCspVar('NSW')" style="cursor: pointer;">
+                <circle id="svg-csp-NSW" cx="325" cy="170" r="24" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+                <text x="325" y="175" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="13" fill="var(--on-surface)" id="svg-txt-NSW">NSW</text>
+              </g>
+              <g onclick="selectCspVar('V')" style="cursor: pointer;">
+                <circle id="svg-csp-V" cx="290" cy="230" r="22" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+                <text x="290" y="235" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="13" fill="var(--on-surface)" id="svg-txt-V">V</text>
+              </g>
+              <g onclick="selectCspVar('T')" style="cursor: pointer;">
+                <circle id="svg-csp-T" cx="395" cy="235" r="20" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+                <text x="395" y="240" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="13" fill="var(--on-surface)" id="svg-txt-T">T</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="state-log-panel">
+            <div class="control-label">目前選取變數與賦值 ASSIGN COLOR</div>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs);">
+              <span class="mono-readout" id="csp-selected-label" style="min-width: 96px;">選中：SA</span>
+              <button type="button" class="btn btn--secondary btn--sm" onclick="assignCspColor('red')">Red</button>
+              <button type="button" class="btn btn--secondary btn--sm" onclick="assignCspColor('green')">Green</button>
+              <button type="button" class="btn btn--secondary btn--sm" onclick="assignCspColor('blue')">Blue</button>
+              <button type="button" class="btn btn--secondary btn--sm" onclick="assignCspColor(null)">清除</button>
+            </div>
+            <div class="control-label">各州剩餘值域 REMAINING DOMAINS (MRV 依據)</div>
+            <div class="csp-var-grid" id="csp-domain-list"></div>
+            <div class="mono-readout" id="csp-message">提示：SA 與 5 個州相鄰，是約束最多的核心節點。試著先開啟一元預處理或點擊「MRV 下一步」。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXAM EXAMPLES FOR CH5 -->
+      <article class="exam-card" id="ex-5-1">
+        <div class="exam-card-head">
+          <div style="display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+            <span class="dossier-pill">例題 5.1</span>
+            <span class="dossier-pill dossier-pill--amber">常考</span>
+            <strong>CSP 形式化、標準圖與為何 DFS 是完備的</strong>
+          </div>
+          <button type="button" class="mastery-toggle" data-mastery-id="ex51" aria-pressed="false" onclick="toggleMastery('ex51', this)">
+            <span>標記為已背熟</span>
+          </button>
+        </div>
+
+        <div class="exam-q-block">
+          <div class="exam-q-en">Question: Why is CSP proposed compared to previous search chapters? What are the components of incremental CSP formulation, and why is DFS popular in CSPs?</div>
+          <div class="exam-q-zh">中文題意：相較前幾章的搜尋方法，為何要提出 CSP？增量式 CSP 的四個要素為何？為什麼 DFS 在 CSP 中很受歡迎？</div>
+        </div>
+
+        <div class="thinking-box">
+          <div class="thinking-label">解題思路 THINKING PATH</div>
+          <p style="margin-bottom: 0;">三大重點：(1) <strong>Generality（通用性）</strong>：以前 <span class="math-inline">h_SLD</span> 只能用特定問題，CSP 提供標準表示 <span class="math-inline">(N, A)</span> 讓通用演算法工作；(2) Incremental 四要素：空賦值 <span class="math-inline">{}</span>、選一變數賦無衝突值、全部賦值即目標、每步成本常數；(3) <strong>Depth n</strong>：解必在固定深度 <span class="math-inline">n</span>，故 DFS 不會無限迴圈而成為 Complete。</p>
+        </div>
+
+        <div class="template-box" id="tpl-5-1">
+          <div class="template-header">
+            <span class="template-title">ENGLISH ANSWER TEMPLATE · 可直接背誦模板</span>
+            <button type="button" class="btn btn--secondary btn--sm" onclick="toggleRecall('tpl-5-1', this)">開啟遮罩背誦</button>
+          </div>
+          <div class="template-text">
+            Previous search algorithms rely on <span class="kw">problem-specific</span> representations and heuristics (such as hSLD) that cannot be applied to other problems. CSP provides a <span class="kw">standard, structured representation</span> as a constraint graph (N, A), allowing <span class="kw">general-purpose algorithms</span> and heuristics to solve much larger problems.<br><br>
+            In incremental formulation, the initial state is the <span class="kw">empty assignment {}</span>, the successor function assigns a legal value to one unassigned variable, the goal test checks if the assignment is <span class="kw">complete</span>, and the path cost is constant per step. Because every solution appears at fixed <span class="kw">depth n</span> for n variables, the search extends only to depth n, making <span class="kw">DFS complete</span> and widely used in CSPs.
+          </div>
+        </div>
+      </article>
+
+      <article class="exam-card" id="ex-5-2">
+        <div class="exam-card-head">
+          <div style="display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+            <span class="dossier-pill">例題 5.2</span>
+            <span class="dossier-pill dossier-pill--secondary">核心比較</span>
+            <strong>Backtracking 啟發式（MRV、FC、Min-Conflicts）與約束分類</strong>
+          </div>
+          <button type="button" class="mastery-toggle" data-mastery-id="ex52" aria-pressed="false" onclick="toggleMastery('ex52', this)">
+            <span>標記為已背熟</span>
+          </button>
+        </div>
+
+        <div class="exam-q-block">
+          <div class="exam-q-en">Question: Explain the three types of constraints (with preprocessing for unary constraints), and describe how MRV, Forward Checking, and Min-Conflicts speed up backtracking search.</div>
+          <div class="exam-q-zh">中文題意：說明三種約束類型（含一元約束預處理），並解釋 MRV、Forward Checking 與 Min-Conflicts 如何加速回溯搜尋。</div>
+        </div>
+
+        <div class="thinking-box">
+          <div class="thinking-label">解題思路 THINKING PATH</div>
+          <p style="margin-bottom: 0;">先列三類約束：Unary（單變數、可 <strong>preprocess</strong> 縮減 <span class="math-inline">O(d^n)</span>）、Binary（兩變數、約束圖）、Higher-order（三變數以上、超圖，如 Cryptarithmetic）。再指出純回溯（plain backtracking，像 PROLOG 一樣一次賦一個變數）屬於無資訊搜尋，因此用 MRV（選剩餘合法值最少的變數）、FC（刪除鄰居衝突值）、Min-Conflicts（選最少衝突值）加速。</p>
+        </div>
+
+        <div class="template-box" id="tpl-5-2">
+          <div class="template-header">
+            <span class="template-title">ENGLISH ANSWER TEMPLATE · 可直接背誦模板</span>
+            <button type="button" class="btn btn--secondary btn--sm" onclick="toggleRecall('tpl-5-2', this)">開啟遮罩背誦</button>
+          </div>
+          <div class="template-text">
+            Constraints are classified into three types: <span class="kw">Unary constraints</span> involve a single variable (e.g., SA &ne; green) and can be <span class="kw">preprocessed</span> by removing constrained values from the domain to reduce O(d^n). <span class="kw">Binary constraints</span> involve two variables and form a constraint graph. <span class="kw">Higher-order constraints</span> involve three or more variables (e.g., Alldiff in cryptarithmetic puzzles) and require a <span class="kw">hypergraph</span>.<br><br>
+            Plain backtracking (like PROLOG) assigns one variable at a time and is uninformed. To speed it up: (1) <span class="kw">MRV (Minimum Remaining Values)</span> selects the unassigned variable with the <span class="kw">fewest legal values</span> left; (2) <span class="kw">Forward Checking (FC)</span> deletes inconsistent values from unassigned neighbors after each assignment to detect failure early; and (3) <span class="kw">Min-Conflicts</span> chooses a value that causes the minimum number of conflicts with other variables.
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 3: CHAPTER 6 (40% HIGH-PROBABILITY ESSAY) -->
+    <!-- ============================================================ -->
+    <section id="sec-ch6">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SECTION 03 · 40% ESSAY FOCUS</span>
+          <span class="dossier-meta">CHAPTER 6 · PROPOSITIONAL LOGIC VS. FIRST-ORDER LOGIC</span>
+        </div>
+        <span class="dossier-meta">高機率申論大題（20% + 20% = 40%，建議 15 分鐘）</span>
+      </div>
+
+      <h2 class="section-title">Ch6 邏輯代理必殺專區：為何命題邏輯（PL）撐不住，必須用一階邏輯（FOL）？</h2>
+      <p class="standfirst">
+        老師高機率直接考這一題 40% 大題！就算不考這題，第六課也極可能從「Wumpus World 規則爆炸」、「PL 與 FOL 的模型／表達力差異」出題。先透過下方的規則規模計算器看懂原因，再逐點背熟英文模板。
+      </p>
+
+      <!-- INTERACTIVE LAB 3: WUMPUS WORLD RULE EXPLOSION -->
+      <div class="lab-container" aria-labelledby="lab-fol-title" style="margin-top: var(--space-lg);">
+        <div class="lab-header">
+          <div>
+            <span class="dossier-pill">INTERACTIVE LAB 03</span>
+            <h3 class="subhead" id="lab-fol-title" style="margin-top: var(--space-xs); margin-bottom: 0;">Wumpus World 規則數量對照器：見證命題邏輯的「規則爆炸」</h3>
+            <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin: var(--space-xs) 0 0 0;">
+              在 Wumpus World 中，玩家每格有 4 種面朝方向（Up, Down, Left, Right），每做一個動作都要為每個方格重寫規則（規則數 &times; 4）。切換地圖尺寸，對比 PL 與 FOL 的差異：
+            </p>
+          </div>
+        </div>
+
+        <div class="scale-selector" role="group" aria-label="選擇地圖尺寸">
+          <button type="button" class="btn btn--secondary btn--sm btn--active" id="grid-4-btn" onclick="setWumpusSize(4)">4 &times; 4（課本小範例）</button>
+          <button type="button" class="btn btn--secondary btn--sm" id="grid-10-btn" onclick="setWumpusSize(10)">10 &times; 10（中型世界）</button>
+          <button type="button" class="btn btn--secondary btn--sm" id="grid-100-btn" onclick="setWumpusSize(100)">100 &times; 100（大型世界）</button>
+        </div>
+
+        <div class="metric-row">
+          <div class="figure-card">
+            <div class="figure-label">GRID SQUARES 地圖總格數</div>
+            <div class="figure-value" id="w-squares">16</div>
+            <div class="figure-desc">每格都需獨立命題（如 P1,1、B1,1）</div>
+          </div>
+          <div class="figure-card" style="border-top: 3px solid var(--error);">
+            <div class="figure-label">PL 所需規則數（預估）</div>
+            <div class="figure-value" id="w-pl-rules" style="color: var(--error);">1,000+</div>
+            <div class="figure-desc" id="w-pl-note">4&times;4 已逾千條；缺乏表達力，同類物件只能逐一硬寫！</div>
+          </div>
+          <div class="figure-card" style="border-top: 3px solid var(--positive);">
+            <div class="figure-label">FOL 通用規則</div>
+            <div class="figure-value" id="w-fol-rules" style="color: var(--positive);">恆定少數條</div>
+            <div class="figure-desc">用物件與關係（如 Adjacent(x,y)）統一概括所有格子</div>
+          </div>
+        </div>
+
+        <div class="mono-readout" style="margin-top: var(--space-md);" id="w-formula-compare">
+          <strong>PL 寫法（每個方格都要重寫）：</strong> R1: &not;P1,1 &nbsp;|&nbsp; R2: B1,1 &hArr; (P1,2 &or; P2,1) &nbsp;|&nbsp; R3: B2,1 &hArr; (P1,1 &or; P2,2 &or; P3,1) &hellip;（無法寫出「1+1=2, 2+2=4, &hellip;」的通式）<br>
+          <strong>FOL 寫法（用通用關係一網打盡）：</strong> &forall;s Breezy(s) &hArr; &exist;r Adjacent(r, s) &and; Pit(r) &nbsp;|&nbsp; 加法通式：+(x, x) = 2x
+        </div>
+      </div>
+
+      <!-- SIDE-BY-SIDE COMPARISON TABLE -->
+      <h3 class="subhead">中英對照核心比較表：Propositional Logic (PL) vs. First-Order Logic (FOL)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>比較維度 Dimension</th>
+              <th>Propositional Logic (PL) 命題邏輯</th>
+              <th>First-Order Logic (FOL) 一階邏輯 / 謂詞邏輯</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>基本單元與內容</strong><br><span class="dossier-meta">Basic Elements</span></td>
+              <td>只考慮單一事實／命題的真假值：<span class="math-inline">x = True / False</span>。無法區分物件與關係。</td>
+              <td>包含 <strong>Objects（物件）</strong>、<strong>Properties / Relations / Predicates（屬性／關係／謂詞）</strong>（如 <span class="math-inline">brother(x, y)</span>）以及 <strong>Functions（函式）</strong>。</td>
+            </tr>
+            <tr>
+              <td><strong>表達能力</strong><br><span class="dossier-meta">Expressiveness</span></td>
+              <td><strong>缺乏表達能力（Weak expressiveness）</strong>：無法群組處理同類物件，每個物件與狀況都必須單獨列舉（如 <span class="math-inline">1+1=2, 2+2=4, ...</span>）。</td>
+              <td><strong>極強表達能力</strong>：可輕鬆處理一群相似物件，寫出一般性規律（如 <span class="math-inline">+(x, x) = 2x</span>）。幾乎任何可程式化概念都能用 FOL 表達。</td>
+            </tr>
+            <tr>
+              <td><strong>規則數量與擴展性</strong><br><span class="dossier-meta">Scalability</span></td>
+              <td>規則爆炸：4&times;4 Wumpus World 追蹤位置與 4 種方向即需 1000+ 條規則；10&times;10 或 100&times;100 完全無法負荷。</td>
+              <td>極度精簡：利用變數與謂詞描述共通關係，規模放大時規則數量不必成倍暴增。</td>
+            </tr>
+            <tr>
+              <td><strong>模型與值域定義</strong><br><span class="dossier-meta">Models &amp; Domain</span></td>
+              <td>Model 只是各命題變數的「真假值組合（True / False）」。</td>
+              <td>Model 除了真假值，還包含 <strong>Objects（物件）</strong> 與一個 <strong>Domain（論域）</strong>——即從知識庫（KB / Prolog facts）中搜尋出的可能物件集合（如 <span class="math-inline">X=peter, Y=john</span>）。</td>
+            </tr>
+            <tr>
+              <td><strong>實作與剩餘限制</strong><br><span class="dossier-meta">Programming &amp; Limits</span></td>
+              <td>僅能用真值表或命題推論規則檢查真假，難以寫成大型智慧代理。</td>
+              <td>可直接輕易轉換為 <strong>Prolog 程式</strong>（<span class="math-inline">father(X,Y) &rArr; male(X)</span>）。但 FOL 仍缺少三個內建機制：<em>Categories（分類）、Time（時間邏輯）、Events（事件）</em>。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 40% EXAM ESSAY MASTER TEMPLATE -->
+      <article class="exam-card exam-card--hot" id="ex-6-essay">
+        <div class="exam-card-head">
+          <div style="display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+            <span class="dossier-pill">40% 高機率大題</span>
+            <span class="dossier-pill dossier-pill--amber">考前必背</span>
+            <strong>Logical Agent 完整申論題（Part a 20% + Part b 20%）</strong>
+          </div>
+          <button type="button" class="mastery-toggle" data-mastery-id="ex6essay" aria-pressed="false" onclick="toggleMastery('ex6essay', this)">
+            <span>標記為已背熟</span>
+          </button>
+        </div>
+
+        <div class="aside-box" style="margin-bottom: var(--space-md);">
+          <div class="aside-box-title">15 分鐘考場寫作節奏 15-MIN EXAM PACING</div>
+          <p style="margin-bottom: 0; font-size: 0.94rem;">
+            <strong>第 0–2 分鐘：</strong>在試卷空白處寫下 4 個關鍵字：<code>Truth values vs Objects/Relations</code>、<code>Expressiveness / Rule explosion</code>、<code>Domain in KB</code>、<code>Prolog</code>。<br>
+            <strong>第 2–12 分鐘：</strong>分 (a) 與 (b) 用條列式（1, 2, 3）清楚分段作答，每段「先講英文術語，再補一句解釋與例子（Wumpus World / brother(x,y)）」。<br>
+            <strong>第 12–15 分鐘：</strong>檢查時態與關鍵名詞拼寫（<em>Propositional, Predicate, Expressiveness, Objects, Relations, Domain, Knowledge Base</em>）。
+          </p>
+        </div>
+
+        <!-- PART A -->
+        <div class="essay-part-card">
+          <div class="exam-q-block">
+            <div class="exam-q-en">Part (a) [20%]: Explain the differences between Propositional Logic and First-Order Logic.</div>
+            <div class="exam-q-zh">中文題意：請解釋命題邏輯（PL）與一階邏輯（FOL）之間的差異。</div>
+          </div>
+
+          <div class="point-item">
+            <div class="point-heading"><span class="index-badge">01</span> 核心組成不同：真假事實 vs. 物件與關係</div>
+            <p class="zh-line">PL 只看單一命題的真假（<span class="math-inline">x = True/False</span>）；FOL 引入了 <strong>Objects（物件）</strong>、<strong>Relations / Predicates（關係／謂詞）</strong>（如 <span class="math-inline">brother(x, y)</span>）與 <strong>Functions（函式）</strong>（如 <span class="math-inline">+(x,x) = 2x</span>）。</p>
+          </div>
+          <div class="point-item">
+            <div class="point-heading"><span class="index-badge">02</span> 表達力與同類物件處理</div>
+            <p class="zh-line">PL 缺乏表達力，同類事物必須逐一寫死；FOL 能用關係與變數統一處理一群相似物件。</p>
+          </div>
+          <div class="point-item">
+            <div class="point-heading"><span class="index-badge">03</span> Model（模型）與 Domain（論域）的差異</div>
+            <p class="zh-line">PL 的 Model 只有真假值組合；FOL 的 Model 還必須包含「物件與論域（Domain of objects）」，也就是從知識庫（KB）中找出讓謂詞成立的物件（如 <span class="math-inline">father(X, Y) &rArr; male(X)</span> 中的 peter 與 john）。</p>
+          </div>
+
+          <div class="template-box" id="tpl-6-a" style="margin-top: var(--space-md);">
+            <div class="template-header">
+              <span class="template-title">PART (A) ENGLISH ANSWER TEMPLATE · 20% 滿分答題模板</span>
+              <button type="button" class="btn btn--secondary btn--sm" onclick="toggleRecall('tpl-6-a', this)">開啟遮罩背誦</button>
+            </div>
+            <div class="template-text">
+              There are three main differences between <span class="kw">Propositional Logic (PL)</span> and <span class="kw">First-Order Logic (FOL)</span>:<br><br>
+              1. <strong>Basic Elements (Facts vs. Objects &amp; Relations):</strong> PL considers only atomic facts with <span class="kw">truth values</span> (x = True or False). In contrast, FOL (also called <span class="kw">Predicate Logic</span>) introduces <span class="kw">objects</span>, <span class="kw">properties / relations (predicates)</span> (e.g., brother(x, y) = True or False, where x and y are objects), and <span class="kw">functions</span>.<br>
+              2. <strong>Expressiveness &amp; Handling Similar Objects:</strong> PL lacks <span class="kw">expressiveness</span> because it has no mechanism to handle groups of similar objects—every object and situation must be specified individually (e.g., 1+1=2, 2+2=4). FOL can express general rules over groups of objects concisely (e.g., +(x, x) = 2x).<br>
+              3. <strong>Models &amp; Domain:</strong> A model in PL is simply a combination of truth values for propositional variables. A model in FOL contains both truth values and a <span class="kw">domain of objects</span> searched from the <span class="kw">Knowledge Base (KB)</span> (e.g., finding objects X = peter, Y = john that satisfy father(X, Y) &rArr; male(X)).
+            </div>
+          </div>
+        </div>
+
+        <!-- PART B -->
+        <div class="essay-part-card">
+          <div class="exam-q-block">
+            <div class="exam-q-en">Part (b) [20%]: Why is First-Order Logic more suitable for building intelligent logical agents?</div>
+            <div class="exam-q-zh">中文題意：為什麼一階邏輯（FOL）更適合用來建構智慧邏輯代理（Intelligent Logical Agents）？</div>
+          </div>
+
+          <div class="point-item">
+            <div class="point-heading"><span class="index-badge">01</span> 克服大型環境的規則爆炸（Wumpus World 例證）</div>
+            <p class="zh-line">在 Wumpus World 若考慮 4 個方向（Up, Down, Left, Right），PL 每個動作規則數就乘以 4 倍，連 4&times;4 地圖都要 1000+ 條規則，10&times;10 或 100&times;100 根本無法運行。FOL 能大大減少規則數量、提升推理效率。</p>
+          </div>
+          <div class="point-item">
+            <div class="point-heading"><span class="index-badge">02</span> 強大表達能力並能直接轉譯為 Prolog 程式</div>
+            <p class="zh-line">現實世界知識本來就是「物件 + 關係」的組合，FOL 幾乎能表達任何可被程式化的知識，並直接轉換為 Prolog 知識庫程式。</p>
+          </div>
+          <div class="point-item">
+            <div class="point-heading"><span class="index-badge">03</span> 補充視野（加分點）：FOL 仍有的三大不足</div>
+            <p class="zh-line">若行有餘力，文末補一句「儘管如此，標準 FOL 仍缺乏 Categories（分類）、Time（時間）與 Events（事件）機制」，展現深度！</p>
+          </div>
+
+          <div class="template-box" id="tpl-6-b" style="margin-top: var(--space-md);">
+            <div class="template-header">
+              <span class="template-title">PART (B) ENGLISH ANSWER TEMPLATE · 20% 滿分答題模板</span>
+              <button type="button" class="btn btn--secondary btn--sm" onclick="toggleRecall('tpl-6-b', this)">開啟遮罩背誦</button>
+            </div>
+            <div class="template-text">
+              First-Order Logic (FOL) is much more suitable for building intelligent logical agents for the following reasons:<br><br>
+              1. <strong>Avoids Rule Explosion &amp; Scales to Large Domains:</strong> In environments like the <span class="kw">Wumpus World</span>, tracking location and 4 orientations (Up, Down, Left, Right) causes PL rules to increase <span class="kw">4 times per action</span>, requiring over 1,000 rules even for a small 4&times;4 grid and failing on 10&times;10 or 100&times;100 domains. FOL handles groups of similar squares and objects with compact general rules, greatly improving <span class="kw">reasoning efficiency</span>.<br>
+              2. <strong>High Expressiveness for Real-World Knowledge:</strong> Almost any human concept or knowledge can be naturally represented as a combination of <span class="kw">objects and relations</span>.<br>
+              3. <strong>Directly Translatable to Logic Programming:</strong> FOL can express almost anything that can be programmed, and can be directly and easily translated into <span class="kw">Prolog</span> programs using facts and rules in a <span class="kw">Knowledge Base (KB)</span>.<br><br>
+              <em>(Bonus note: However, standard FOL still lacks built-in mechanisms for <span class="kw">Categories/Classification</span>, <span class="kw">Time (Temporal Logic)</span>, and <span class="kw">Events</span>.)</em>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- EXTRA CH6 CONCEPT CHECK -->
+      <article class="exam-card" id="ex-6-2">
+        <div class="exam-card-head">
+          <div style="display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+            <span class="dossier-pill">例題 6.2</span>
+            <span class="dossier-pill dossier-pill--secondary">Ch6 備戰</span>
+            <strong>Wumpus World 命題規則解讀與 FOL Domain 概念</strong>
+          </div>
+          <button type="button" class="mastery-toggle" data-mastery-id="ex62" aria-pressed="false" onclick="toggleMastery('ex62', this)">
+            <span>標記為已背熟</span>
+          </button>
+        </div>
+        <div class="exam-q-block">
+          <div class="exam-q-en">Question: Given R1: &not;P1,1, R2: B1,1 &hArr; (P1,2 &or; P2,1), and R4: &not;B1,1 in Wumpus World, what can the agent infer? Also define the "Domain of an FOL model".</div>
+          <div class="exam-q-zh">中文題意：已知 Wumpus World 的三條規則 R1, R2, R4，代理能推論出什麼？並定義何謂 FOL 模型的「Domain（論域）」。</div>
+        </div>
+        <div class="template-box" id="tpl-6-2">
+          <div class="template-header">
+            <span class="template-title">ENGLISH ANSWER TEMPLATE · 推論與定義模板</span>
+            <button type="button" class="btn btn--secondary btn--sm" onclick="toggleRecall('tpl-6-2', this)">開啟遮罩背誦</button>
+          </div>
+          <div class="template-text">
+            From R4 (<span class="kw">&not;B1,1</span>, no breeze at [1,1]) and R2 (<span class="kw">B1,1 &hArr; (P1,2 &or; P2,1)</span>), the agent can infer <span class="kw">&not;P1,2 and &not;P2,1</span>, meaning there is no pit in squares [1,2] and [2,1], so both squares are safe.<br><br>
+            The <span class="kw">domain of an FOL model</span> is the set of <span class="kw">possible objects (domain elements)</span> stored in the Knowledge Base (KB) (such as available facts in Prolog) that can be assigned to variables to evaluate predicates as true or false.
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 4: CH1-CH6 MCQ QUICK-FIRE DRILL -->
+    <!-- ============================================================ -->
+    <section id="sec-mcq">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SECTION 04</span>
+          <span class="dossier-meta">CH1–CH6 MCQ PRACTICE · 選擇題實戰演練</span>
+        </div>
+        <span class="dossier-meta" id="mcq-score-readout">目前得分：0 / 10</span>
+      </div>
+
+      <h2 class="section-title">Ch1–Ch6 高頻選擇題模擬（點擊選項立即看中英雙語解析）</h2>
+      <p class="standfirst">
+        試卷的 MCQ 涵蓋 Ch1–Ch6。這裡精選 10 題最容易混淆的觀念陷阱題（以 Ch4–Ch6 為主，並包含 2 題 Ch3 必備基礎題），幫助你在考試前把關鍵英文字眼認熟。
+      </p>
+
+      <div id="mcq-container" style="margin-top: var(--space-lg);"></div>
+    </section>
+
+    <footer class="dossier-footer">
+      <p><strong>資料來源與編寫說明：</strong>本溫習手冊內容整理自 CISC3012 課程投影片（Ch3.pdf, Ch4.pdf, Ch5.pdf, Ch6.pdf）及期中／期末雙語複習筆記，重點針對英文考卷閱讀與申論答題需求設計。</p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ============================================================
+       STATE MANAGEMENT (Persisted via window.notebookAppApi)
+       ============================================================ */
+    const DEFAULT_STATE = {
+      mastered: {},
+      mcqAnswers: {},
+      astarMode: 'astar',
+      astarStep: 0
+    };
+    let appState = {
+      mastered: {},
+      mcqAnswers: {},
+      astarMode: 'astar',
+      astarStep: 0
+    };
+
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        console.warn('State save skipped:', err);
+      }
+    }
+
+    /* ============================================================
+       MASTERY CHECKLIST & RECALL BLUR
+       ============================================================ */
+    const TOTAL_MASTERY_ITEMS = 6;
+
+    function updateProgressUI() {
+      const count = Object.values(appState.mastered).filter(Boolean).length;
+      const label = document.getElementById('progress-label');
+      const bar = document.getElementById('progress-bar');
+      if (label) {
+        label.textContent = `考點掌握進度：${count} / ${TOTAL_MASTERY_ITEMS}`;
+      }
+      if (bar) {
+        const pct = Math.round((count / TOTAL_MASTERY_ITEMS) * 100);
+        bar.style.width = `${pct}%`;
+      }
+
+      const buttons = document.querySelectorAll('.mastery-toggle');
+      buttons.forEach(function(btn) {
+        const id = btn.getAttribute('data-mastery-id');
+        const isDone = Boolean(id && appState.mastered[id]);
+        btn.setAttribute('aria-pressed', isDone ? 'true' : 'false');
+        const span = btn.querySelector('span');
+        if (span) {
+          span.textContent = isDone ? '已掌握此考點' : '標記為已背熟';
+        }
+      });
+    }
+
+    async function toggleMastery(id, btn) {
+      appState.mastered[id] = !appState.mastered[id];
+      updateProgressUI();
+      await saveAppState();
+    }
+
+    function toggleRecall(containerId, btn) {
+      const box = document.getElementById(containerId);
+      if (!box) return;
+      const hidden = box.classList.toggle('recall-hidden');
+      if (!hidden) {
+        box.querySelectorAll('.kw.is-peeked').forEach(function(el) {
+          el.classList.remove('is-peeked');
+        });
+      }
+      if (btn) {
+        btn.textContent = hidden ? '顯示全部關鍵詞' : '開啟遮罩背誦';
+      }
+    }
+
+    async function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = '再按一次確認重置';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = '重置紀錄';
+      appState = {
+        mastered: {},
+        mcqAnswers: {},
+        astarMode: 'astar',
+        astarStep: 0
+      };
+      updateProgressUI();
+      renderMcqList();
+      resetAstar();
+      await saveAppState();
+    }
+
+    /* ============================================================
+       LAB 01: A* vs GREEDY STEPPER
+       ============================================================ */
+    const ASTAR_TRACE = {
+      astar: [
+        {
+          status: `初始狀態：起點 S 在佇列中，g(S)=0, h(S)=6, f(S)=6。`,
+          fringe: `[ S (g=0, h=6, f=6) ]`,
+          closed: `[ 空 ]`,
+          activeNode: 'S',
+          visited: []
+        },
+        {
+          status: `步驟 1：彈出 S，擴展鄰居 A 與 B。\n• A: g=2, h=2 → f = 2+2 = 4\n• B: g=4, h=3 → f = 4+3 = 7\n因為 4 < 7，A 排在前面！`,
+          fringe: `[ A (f=4), B (f=7) ]`,
+          closed: `[ S ]`,
+          activeNode: 'A',
+          visited: ['S']
+        },
+        {
+          status: `步驟 2：彈出 f 最小的 A (f=4)，生成通往終點 G 的路徑 S→A→G：\n• G via A: g = 2+8 = 10, h=0 → f = 10！\n此時佇列有 B (f=7) 與 G (f=10)，A* 發現 B 的 f=7 更小，所以先不走總價 10 的 G！`,
+          fringe: `[ B (f=7), G via A (f=10) ]`,
+          closed: `[ S, A ]`,
+          activeNode: 'B',
+          visited: ['S', 'A']
+        },
+        {
+          status: `步驟 3：彈出 B (f=7)，生成通往 G 的新路徑 S→B→G：\n• G via B: g = 4+3 = 7, h=0 → f = 7！\n最後彈出 f=7 的 G，成功找到最佳解 S → B → G（總成本 = 7）！`,
+          fringe: `[ G via B (f=7), G via A (f=10) ]`,
+          closed: `[ S, A, B, G ]`,
+          activeNode: 'G',
+          visited: ['S', 'A', 'B', 'G']
+        }
+      ],
+      greedy: [
+        {
+          status: `初始狀態（Greedy 只看 h(n)）：起點 S，h(S)=6。`,
+          fringe: `[ S (h=6) ]`,
+          closed: `[ 空 ]`,
+          activeNode: 'S',
+          visited: []
+        },
+        {
+          status: `步驟 1：彈出 S，擴展 A 與 B。\n• A: h=2（看起來超近！）\n• B: h=3\nGreedy 不管已經花了多少 g，只看 h=2 < 3，優先選 A。`,
+          fringe: `[ A (h=2), B (h=3) ]`,
+          closed: `[ S ]`,
+          activeNode: 'A',
+          visited: ['S']
+        },
+        {
+          status: `步驟 2：彈出 A，到達 G (h=0)！\n因為 G 的 h=0 排在最前面，Greedy 立刻走 S → A → G 結束搜尋。\n結果總成本高達 2 + 8 = 10（錯失真正最佳解 7）！這就是為何 Greedy 不具備 Optimality。`,
+          fringe: `[ G via A (h=0), B (h=3) ]`,
+          closed: `[ S, A, G ]`,
+          activeNode: 'G',
+          visited: ['S', 'A', 'G']
+        }
+      ]
+    };
+
+    function renderAstarUI() {
+      const mode = appState.astarMode || 'astar';
+      const trace = ASTAR_TRACE[mode];
+      const stepIdx = Math.min(appState.astarStep || 0, trace.length - 1);
+      const snap = trace[stepIdx];
+
+      const btnA = document.getElementById('mode-astar-btn');
+      const btnG = document.getElementById('mode-greedy-btn');
+      if (btnA) btnA.classList.toggle('btn--active', mode === 'astar');
+      if (btnG) btnG.classList.toggle('btn--active', mode === 'greedy');
+
+      const statusEl = document.getElementById('astar-status');
+      const fringeEl = document.getElementById('astar-fringe');
+      const closedEl = document.getElementById('astar-closed');
+      const nextBtn = document.getElementById('astar-next-btn');
+
+      if (statusEl) statusEl.textContent = snap.status;
+      if (fringeEl) fringeEl.textContent = snap.fringe;
+      if (closedEl) closedEl.textContent = snap.closed;
+      if (nextBtn) nextBtn.disabled = stepIdx >= trace.length - 1;
+
+      ['S', 'A', 'B', 'G'].forEach(function(nodeId) {
+        const gEl = document.getElementById(`node-${nodeId}`);
+        if (!gEl) return;
+        const circle = gEl.querySelector('circle');
+        if (!circle) return;
+        if (snap.activeNode === nodeId) {
+          circle.setAttribute('fill', nodeId === 'G' ? 'var(--positive-soft)' : 'var(--primary-container)');
+          circle.setAttribute('stroke', 'var(--secondary)');
+          circle.setAttribute('stroke-width', '3');
+        } else if (snap.visited.indexOf(nodeId) !== -1) {
+          circle.setAttribute('fill', 'var(--secondary-soft)');
+          circle.setAttribute('stroke', 'var(--secondary)');
+          circle.setAttribute('stroke-width', '2');
+        } else {
+          circle.setAttribute('fill', nodeId === 'G' ? 'var(--primary-container)' : 'var(--surface-container-low)');
+          circle.setAttribute('stroke', 'var(--outline)');
+          circle.setAttribute('stroke-width', '2');
+        }
+      });
+    }
+
+    async function setSearchMode(mode) {
+      appState.astarMode = mode;
+      appState.astarStep = 0;
+      renderAstarUI();
+      await saveAppState();
+    }
+
+    async function stepAstar() {
+      const mode = appState.astarMode || 'astar';
+      const maxIdx = ASTAR_TRACE[mode].length - 1;
+      if (appState.astarStep < maxIdx) {
+        appState.astarStep += 1;
+        renderAstarUI();
+        await saveAppState();
+      }
+    }
+
+    async function resetAstar() {
+      appState.astarStep = 0;
+      renderAstarUI();
+      await saveAppState();
+    }
+
+    /* ============================================================
+       LAB 02: AUSTRALIA CSP SIMULATOR
+       ============================================================ */
+    const CSP_NEIGHBORS = {
+      WA: ['NT', 'SA'],
+      NT: ['WA', 'SA', 'Q'],
+      SA: ['WA', 'NT', 'Q', 'NSW', 'V'],
+      Q: ['NT', 'SA', 'NSW'],
+      NSW: ['Q', 'SA', 'V'],
+      V: ['SA', 'NSW'],
+      T: []
+    };
+    const CSP_VARS = ['WA', 'NT', 'SA', 'Q', 'NSW', 'V', 'T'];
+    const CSP_COLORS = ['red', 'green', 'blue'];
+
+    let cspState = {
+      assignments: { WA: null, NT: null, SA: null, Q: null, NSW: null, V: null, T: null },
+      selected: 'SA',
+      unaryActive: false,
+      fcActive: true
+    };
+
+    function getLegalDomain(varName) {
+      let dom = CSP_COLORS.slice();
+      if (cspState.unaryActive && varName === 'SA') {
+        dom = dom.filter(function(c) { return c !== 'green'; });
+      }
+      if (cspState.fcActive) {
+        const neighbors = CSP_NEIGHBORS[varName] || [];
+        neighbors.forEach(function(nb) {
+          const nbColor = cspState.assignments[nb];
+          if (nbColor) {
+            dom = dom.filter(function(c) { return c !== nbColor; });
+          }
+        });
+      }
+      return dom;
+    }
+
+    function hasConflict(varName) {
+      const val = cspState.assignments[varName];
+      if (!val) return false;
+      if (cspState.unaryActive && varName === 'SA' && val === 'green') return true;
+      const neighbors = CSP_NEIGHBORS[varName] || [];
+      return neighbors.some(function(nb) {
+        return cspState.assignments[nb] === val;
+      });
+    }
+
+    function colorTokenFor(val) {
+      if (val === 'red') return 'var(--error-soft)';
+      if (val === 'green') return 'var(--positive-soft)';
+      if (val === 'blue') return 'var(--secondary-soft)';
+      return 'var(--surface-container-low)';
+    }
+
+    function borderTokenFor(val) {
+      if (val === 'red') return 'var(--error)';
+      if (val === 'green') return 'var(--positive)';
+      if (val === 'blue') return 'var(--secondary)';
+      return 'var(--outline)';
+    }
+
+    function renderCspUI() {
+      const selLabel = document.getElementById('csp-selected-label');
+      if (selLabel) selLabel.textContent = `選中：${cspState.selected}`;
+
+      const btnUnary = document.getElementById('btn-unary');
+      if (btnUnary) {
+        btnUnary.textContent = `一元預處理：SA ≠ green (${cspState.unaryActive ? '開' : '關'})`;
+        btnUnary.classList.toggle('btn--active', cspState.unaryActive);
+      }
+
+      const btnFc = document.getElementById('btn-fc');
+      if (btnFc) {
+        btnFc.textContent = `Forward Checking (${cspState.fcActive ? '開' : '關'})`;
+        btnFc.classList.toggle('btn--active', cspState.fcActive);
+      }
+
+      const listEl = document.getElementById('csp-domain-list');
+      if (listEl) {
+        let html = ``;
+        CSP_VARS.forEach(function(v) {
+          const assigned = cspState.assignments[v];
+          const conflict = hasConflict(v);
+          const legal = getLegalDomain(v);
+          const isSel = cspState.selected === v;
+          const cls = `csp-var-box${isSel ? ' is-selected' : ''}${conflict ? ' is-conflict' : ''}`;
+          const chips = CSP_COLORS.map(function(c) {
+            const pruned = !assigned && legal.indexOf(c) === -1;
+            return `<span class="domain-chip${pruned ? ' is-pruned' : ''}">${c[0].toUpperCase()}</span>`;
+          }).join('');
+
+          html += `<button type="button" class="${cls}" onclick="selectCspVar('${v}')">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-family:var(--font-label); font-size:0.85rem;">${v}</strong>
+              <span style="font-family:var(--font-label); font-size:0.75rem; color:${conflict ? 'var(--error)' : 'var(--secondary)'};">${assigned ? assigned : `剩 ${legal.length}`}</span>
+            </div>
+            <div class="color-dot-row">${chips}</div>
+          </button>`;
+        });
+        listEl.innerHTML = html;
+      }
+
+      let anyConflict = false;
+      let anyEmpty = false;
+      let assignedCount = 0;
+
+      CSP_VARS.forEach(function(v) {
+        const val = cspState.assignments[v];
+        if (val) assignedCount += 1;
+        const conflict = hasConflict(v);
+        if (conflict) anyConflict = true;
+        if (!val && getLegalDomain(v).length === 0) anyEmpty = true;
+
+        const circle = document.getElementById(`svg-csp-${v}`);
+        if (circle) {
+          circle.setAttribute('fill', colorTokenFor(val));
+          circle.setAttribute('stroke', conflict ? 'var(--error)' : (cspState.selected === v ? 'var(--primary-container)' : borderTokenFor(val)));
+          circle.setAttribute('stroke-width', cspState.selected === v || conflict ? '3.5' : '2');
+        }
+      });
+
+      const msgEl = document.getElementById('csp-message');
+      if (msgEl) {
+        if (anyConflict) {
+          msgEl.textContent = `發現衝突！相鄰區域或一元約束被違反（紅框標示）。Backtracking 需要撤回重選。`;
+        } else if (anyEmpty) {
+          msgEl.textContent = `Forward Checking 提前偵測死路！某個未賦值州的值域已變空集合，應立即 Backtrack！`;
+        } else if (assignedCount === CSP_VARS.length) {
+          msgEl.textContent = `Goal Test 通過！全部 7 個州皆已賦值且零衝突，完成一組完整解！`;
+        } else {
+          msgEl.textContent = `已賦值 ${assignedCount} / 7 州。可點擊任一州手動上色，或按「MRV 下一步」看演算法自動挑選剩餘選擇最少的變數。`;
+        }
+      }
+    }
+
+    function selectCspVar(v) {
+      cspState.selected = v;
+      renderCspUI();
+    }
+
+    function assignCspColor(color) {
+      cspState.assignments[cspState.selected] = color;
+      renderCspUI();
+    }
+
+    function toggleUnaryPreprocess() {
+      cspState.unaryActive = !cspState.unaryActive;
+      renderCspUI();
+    }
+
+    function toggleForwardCheck() {
+      cspState.fcActive = !cspState.fcActive;
+      renderCspUI();
+    }
+
+    function stepCspMrv() {
+      const unassigned = CSP_VARS.filter(function(v) {
+        return !cspState.assignments[v];
+      });
+      if (unassigned.length === 0) {
+        renderCspUI();
+        return;
+      }
+      // MRV: fewest legal values; tie-breaker: most neighbors (degree heuristic)
+      unassigned.sort(function(a, b) {
+        const diff = getLegalDomain(a).length - getLegalDomain(b).length;
+        if (diff !== 0) return diff;
+        return (CSP_NEIGHBORS[b].length) - (CSP_NEIGHBORS[a].length);
+      });
+      const chosen = unassigned[0];
+      cspState.selected = chosen;
+      const legal = getLegalDomain(chosen);
+      if (legal.length > 0) {
+        cspState.assignments[chosen] = legal[0];
+      }
+      renderCspUI();
+    }
+
+    function resetCsp() {
+      cspState.assignments = { WA: null, NT: null, SA: null, Q: null, NSW: null, V: null, T: null };
+      cspState.selected = 'SA';
+      renderCspUI();
+    }
+
+    /* ============================================================
+       LAB 03: WUMPUS WORLD RULE EXPLOSION
+       ============================================================ */
+    function setWumpusSize(n) {
+      [4, 10, 100].forEach(function(size) {
+        const btn = document.getElementById(`grid-${size}-btn`);
+        if (btn) btn.classList.toggle('btn--active', size === n);
+      });
+
+      const sq = n * n;
+      const sqEl = document.getElementById('w-squares');
+      const plEl = document.getElementById('w-pl-rules');
+      const noteEl = document.getElementById('w-pl-note');
+
+      if (sqEl) sqEl.textContent = sq.toLocaleString();
+      if (plEl) {
+        if (n === 4) plEl.textContent = `1,000+`;
+        else if (n === 10) plEl.textContent = `10,000+`;
+        else plEl.textContent = `1,000,000+`;
+      }
+      if (noteEl) {
+        if (n === 4) {
+          noteEl.textContent = `僅 4×4 小地圖（16 格），加上 4 種面向規則就已破千條！`;
+        } else if (n === 10) {
+          noteEl.textContent = `10×10 地圖有 100 格，每格的相鄰與移動方向規則呈指數膨脹，推理極慢。`;
+        } else {
+          noteEl.textContent = `100×100 地圖有 10,000 格，PL 要寫上百萬條獨立命題，實務上完全不可行！`;
+        }
+      }
+    }
+
+    /* ============================================================
+       CH1-CH6 MCQ PRACTICE DRILL
+       ============================================================ */
+    const MCQ_ITEMS = [
+      {
+        id: 'q1',
+        tag: 'Ch4 · A* Search',
+        q: `In A* search, f(n) = g(n) + h(n). What does it mean for h(n) to be "admissible"?`,
+        zh: `在 A* 搜尋中，h(n) 具備「admissible（可採納）」性質是指什麼？`,
+        options: [
+          `h(n) always overestimates the cost to reach the goal`,
+          `h(n) never overestimates the true cost from n to reach the goal`,
+          `h(n) equals the exact path cost g(n) from the start node`,
+          `h(n) ignores edge weights and counts only depth d`
+        ],
+        correct: 1,
+        explain: `【正確答案 B】Admissible heuristic 定義為「永不高估（never overestimates）」從 n 到目標的真實成本，例如直線距離 hSLD。`
+      },
+      {
+        id: 'q2',
+        tag: 'Ch4 · IDA*',
+        q: `What does IDA* (Iterative Deepening A*) use as its cutoff threshold in each iteration?`,
+        zh: `IDA* 在每一輪迭代中，是使用什麼作為截斷門檻（cutoff）？`,
+        options: [
+          `Search depth d`,
+          `Path cost g(n) only`,
+          `Evaluation f-cost (g + h)`,
+          `Branching factor b`
+        ],
+        correct: 2,
+        explain: `【正確答案 C】IDA* = ID + A*，為了維持 A* 的完備與最佳性，它使用 f-cost (g + h) 當作 cutoff，而非深度 d 或路徑成本 p。`
+      },
+      {
+        id: 'q3',
+        tag: 'Ch4 · Resource Constraints',
+        q: `Why is memory often considered a more critical constraint than time in search algorithms?`,
+        zh: `為何在搜尋演算法中，「記憶體限制」通常比「時間限制」更關鍵？`,
+        options: [
+          `Because memory cannot be upgraded on modern computers`,
+          `Because a solution can still be found given long time, but cannot be found if memory runs out`,
+          `Because DFS uses exponential memory`,
+          `Because time complexity is always O(1)`
+        ],
+        correct: 1,
+        explain: `【正確答案 B】課本原話：時間不夠只是跑久一點仍能找到解；但記憶體一旦不足，搜尋直接失敗、找不到解（a solution cannot be found）。`
+      },
+      {
+        id: 'q4',
+        tag: 'Ch5 · CSP Representation',
+        q: `In a Constraint Graph (N, A) for a binary CSP, what do N and A represent?`,
+        zh: `在二元 CSP 的約束圖 (N, A) 中，N 與 A 分別代表什麼？`,
+        options: [
+          `N = numbers, A = actions`,
+          `N = set of variables (nodes), A = set of constraints (arcs)`,
+          `N = initial states, A = admissible heuristics`,
+          `N = leaf nodes, A = closed list`
+        ],
+        correct: 1,
+        explain: `【正確答案 B】Nodes (N) 是變數集合，Arcs (A) 是變數之間的約束條件集合。這種統一表示法讓通用演算法能處理各種不同問題。`
+      },
+      {
+        id: 'q5',
+        tag: 'Ch5 · DFS in CSP',
+        q: `Why is Depth-First Search (DFS) complete in incremental CSP formulations even though DFS is generally incomplete?`,
+        zh: `一般情況下 DFS 並不完備（可能陷入無窮迴圈），為何在增量式 CSP 中 DFS 卻變成完備的？`,
+        options: [
+          `Because CSP uses a FIFO queue`,
+          `Because every complete solution appears at fixed depth n (for n variables), so search extends only to depth n`,
+          `Because CSP forbids binary constraints`,
+          `Because DFS always finds the lowest path cost`
+        ],
+        correct: 1,
+        explain: `【正確答案 B】n 個變數的完整賦值必定落在深度 n，搜尋樹不會無限延伸下去，因此 DFS 在 CSP 中成為 complete。`
+      },
+      {
+        id: 'q6',
+        tag: 'Ch5 · Constraints',
+        q: `How should a unary constraint such as "SA ≠ green" be handled in a CSP?`,
+        zh: `像 "SA ≠ green" 這樣的一元約束（Unary Constraint），在 CSP 中最適合如何處理？`,
+        options: [
+          `Represent it as a hypergraph`,
+          `Preprocess it by deleting the constrained value from the variable's domain`,
+          `Ignore it until all other variables are assigned`,
+          `Convert it into an A* heuristic`
+        ],
+        correct: 1,
+        explain: `【正確答案 B】每個一元約束都能直接「預處理（preprocessed）」，把不合法的值從該變數的值域刪去，直接減少搜尋空間 O(d^n)。`
+      },
+      {
+        id: 'q7',
+        tag: 'Ch5 · CSP Heuristics',
+        q: `Which general-purpose heuristic selects the unassigned variable with the fewest legal values remaining in its domain?`,
+        zh: `哪一種通用啟發式會「優先挑選剩餘合法值最少的未賦值變數」？`,
+        options: [
+          `Forward Checking (FC)`,
+          `Min-Conflicts`,
+          `Minimum Remaining Values (MRV)`,
+          `Bidirectional Search`
+        ],
+        correct: 2,
+        explain: `【正確答案 C】MRV（Minimum Remaining Values）負責決定「下一個選哪個變數」，挑選擇最少的先填（fail-first 原則）。`
+      },
+      {
+        id: 'q8',
+        tag: 'Ch6 · PL Weakness',
+        q: `What is the main weakness of Propositional Logic (PL) in the Wumpus World when the grid grows or orientations are tracked?`,
+        zh: `在 Wumpus World 中當追蹤方向或放大地圖時，命題邏輯（PL）最主要的缺點是什麼？`,
+        options: [
+          `PL cannot represent True or False values`,
+          `PL lacks expressiveness and cannot handle groups of similar objects, causing too many distinct propositions and rules`,
+          `PL requires a Prolog domain of objects`,
+          `PL can only solve continuous environments`
+        ],
+        correct: 1,
+        explain: `【正確答案 B】PL 缺乏表達能力（lack of expressiveness），無法統一處理相似物件，導致每個方格與動作（4 種方向讓規則數 ×4）都得單獨列舉。`
+      },
+      {
+        id: 'q9',
+        tag: 'Ch6 · FOL Drawbacks',
+        q: `According to Chapter 6, which mechanisms are STILL missing from standard First-Order Logic (FOL)?`,
+        zh: `根據 Ch6 課文，標準一階邏輯（FOL）雖然強大，但仍缺乏哪幾項內建機制？`,
+        options: [
+          `Objects, predicates, and functions`,
+          `Truth tables and inference rules`,
+          `Categories/Classification, Time (Temporal Logic), and Events`,
+          `Variables and Prolog translation`
+        ],
+        correct: 2,
+        explain: `【正確答案 C】投影片明確指出 FOL 的三大不足（drawbacks）：Categories / Classification（分類）、Time (Temporal Logic)、Events（事件）。`
+      },
+      {
+        id: 'q10',
+        tag: 'Ch3 · Review Bridge',
+        q: `Which set of environment properties is required for a simple "plan first, then execute" search agent?`,
+        zh: `（Ch3 回顧）下列哪一組環境性質，是傳統「先規劃好完整路徑再執行」搜尋代理所能適用的？`,
+        options: [
+          `Dynamic, Partially Observable, Continuous, Stochastic`,
+          `Static, Fully Observable, Discrete, Deterministic`,
+          `Sensorless, Nondeterministic, Exploration`,
+          `Dynamic, Discrete, Stochastic`
+        ],
+        correct: 1,
+        explain: `【正確答案 B】必須是靜態（Static）、完全可觀察（Fully observable）、離散（Discrete）、確定性（Deterministic）的「最簡單環境」。`
+      }
+    ];
+
+    function updateMcqScoreReadout() {
+      let score = 0;
+      let answered = 0;
+      MCQ_ITEMS.forEach(function(item) {
+        const chosen = appState.mcqAnswers[item.id];
+        if (typeof chosen === 'number') {
+          answered += 1;
+          if (chosen === item.correct) score += 1;
+        }
+      });
+      const el = document.getElementById('mcq-score-readout');
+      if (el) {
+        el.textContent = `目前得分：${score} / ${MCQ_ITEMS.length}（已作答 ${answered} 題）`;
+      }
+    }
+
+    function renderMcqList() {
+      const container = document.getElementById('mcq-container');
+      if (!container) return;
+
+      let html = ``;
+      MCQ_ITEMS.forEach(function(item, idx) {
+        const chosen = appState.mcqAnswers[item.id];
+        const hasAnswered = typeof chosen === 'number';
+
+        const optsHtml = item.options.map(function(optText, optIdx) {
+          let cls = 'quiz-opt-btn';
+          if (hasAnswered) {
+            if (optIdx === item.correct) cls += ' is-correct';
+            else if (optIdx === chosen) cls += ' is-wrong';
+          }
+          const letter = ['A', 'B', 'C', 'D'][optIdx];
+          return `<button type="button" class="${cls}" onclick="answerMcq('${item.id}', ${optIdx})">
+            <strong style="font-family:var(--font-label);">${letter}.</strong>
+            <span>${optText}</span>
+          </button>`;
+        }).join('');
+
+        html += `<article class="quiz-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+            <span class="dossier-pill dossier-pill--secondary">${item.tag}</span>
+            <span class="dossier-meta">Q${idx + 1} / ${MCQ_ITEMS.length}</span>
+          </div>
+          <div style="font-family:var(--font-en-serif); font-weight:600; font-size:1.05rem; margin-bottom:var(--space-xs);">${item.q}</div>
+          <div style="font-size:0.93rem; color:var(--on-surface-variant);">${item.zh}</div>
+          <div class="quiz-options">${optsHtml}</div>
+          <div class="quiz-feedback${hasAnswered ? ' is-visible' : ''}">${item.explain}</div>
+        </article>`;
+      });
+
+      container.innerHTML = html;
+      updateMcqScoreReadout();
+    }
+
+    async function answerMcq(qId, optIdx) {
+      appState.mcqAnswers[qId] = optIdx;
+      renderMcqList();
+      await saveAppState();
+    }
+
+    /* ============================================================
+       INITIALIZATION
+       ============================================================ */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = {
+              mastered: saved.mastered || {},
+              mcqAnswers: saved.mcqAnswers || {},
+              astarMode: saved.astarMode || 'astar',
+              astarStep: typeof saved.astarStep === 'number' ? saved.astarStep : 0
+            };
+          }
+        }
+      } catch (err) {
+        console.warn('Could not load saved state:', err);
+      }
+
+      updateProgressUI();
+      renderAstarUI();
+      renderCspUI();
+      setWumpusSize(4);
+      renderMcqList();
+
+      document.querySelectorAll('.template-text .kw').forEach(function(el) {
+        el.setAttribute('tabindex', '0');
+        el.addEventListener('click', function() {
+          el.classList.toggle('is-peeked');
+        });
+      });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

@@ -122,7 +122,7 @@
 
 [開啟人工智能溫習目錄](https://howenghong.github.io/Tutoring-content/cisc3012/)
 
-期中先讀筆記，再用速記，最後做兩份模擬測驗。期末（Ch1–6）有一小時就打開考試速記；時間夠再讀雙語筆記、生字表和重點，最後做兩份期末模擬測驗。
+期中先讀筆記，再用速記，最後做兩份模擬測驗。期末（Ch1–6）有一小時就打開考試速記；時間夠再讀雙語筆記、生字表和重點，最後做兩份期末模擬測驗。Ch4–Ch6 可再讀考前精讀，然後做 18 題選擇題。
 
 | 頁面 | 打開 |
 | --- | --- |
@@ -136,6 +136,8 @@
 | 期末重點筆記 | [開啟](https://howenghong.github.io/Tutoring-content/cisc3012/ai_final_cheatsheet.html) |
 | 期末模擬測驗（一） | [開啟](https://howenghong.github.io/Tutoring-content/cisc3012/final_mock_test_1.html) |
 | 期末模擬測驗（二） | [開啟](https://howenghong.github.io/Tutoring-content/cisc3012/final_mock_test_2.html) |
+| Ch4–Ch6 考前精讀 | [開啟](https://howenghong.github.io/Tutoring-content/cisc3012/ch4_ch6_review.html) |
+| Ch4–Ch6 雙語選擇題（18 題） | [開啟](https://howenghong.github.io/Tutoring-content/cisc3012/ch4_ch6_practice.html) |
 
 檔案在 `cisc3012/`。
 
@@ -198,6 +200,7 @@ campusloop/         CampusLoop 示範
 
 | 日期 | 更新內容 |
 | --- | --- |
+| 2026 年 12 月 | 新增 CISC3012 Ch4–Ch6 考前精讀與雙語選擇題（18 題），並從 README 與該科目錄連過去 |
 | 2026 年 12 月 | 新增 CISC3012 一小時考試速記（Ch1–6），並從 README 與該科目錄連過去 |
 | 2026 年 12 月 | 新增 CISC3028 一小時考試速記，並從 README 與各科頁面連過去 |
 | 2026 年 12 月 | 每一科加上溫習目錄；README 與總目錄改成從科目入口直接打開各頁 |

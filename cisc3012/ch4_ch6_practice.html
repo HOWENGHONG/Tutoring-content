@@ -1,0 +1,2233 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="handbook">
+  <title>CISC3012 Ch4–Ch6 人工智慧雙語選擇題練習手冊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700;800&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Semantic tokens harmonized with Handbook */
+      --positive: #00703c;
+      --positive-container: #e6f3ec;
+      --on-positive-container: #004726;
+      --error-container: #fdeae7;
+      --on-error-container: #8a1f0f;
+      --warning: #b54708;
+      --warning-container: #fef4e6;
+      --on-warning-container: #6b2b05;
+      --focus: #162e51;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts (Noto Sans TC first for zh-Hant-TW legibility) */
+      --font-headline: 'Noto Sans TC', 'Public Sans', sans-serif;
+      --font-body: 'Noto Sans TC', 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', 'Noto Sans TC', sans-serif;
+      --font-mono: 'IBM Plex Mono', 'Noto Sans TC', monospace;
+
+      /* Shape (Handbook square) */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-rule-positive: 5px solid var(--positive);
+      --inset-rule-error: 5px solid var(--error);
+      --inset-rule-warning: 5px solid var(--warning);
+      --button-ground: 0 2px 0 var(--primary);
+      --button-ground-secondary: 0 2px 0 var(--outline-variant);
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top Index Header (Handbook Treatment 1) */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .index-header-en {
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .index-header-meta {
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    /* Title block (Flush left) */
+    .hero-block {
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    /* Telemetry Strip (Inset-rule key figures) */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .stat-tile {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .stat-tile--positive {
+      border-left: var(--inset-rule-positive);
+    }
+    .stat-tile--warning {
+      border-left: var(--inset-rule-warning);
+    }
+    .stat-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .stat-value {
+      font-family: var(--font-label);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .stat-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Controls Toolbar */
+    .controls-panel {
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      border-top: 2px solid var(--on-surface);
+      border-bottom: 1px solid var(--outline-variant);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .toggles-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: flex-start;
+      align-items: center;
+    }
+
+    /* Handbook Buttons (Treatment 3) */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--body-size);
+      font-weight: 700;
+      line-height: 1.25;
+      border: 0;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--button-ground);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .button:hover:not(:disabled) {
+      background: var(--tertiary);
+    }
+    .button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .button--secondary {
+      background: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+      box-shadow: var(--button-ground-secondary);
+    }
+    .button--secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .button--secondary[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    .button--ghost {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      box-shadow: none;
+    }
+    .button--ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .button--danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+      box-shadow: none;
+    }
+
+    /* Handbook Focus (Treatment 4) */
+    .button:focus-visible,
+    .nav-badge:focus-visible,
+    .option-btn:focus-visible,
+    summary:focus-visible,
+    select:focus-visible,
+    input:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Workspace Layout: Main Question Area + Question Navigator */
+    .workspace-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Question Navigator Sidebar */
+    .nav-panel {
+      border-left: 1px solid var(--outline-variant);
+      padding-left: var(--space-lg);
+    }
+    .nav-panel-title {
+      font-size: var(--body-size);
+      font-weight: 800;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .nav-panel-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .nav-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-xs);
+      border: 2px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      position: relative;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-badge:hover {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+    .nav-badge--current {
+      border-color: var(--primary);
+      border-width: 3px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .nav-badge--correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-positive-container);
+    }
+    .nav-badge--wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+    .nav-badge--current.nav-badge--correct,
+    .nav-badge--current.nav-badge--wrong {
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+    .nav-flag-dot {
+      font-size: 0.65rem;
+      line-height: 1;
+      color: var(--warning);
+      font-weight: 800;
+    }
+
+    .legend-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .legend-swatch {
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--outline-variant);
+      flex-shrink: 0;
+    }
+    .legend-swatch--correct { background: var(--positive-container); border-color: var(--positive); }
+    .legend-swatch--wrong { background: var(--error-container); border-color: var(--error); }
+    .legend-swatch--current { background: var(--primary-container); border-color: var(--primary); }
+
+    /* Question Card (Flush left, Handbook rules, no rounded corners) */
+    .question-card {
+      padding-bottom: var(--space-xl);
+      border-bottom: 2px solid var(--outline-variant);
+    }
+    .question-card + .question-card {
+      margin-top: var(--space-xl);
+    }
+    .question-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .question-meta-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 30px;
+      padding: 0 var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 800;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .status-tag--topic {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+
+    /* Question Stem (English + Chinese Bilingual Contrast) */
+    .stem-en {
+      font-family: var(--font-label);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+      max-width: 68ch;
+    }
+    .stem-zh {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      margin: 0 0 var(--space-lg) 0;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      max-width: 68ch;
+    }
+    .stem-zh-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+    .stem-hidden-hint {
+      margin: 0 0 var(--space-lg) 0;
+    }
+
+    /* Code/Math inline formatting */
+    .inline-code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      background: var(--surface-container-low);
+      padding: 0.1em 0.35em;
+      border: 1px solid var(--outline-variant);
+    }
+
+    /* Options List */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .option-btn {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: start;
+      text-align: left;
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container-low);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      font-family: var(--font-label);
+      font-weight: 800;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      flex-shrink: 0;
+    }
+    .option-text-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .option-en {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--body-size);
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+    .option-zh {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+    .option-result-tag {
+      font-size: var(--label-size);
+      font-weight: 800;
+      padding: var(--space-xs) var(--space-sm);
+      white-space: nowrap;
+    }
+
+    .option-btn--correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+    }
+    .option-btn--correct .option-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+    .option-btn--correct .option-result-tag {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .option-btn--wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+    }
+    .option-btn--wrong .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .option-btn--wrong .option-result-tag {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .option-btn--dimmed {
+      border-color: var(--outline-variant);
+      opacity: 0.78;
+    }
+
+    /* Detailed Chinese Explanation Panel (Handbook Inset) */
+    .explanation-box {
+      border-left: var(--inset-rule-positive);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .explanation-box--wrong {
+      border-left: var(--inset-rule-error);
+    }
+    .explanation-verdict {
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--positive);
+    }
+    .explanation-box--wrong .explanation-verdict {
+      color: var(--error);
+    }
+    .explanation-section-title {
+      font-size: var(--body-size);
+      font-weight: 800;
+      color: var(--on-surface);
+      margin: var(--space-md) 0 var(--space-xs) 0;
+    }
+    .explanation-body {
+      margin: 0;
+      color: var(--on-surface);
+      max-width: 68ch;
+    }
+    .distractor-list {
+      margin: var(--space-xs) 0 0 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+    }
+    .vocab-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: var(--space-xs);
+      font-size: 0.9375rem;
+    }
+    .vocab-table th,
+    .vocab-table td {
+      text-align: left;
+      padding: var(--space-xs) var(--space-sm) var(--space-xs) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .vocab-table th {
+      border-bottom: 1px solid var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    /* Question Footer Nav */
+    .question-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .question-actions-left,
+    .question-actions-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Empty State */
+    .empty-state {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+    .empty-state h3 {
+      margin: 0 0 var(--space-xs) 0;
+      font-size: var(--headline-size);
+    }
+    .empty-state p {
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+
+    /* Reference Cheat Sheet / Essay Prep Section */
+    .reference-section {
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .reference-heading {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .reference-intro {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+    .handbook-details {
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-sm);
+    }
+    .handbook-details summary {
+      padding: var(--space-md) var(--space-sm);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      cursor: pointer;
+      color: var(--tertiary);
+      list-style-position: inside;
+    }
+    .handbook-details summary:hover {
+      background: var(--surface-container-low);
+    }
+    .handbook-details-body {
+      padding: 0 var(--space-md) var(--space-md) var(--space-md);
+    }
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: var(--space-sm) 0;
+      font-size: 0.9375rem;
+    }
+    .ref-table th,
+    .ref-table td {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .ref-table th {
+      border-bottom: 1px solid var(--on-surface);
+      font-weight: 700;
+    }
+
+    .footer-note {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .sr-message {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      min-height: 1.2em;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .workspace-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .nav-panel {
+        border-left: 0;
+        border-top: 2px solid var(--outline-variant);
+        padding-left: 0;
+        padding-top: var(--space-md);
+      }
+      .nav-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+      .controls-panel {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-sm);
+      }
+      .nav-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      .option-btn {
+        grid-template-columns: 32px minmax(0, 1fr);
+      }
+      .option-result-tag {
+        grid-column: 2;
+        justify-self: start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header>
+      <div class="index-header">
+        <span class="index-header-en">CISC3012 · EXAM PREP HANDBOOK · CH4–CH6</span>
+        <span class="index-header-meta">中英雙語對照練習工具 · 繁體中文（臺灣）</span>
+      </div>
+      <div class="hero-block">
+        <h1 class="hero-title">CISC3012 Ch4–Ch6 人工智慧選擇題雙語練習手冊</h1>
+        <p class="hero-lede">針對英文考卷設計的「英中對照」精練工具，涵蓋 <strong>Ch4 啟發式與區域搜尋</strong>、<strong>Ch5 限制滿足問題（CSP）</strong> 與 <strong>Ch6 命題邏輯（PL）對比一階邏輯（FOL）</strong>。每題皆附詳細中文解析、陷阱辨析與高頻英文詞彙。</p>
+      </div>
+    </header>
+
+    <!-- Telemetry Strip -->
+    <section aria-label="練習進度統計">
+      <div class="stats-grid">
+        <div class="stat-tile">
+          <div class="stat-label">作答進度</div>
+          <div class="stat-value" id="stat-progress">0 / 18</div>
+          <div class="stat-sub" id="stat-progress-sub">尚未開始作答</div>
+        </div>
+        <div class="stat-tile stat-tile--positive">
+          <div class="stat-label">目前正確率</div>
+          <div class="stat-value" id="stat-accuracy">—</div>
+          <div class="stat-sub" id="stat-correct-count">答對 0 題</div>
+        </div>
+        <div class="stat-tile stat-tile--warning">
+          <div class="stat-label">錯題與標記</div>
+          <div class="stat-value" id="stat-review">0</div>
+          <div class="stat-sub" id="stat-review-sub">含錯題與收藏題目</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">各章掌握度</div>
+          <div class="stat-value" id="stat-chapters">0 / 0 / 0</div>
+          <div class="stat-sub">Ch4 / Ch5 / Ch6 答對題數</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls Toolbar -->
+    <section class="controls-panel" aria-label="篩選與練習模式設定">
+      <div class="control-group">
+        <span class="control-label">選擇練習範圍（章節／錯題篩選）</span>
+        <div class="filter-row" id="chapter-filters">
+          <button type="button" class="button button--secondary" data-filter="all" aria-pressed="true" onclick="setFilter('all')">全部題目 (18)</button>
+          <button type="button" class="button button--secondary" data-filter="ch4" aria-pressed="false" onclick="setFilter('ch4')">Ch4 啟發式搜尋 (6)</button>
+          <button type="button" class="button button--secondary" data-filter="ch5" aria-pressed="false" onclick="setFilter('ch5')">Ch5 CSP (6)</button>
+          <button type="button" class="button button--secondary" data-filter="ch6" aria-pressed="false" onclick="setFilter('ch6')">Ch6 PL vs FOL (6)</button>
+          <button type="button" class="button button--secondary" data-filter="review" aria-pressed="false" onclick="setFilter('review')">錯題與標記 (<span id="review-filter-count">0</span>)</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">雙語對照與顯示設定</span>
+        <div class="toggles-row">
+          <button type="button" class="button button--secondary" id="btn-bilingual" aria-pressed="true" onclick="toggleBilingual()">中文題幹與選項對照：開啟</button>
+          <button type="button" class="button button--secondary" id="btn-viewmode" aria-pressed="false" onclick="toggleViewMode()">模式：逐題精練</button>
+          <button type="button" class="button button--ghost" id="btn-export" onclick="exportWrongNotes()">匯出複習筆記</button>
+          <button type="button" class="button button--ghost" id="btn-reset" onclick="handleReset(this)">重設作答紀錄</button>
+        </div>
+        <div class="sr-message" id="status-message" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Main Workspace -->
+    <main class="workspace-layout">
+      <section id="question-stage" aria-label="題目作答區"></section>
+
+      <aside class="nav-panel" aria-label="題號導覽與狀態總覽">
+        <h2 class="nav-panel-title">題號導覽</h2>
+        <p class="nav-panel-hint">點擊題號即可跳轉；★ 代表已標記複習。</p>
+        <div class="nav-grid" id="nav-grid"></div>
+        <ul class="legend-list">
+          <li class="legend-item"><span class="legend-swatch legend-swatch--current"></span><span>目前檢視題目</span></li>
+          <li class="legend-item"><span class="legend-swatch legend-swatch--correct"></span><span>作答正確</span></li>
+          <li class="legend-item"><span class="legend-swatch legend-swatch--wrong"></span><span>作答錯誤（建議複習）</span></li>
+          <li class="legend-item"><span class="legend-swatch"></span><span>尚未作答</span></li>
+        </ul>
+      </aside>
+    </main>
+
+    <!-- Reference Cheat-Sheet & High-Probability Essay Prep -->
+    <section class="reference-section" aria-label="考前中英對照速查與問答題重點">
+      <h2 class="reference-heading">Ch4–Ch6 考前核心觀念與申論題（PL vs FOL）速查</h2>
+      <p class="reference-intro">除了選擇題外，第六章「命題邏輯（PL）與一階邏輯（FOL）的差異與優勢」也是申論大題高機率考點。以下整理中英對照表供考前快速複習。</p>
+
+      <details class="handbook-details">
+        <summary>一、Ch6 申論高頻考點：PL 與 FOL 的差異（40% 大題準備）</summary>
+        <div class="handbook-details-body">
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>比較面向</th>
+                <th>Propositional Logic (PL) 命題邏輯</th>
+                <th>First-Order Logic (FOL) 一階邏輯／謂詞邏輯</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>基本元素與表示法</strong></td>
+                <td>只考慮單一事實與真假值（<span class="inline-code">x = True / False</span>），每個格子或情況都需獨立命題（如 <span class="inline-code">P1,1</span>、<span class="inline-code">B1,1</span>）。</td>
+                <td>引入 <strong>物件（Objects）</strong> 與 <strong>屬性／關係／謂詞（Properties / Relations / Predicates）</strong>，例如 <span class="inline-code">brother(x, y)</span>，其中 <span class="inline-code">x, y</span> 可代表任意物件。</td>
+              </tr>
+              <tr>
+                <td><strong>表達能力（Expressiveness）</strong></td>
+                <td><strong>表達能力不足</strong>：無法一次處理一群相似物件，必須逐一列舉（如 <span class="inline-code">1+1=2</span>、<span class="inline-code">2+2=4</span>…）。</td>
+                <td><strong>表達能力強大</strong>：透過謂詞與變數能以一條一般化規則概括大批相似物件，大幅減少規則數量。</td>
+              </tr>
+              <tr>
+                <td><strong>推論與規模擴展（Scalability）</strong></td>
+                <td>4×4 Wumpus 加上 4 種面向（Up/Down/Left/Right）即需 1000+ 條規則；遇到 10×10 或 100×100 地圖會發生規則爆炸。</td>
+                <td>適合大型環境與智慧邏輯代理人（Intelligent Logical Agents），不會因地圖擴大或物件增加而導致規則呈倍數暴增。</td>
+              </tr>
+              <tr>
+                <td><strong>語意解釋與共同限制</strong></td>
+                <td>使用真值表（Truth Tables）或推論規則進行語意解釋。</td>
+                <td>同樣使用語意解釋；但標準 FOL 仍缺少原生機制處理：<strong>分類（Categories）</strong>、<strong>時間（Time / Temporal Logic）</strong> 與 <strong>事件（Events）</strong>。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details class="handbook-details">
+        <summary>二、Ch4 &amp; Ch5 必背英文關鍵詞中英對照表</summary>
+        <div class="handbook-details-body">
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>英文術語</th>
+                <th>繁體中文對照</th>
+                <th>考題常見定義線索</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Admissible Heuristic</strong></td>
+                <td>可容許啟發式函數</td>
+                <td>Never overestimates cost to goal（永不高估到目標的成本），例如直線距離 <span class="inline-code">h_SLD</span>。</td>
+              </tr>
+              <tr>
+                <td><strong>Heuristic Dominance</strong></td>
+                <td>啟發式優勢性／支配性</td>
+                <td>兩者皆可容許且 <span class="inline-code">h2(n) &gt;= h1(n)</span>，則 <span class="inline-code">h2</span> 擴展節點較少（或相等）且仍保最佳解。</td>
+              </tr>
+              <tr>
+                <td><strong>IDA* (Iterative Deepening A*)</strong></td>
+                <td>迭代加深 A* 搜尋</td>
+                <td>結合 ID 與 A* 解決記憶體限制；以 <span class="inline-code">f-cost (g+h)</span> 作為截斷門檻（cutoff），具備完備性與最佳性。</td>
+              </tr>
+              <tr>
+                <td><strong>Local Maxima / Ridges / Plateaux</strong></td>
+                <td>區域極大值／山脊／平原</td>
+                <td>爬山法（Hill-Climbing）三大缺陷；可透過隨機重啟爬山法（RRHC）改善初始狀態。</td>
+              </tr>
+              <tr>
+                <td><strong>MRV (Minimum Remaining Values)</strong></td>
+                <td>最小剩餘值啟發式</td>
+                <td>挑選剩餘合法值「最少」的未指派變數（Fail-first），可提早發現無解並回溯。</td>
+              </tr>
+              <tr>
+                <td><strong>Degree Heuristic (DH)</strong></td>
+                <td>最大度數啟發式</td>
+                <td>當 MRV 平手（如第一步）時，挑選對其他未指派變數擁有最多限制（度數最大）的變數（如 <span class="inline-code">SA</span>）。</td>
+              </tr>
+              <tr>
+                <td><strong>Least-Constraining Value (LCV)</strong></td>
+                <td>最少限制值</td>
+                <td>選定變數後挑選「值」的順序：優先選排除鄰居最少選擇的值，為鄰居保留最大彈性。</td>
+              </tr>
+              <tr>
+                <td><strong>Forward Checking / Min-Conflicts</strong></td>
+                <td>前向檢查／最小衝突法</td>
+                <td>FC 即時刪除鄰居域中不合法的值；Min-Conflicts 屬於區域搜尋，將衝突變數改為產生最少衝突的值。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <footer class="footer-note">
+      資料來源依據 CISC3012 課程投影片 Ch4（Informed Search）、Ch5（Constraint Satisfaction Problem）與 Ch6（Logical Agents / First-Order Logic）整理編寫；作答進度會自動儲存於瀏覽工作區狀態中。
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const QUESTIONS = [
+      {
+        id: `q1`,
+        chapter: `ch4`,
+        chapterLabel: `Ch4 · Informed Search`,
+        topicLabel: `A* Evaluation Function`,
+        stemEn: `In A* search, the evaluation function is defined as f(n) = g(n) + h(n). What do g(n) and h(n) represent, respectively?`,
+        stemZh: `在 A* 搜尋演算法中，評估函數定義為 f(n) = g(n) + h(n)。請問 g(n) 與 h(n) 分別代表什麼意義？`,
+        options: [
+          {
+            en: `g(n) is the estimated cost from n to the goal, and h(n) is the actual cost from the initial state to n.`,
+            zh: `g(n) 是從節點 n 到目標的預估成本；h(n) 是從初始狀態到 n 的實際成本。`
+          },
+          {
+            en: `g(n) is the actual path cost from the initial state to node n, and h(n) is the estimated cost of the cheapest path from n to a goal state.`,
+            zh: `g(n) 是從初始狀態走到節點 n 的「實際路徑成本」；h(n) 是從 n 到目標狀態最低成本路徑的「預估啟發成本」。`
+          },
+          {
+            en: `g(n) is the depth of node n in the search tree, and h(n) is the branching factor of the state space.`,
+            zh: `g(n) 是節點 n 在搜尋樹中的深度；h(n) 是狀態空間的分支因子。`
+          },
+          {
+            en: `g(n) is the step cost to the parent node, and h(n) is the worst-case time complexity to reach the goal.`,
+            zh: `g(n) 是到達父節點的單步成本；h(n) 是到達目標的最壞情況時間複雜度。`
+          }
+        ],
+        answerIndex: 1,
+        explanationMain: `有資訊搜尋（Informed / Heuristic Search）透過特定問題的啟發式知識來估算節點離目標有多近，藉此縮小搜尋樹並解決無資訊搜尋（Uninformed Search）時間與空間複雜度過大的問題。在 Best-first search 中，節點會依照評估函數 f(n) 的「優劣程度（goodness）」排序。A* 結合了「已經走過的實際代價 g(n)」與「未來還需花費的預估代價 h(n)」，總評估值 f(n) = g(n) + h(n) 代表「經過節點 n 到達目標的總估計路徑成本」。`,
+        distractorNotes: [
+          `A 選項把 g(n) 與 h(n) 的定義顛倒了。`,
+          `C 選項混淆了深度（depth d）與分支因子（branching factor b），這是分析時間/空間複雜度的參數而非 A* 的 f(n) 組成。`,
+          `D 選項錯誤，g(n) 計算的是從初始狀態累積至 n 的總成本，並非僅到父節點的單步成本，h(n) 也不是複雜度。`
+        ],
+        vocab: [
+          { en: `Evaluation function f(n)`, zh: `評估函數` },
+          { en: `Heuristic function h(n)`, zh: `啟發式函數（預估至目標成本）` },
+          { en: `Actual path cost g(n)`, zh: `從起點至目前節點的實際路徑成本` }
+        ]
+      },
+      {
+        id: `q2`,
+        chapter: `ch4`,
+        chapterLabel: `Ch4 · Informed Search`,
+        topicLabel: `Admissibility`,
+        stemEn: `What does it mean for a heuristic function h(n) to be admissible (such as straight-line distance h_SLD in a map-routing problem)?`,
+        stemZh: `啟發式函數 h(n) 具備「可容許性（admissible）」（例如地圖尋路中的直線距離 h_SLD）是什麼意思？`,
+        options: [
+          {
+            en: `h(n) never overestimates the true cost from node n to reach the goal.`,
+            zh: `h(n) 永遠不會高估（never overestimates）從節點 n 到達目標的真實成本。`
+          },
+          {
+            en: `h(n) always overestimates the true cost to prune suboptimal branches faster.`,
+            zh: `h(n) 總是高估真實成本，以便更快剪除次佳分支。`
+          },
+          {
+            en: `h(n) must equal the exact optimal cost h*(n) for every node in the tree.`,
+            zh: `h(n) 必須對搜尋樹中的每個節點都剛好等於真實最佳成本 h*(n)。`
+          },
+          {
+            en: `h(n) ignores the path cost g(n) so that search always moves greedily.`,
+            zh: `h(n) 會忽略路徑成本 g(n)，使搜尋永遠採取貪婪策略。`
+          }
+        ],
+        answerIndex: 0,
+        explanationMain: `根據 Ch4 定義，h(n) 若為「可容許（admissible）」，代表它「永不高估由 n 到目標的成本」，即對於所有節點皆滿足 0 <= h(n) <= h*(n)（其中 h*(n) 是真實最小成本）。我們可以「低估（underestimate）」，但絕對不能「高估」。以直線距離 h_SLD（Straight Line Distance）為例，兩點之間直線距離永遠是最短路徑，實際道路只會比直線更長或一樣長，因此 h_SLD 必定不會高估，能保證 A*（樹狀搜尋）找到最佳解（Optimality）。`,
+        distractorNotes: [
+          `B 選項錯誤：一旦 h(n) 高估了實際成本，A* 就可能錯過真正的最佳路徑，失去最佳性（Optimality）。`,
+          `C 選項過於嚴格：可容許性允許低估（h(n) <= h*(n)），不要求剛好等於真實成本（例如 h(n)=0 也是可容許的）。`,
+          `D 選項描述的是 Greedy Best-First Search（僅看 h(n)），而非 Admissibility 的定義。`
+        ],
+        vocab: [
+          { en: `Admissible heuristic`, zh: `可容許啟發式函數（永不高估）` },
+          { en: `Overestimate / Underestimate`, zh: `高估／低估` },
+          { en: `Straight-Line Distance (h_SLD)`, zh: `直線距離啟發值` }
+        ]
+      },
+      {
+        id: `q3`,
+        chapter: `ch4`,
+        chapterLabel: `Ch4 · Informed Search`,
+        topicLabel: `Heuristic Dominance`,
+        stemEn: `Suppose both h1(n) and h2(n) are admissible heuristics for the same search problem, and h2(n) >= h1(n) holds for all nodes n. Which statement is TRUE?`,
+        stemZh: `假設 h1(n) 與 h2(n) 對同一問題而言都是可容許的啟發式函數，且對所有節點 n 皆滿足 h2(n) >= h1(n)。下列何者正確？`,
+        options: [
+          {
+            en: `h1 dominates h2, so A* with h1 expands fewer nodes than A* with h2.`,
+            zh: `h1 支配（dominates）h2，因此使用 h1 的 A* 擴展的節點會比 h2 更少。`
+          },
+          {
+            en: `h2 dominates h1, so A* using h2 will never expand more nodes than A* using h1 (and usually expands fewer) while remaining optimal.`,
+            zh: `h2 支配（dominates）h1，因此使用 h2 的 A* 擴展的節點數不會多於 h1（通常更少），且仍保證找到最佳解。`
+          },
+          {
+            en: `h2 loses admissibility because its values are larger than h1.`,
+            zh: `h2 因為數值比 h1 大，所以會喪失可容許性。`
+          },
+          {
+            en: `h1 and h2 must always expand the exact same number of nodes because both are admissible.`,
+            zh: `只要兩者皆可容許，h1 與 h2 擴展的節點數量必定完全相同。`
+          }
+        ],
+        answerIndex: 1,
+        explanationMain: `這是「啟發式優勢性／支配性（Heuristic Dominance）」的核心性質：當兩個啟發式函數皆為可容許（即 h1(n) <= h2(n) <= h*(n)），數值較大且較貼近真實成本 h*(n) 的 h2 被稱為「支配（dominates）」h1。因為 h2 的估算更精準（低估幅度較小），A* 產生的 f(n) 門檻較緊，不會白白去擴展那些 f(n) 看似很低、實際卻很遠的無效節點，進而在不破壞最佳性的前提下顯著提升搜尋效率。`,
+        distractorNotes: [
+          `A 選項方向相反：數值越大（在不超過 h* 的前提下）的啟發函數才具有優勢性。`,
+          `C 選項錯誤：題目已前提說明「both h1 and h2 are admissible」，因此 h2 依然 <= h*(n)，完全可容許。`,
+          `D 選項錯誤：例如極端情況 h1(n) = 0（退化成 Uniform-Cost Search）比一個有資訊的 h2 擴展的節點多出非常多。`
+        ],
+        vocab: [
+          { en: `Dominance (h2 dominates h1)`, zh: `優勢性／支配性` },
+          { en: `Node expansion`, zh: `節點擴展數量` },
+          { en: `Optimality`, zh: `最佳性（保證找到最低成本解）` }
+        ]
+      },
+      {
+        id: `q4`,
+        chapter: `ch4`,
+        chapterLabel: `Ch4 · Informed Search`,
+        topicLabel: `Memory-Bounded Search & IDA*`,
+        stemEn: `Why is Iterative Deepening A* (IDA*) used to address memory constraints in informed search, and what does it use for its cutoff?`,
+        stemZh: `為什麼會使用迭代加深 A*（IDA*）來解決有資訊搜尋的記憶體限制問題？它使用什麼作為每次迭代的截斷（cutoff）標準？`,
+        options: [
+          {
+            en: `It uses tree depth d as the cutoff and trades away completeness to save memory.`,
+            zh: `它以樹深度 d 作為截斷標準，並犧牲完備性來節省記憶體。`
+          },
+          {
+            en: `It combines Iterative Deepening with A* to reduce memory usage while remaining complete and optimal, using f-cost (g + h) as the cutoff instead of depth d or path cost p.`,
+            zh: `它結合迭代加深（ID）與 A* 以有效降低記憶體需求，同時維持完備性與最佳性，並改以 f-cost（g + h）作為截斷標準而非深度 d 或路徑成本 p。`
+          },
+          {
+            en: `It keeps every generated node permanently in a global priority queue.`,
+            zh: `它將所有生成的節點永久儲存在全域優先佇列中。`
+          },
+          {
+            en: `It uses only h(n) as the cutoff and discards g(n) to avoid storing path costs.`,
+            zh: `它只使用 h(n) 作為截斷標準並捨棄 g(n)，以避免儲存路徑成本。`
+          }
+        ],
+        answerIndex: 1,
+        explanationMain: `根據 Ch4 投影片重點：記憶體限制往往比時間限制更關鍵，因為時間久一點仍能找到解，但記憶體不足會直接失敗。IDA*（Iterative Deepening A*）結合了 Iterative Deepening（線性空間複雜度，大幅減少記憶體消耗）與 A* 的評估策略。因此它本質上仍是 A*，保留了完備性（Complete）與最佳性（Optimal）；差別在於傳統 IDS 用深度 d 截斷，而 IDA* 改用 f-cost（g + h）作為每次搜尋的 cutoff 門檻（逐步放寬 f 門檻，直到找到目標）。`,
+        distractorNotes: [
+          `A 選項錯誤：用深度 d 截斷的是傳統 IDS，且 IDA* 並未犧牲完備性。`,
+          `C 選項描述的是標準 A* 的做法（將節點留在記憶體佇列中），這正是導致 A* 記憶體耗盡的原因。`,
+          `D 選項錯誤：若捨棄 g(n) 就無法保證找到總成本最低的最佳解，IDA* 的截斷值是 f = g + h。`
+        ],
+        vocab: [
+          { en: `Memory-bounded search`, zh: `記憶體受限搜尋` },
+          { en: `Cutoff`, zh: `截斷門檻` },
+          { en: `Complete and optimal`, zh: `具備完備性與最佳性` }
+        ]
+      },
+      {
+        id: `q5`,
+        chapter: `ch4`,
+        chapterLabel: `Ch4 · Local Search`,
+        topicLabel: `Hill-Climbing Drawbacks & RRHC`,
+        stemEn: `During hill-climbing search on a state-space grid, the algorithm oscillates from side to side across a rising slope because no single operator moves directly along the crest. Which drawback is this, and how does Random-Restart Hill-Climbing (RRHC) address poor starting states?`,
+        stemZh: `在狀態空間網格上執行爬山搜尋（Hill-climbing）時，若因為沒有能直接沿著最高線移動的動作算子，導致搜尋在上升斜坡兩側來回震盪、進展緩慢，這是哪一種缺陷？「隨機重啟爬山法（RRHC）」又如何改善初始狀態不佳的問題？`,
+        options: [
+          {
+            en: `Plateau; RRHC keeps only the very first random restart regardless of its evaluation value.`,
+            zh: `平原（Plateau）；RRHC 無論評分高低只保留第一次隨機重啟的結果。`
+          },
+          {
+            en: `Ridge; RRHC conducts a series of hill-climbing searches from randomly generated initial states and saves the best result found.`,
+            zh: `山脊（Ridge）；RRHC 從多個隨機生成的初始狀態反覆執行爬山搜尋，並保留目前找到的最佳結果。`
+          },
+          {
+            en: `Local maximum; RRHC converts the search into an uninformed breadth-first search.`,
+            zh: `區域極大值（Local maximum）；RRHC 會把搜尋轉為無資訊的廣度優先搜尋。`
+          },
+          {
+            en: `Shoulder; RRHC always guarantees finding the global maximum in a single run.`,
+            zh: `肩部（Shoulder）；RRHC 保證在單次執行內一定找到全域極大值。`
+          }
+        ],
+        answerIndex: 1,
+        explanationMain: `Ch4 列出了爬山搜尋（又稱 greedy local search，只抓眼前最好的鄰居而不往後看）的三大缺陷：\n1. Local maxima（區域極大值）：比全域最高峰矮的小山峰，爬上去就停住了。\n2. Ridges（山脊）：網格狀的狀態空間重疊在由左往右上升的山脊上，除非剛好有沿脊頂移動的算子，否則搜尋只會在山脊兩側來回震盪，幾乎沒有進展。\n3. Plateaux / Shoulder（平原／肩部）：評估函數平坦的區域，無法分辨往哪個方向走更好。\n針對初始狀態不好導致卡關的問題，Random-Restart Hill-Climbing（RRHC）會從隨機產生的多個初始狀態分別做爬山搜尋，最後記錄並保存找到的最佳解。`,
+        distractorNotes: [
+          `A 選項錯誤：Plateau（平原）是指評估值完全平坦、無梯度可循的區域；且 RRHC 會保存「最好（best）」的結果而非第一次。`,
+          `C 選項錯誤：Local maximum 是指局部小高峰（周圍鄰居都比自己差），不會發生在上升斜坡上來回震盪；RRHC 仍是多次局部爬山搜尋，非 BFS。`,
+          `D 選項錯誤：RRHC 需要執行多次隨機重啟（例如固定次數），並非單次執行。`
+        ],
+        vocab: [
+          { en: `Ridges / Plateaux / Local maxima`, zh: `山脊／平原／區域極大值` },
+          { en: `Greedy local search`, zh: `貪婪區域搜尋` },
+          { en: `Random-restart hill-climbing (RRHC)`, zh: `隨機重啟爬山法` }
+        ]
+      },
+      {
+        id: `q6`,
+        chapter: `ch4`,
+        chapterLabel: `Ch4 · Local Search`,
+        topicLabel: `Genetic Algorithms`,
+        stemEn: `As a variant of stochastic beam search, how does a Genetic Algorithm (GA) generate new successor states?`,
+        stemZh: `作為隨機束搜尋（stochastic beam search）的一種變體，基因演算法（Genetic Algorithm, GA）如何產生新的後代狀態（successor states）？`,
+        options: [
+          {
+            en: `By modifying a single best state deterministically using steepest-ascent hill climbing.`,
+            zh: `透過最陡上升爬山法確定性地修改單一最佳狀態。`
+          },
+          {
+            en: `By combining two parent states from a population of k individuals (represented as finite-alphabet strings) to produce offspring.`,
+            zh: `從包含 k 個個體（以有限字母表字串表示）的族群中，將「兩個親代狀態（two parent states）」結合以產生後代（offspring）。`
+          },
+          {
+            en: `By expanding all paths in order of f(n) = g(n) + h(n) until the goal is reached.`,
+            zh: `依照 f(n) = g(n) + h(n) 順序擴展所有路徑直到抵達目標。`
+          },
+          {
+            en: `By assigning one CSP variable at a time and backtracking upon conflict.`,
+            zh: `一次指派一個 CSP 變數，發生衝突時立即回溯。`
+          }
+        ],
+        answerIndex: 1,
+        explanationMain: `根據 Ch4 對基因演算法（GA）的定義：GA 是隨機束搜尋（stochastic beam search）的變體，關鍵差別在於「後代狀態（offspring）是由兩個親代狀態（two parent states）結合（crossover 交配重組）而成，而不是只修改單一狀態」。GA 的運作流程先建立一個包含 k 個隨機生成狀態的族群（population），每個狀態稱為個體（individual），並表示為有限字母表上的字串（例如二進位或 1 到 8 的數字串），接著依適應度選擇親代、交配產生後代並進行突變。`,
+        distractorNotes: [
+          `A 選項描述的是單一狀態的局部修改（Hill-climbing），並非 GA 雙親結合的機制。`,
+          `C 選項是 A* 搜尋樹演算法，與基於族群的演化區域搜尋無關。`,
+          `D 選項是 Ch5 的 CSP 回溯搜尋（Backtracking search）。`
+        ],
+        vocab: [
+          { en: `Population / Individual`, zh: `族群（k 個狀態）／個體` },
+          { en: `Offspring`, zh: `後代（由雙親狀態結合產生）` },
+          { en: `Finite alphabet string`, zh: `有限字母表上的字串表示法` }
+        ]
+      },
+      {
+        id: `q7`,
+        chapter: `ch5`,
+        chapterLabel: `Ch5 · CSP`,
+        topicLabel: `CSP Formulation & Constraint Graph`,
+        stemEn: `Why do we formulate problems as Constraint Satisfaction Problems (CSPs) using a constraint graph (N, A), and what do N and A represent?`,
+        stemZh: `為什麼我們要把問題正規化為限制滿足問題（CSP）並表示為限制圖（Constraint Graph, (N, A)）？其中 N 與 A 分別代表什麼？`,
+        options: [
+          {
+            en: `To provide a standard, structured representation so general-purpose algorithms work across problems; N is the set of variables and A is the set of constraints.`,
+            zh: `為了提供標準化且結構化的表示法，使通用演算法與啟發式可跨問題套用；N 代表變數集合，A 代表限制條件集合。`
+          },
+          {
+            en: `To require problem-specific heuristics like h_SLD for every domain; N is the set of goal states and A is the set of actions.`,
+            zh: `為了讓每個領域都必須設計像 h_SLD 的專屬啟發式；N 是目標狀態集合，A 是動作集合。`
+          },
+          {
+            en: `To convert all continuous problems into Propositional Logic truth tables; N is the number of rows and A is the alphabet.`,
+            zh: `為了將所有連續問題轉換成命題邏輯真值表；N 是列數，A 是字母表。`
+          },
+          {
+            en: `To eliminate variables from the search space; N is the initial state and A is the admissible cost.`,
+            zh: `為了從搜尋空間中移除變數；N 是初始狀態，A 是可容許成本。`
+          }
+        ],
+        answerIndex: 0,
+        explanationMain: `Ch5 開頭比較了 Ch3/Ch4 與 CSP 的核心差異：先前章節的表示法與啟發式（例如直線距離 h_SLD）都是「針對特定問題（problem-specific）」設計的，無法直接套用到其他問題。為了提供「通用性（generality）」，CSP 將所有問題統一表示為一組「變數（Variables）＋ 合法值域（Domains）＋ 限制條件（Constraints）」，並用限制圖（Constraint Graph）(N, A) 表達：N（Nodes 節點）= 變數集合，A（Arcs 弧線）= 限制條件集合。如此一來，後繼函數與目標測試都能以通用方式撰寫，所有啟發式（MRV、FC 等）也都是通用的，能大幅降低搜尋計算複雜度。`,
+        distractorNotes: [
+          `B 選項正好說反：CSP 的目的就是「擺脫」如 h_SLD 這類無法跨問題使用的專屬啟發式。`,
+          `C 選項將 CSP 限制圖與 Ch6 的命題邏輯真值表混淆。`,
+          `D 選項錯誤，CSP 的核心就是對變數指派合法值，不會移除變數。`
+        ],
+        vocab: [
+          { en: `Constraint Satisfaction Problem (CSP)`, zh: `限制滿足問題` },
+          { en: `Constraint Graph (N, A)`, zh: `限制圖（節點 N = 變數；弧線 A = 限制）` },
+          { en: `General-purpose heuristics`, zh: `通用型啟發式策略` }
+        ]
+      },
+      {
+        id: `q8`,
+        chapter: `ch5`,
+        chapterLabel: `Ch5 · CSP`,
+        topicLabel: `Backtracking Search`,
+        stemEn: `How does standard Backtracking Search work in a CSP, and why is plain backtracking often inefficient without heuristics?`,
+        stemZh: `CSP 中的標準回溯搜尋（Backtracking Search）如何運作？為什麼沒有搭配啟發式的「單純回溯（plain backtracking）」通常效率不佳？`,
+        options: [
+          {
+            en: `It assigns values to all variables simultaneously and restarts from scratch on conflict; it is slow because it uses too much memory.`,
+            zh: `它同時為所有變數賦值，一發生衝突就全部重來；它慢是因為佔用過多記憶體。`
+          },
+          {
+            en: `It assigns values to one variable at a time and backtracks when a variable has no legal values left; plain backtracking is an uninformed search.`,
+            zh: `它嚴格採取「一次一個變數（one-at-a-time）」依序賦值，當某變數沒有合法值可用時便回溯；單純回溯屬於無資訊搜尋（uninformed search），因此效率較低。`
+          },
+          {
+            en: `It combines two parent states at each step like a Genetic Algorithm, making it non-deterministic.`,
+            zh: `它像基因演算法一樣在每一步結合兩個親代狀態，導致具非確定性。`
+          },
+          {
+            en: `It expands nodes using f(n) = g(n) + h_SLD, which cannot detect constraint violations early.`,
+            zh: `它使用 f(n) = g(n) + h_SLD 擴展節點，因此無法提早偵測限制違規。`
+          }
+        ],
+        answerIndex: 1,
+        explanationMain: `根據 Ch5 投影片：在 CSP 中，因為變數指派順序是可以交換的（commutative），搜尋時嚴格採用「一次賦值一個變數（one-at-a-time）」的回溯搜尋（Backtracking search，如 PROLOG 的運作方式）。當某個變數沒有任何合法值可以填入時，演算法就往回退一步（backtrack）更換前一個變數的值。然而，沒有任何引導的「單純回溯（plain backtracking）」本質上仍是無資訊搜尋（uninformed search），會浪費大量時間在註定失敗的分支上，必須靠 MRV、DH、LCV、Forward Checking 等通用啟發式來大幅加速。`,
+        distractorNotes: [
+          `A 選項錯誤：「一次全部指派再逐一修改」是區域搜尋（如 Min-Conflicts）的做法，而非 Backtracking。`,
+          `C 選項描述的是 Ch4 的基因演算法。`,
+          `D 選項錯誤：CSP 並不依賴路徑成本 g(n) 與直線距離 h_SLD。`
+        ],
+        vocab: [
+          { en: `Backtracking search`, zh: `回溯搜尋` },
+          { en: `One-at-a-time assignment`, zh: `一次賦值一個變數` },
+          { en: `No legal values left`, zh: `無剩餘合法值可用` }
+        ]
+      },
+      {
+        id: `q9`,
+        chapter: `ch5`,
+        chapterLabel: `Ch5 · CSP`,
+        topicLabel: `Minimum Remaining Values (MRV)`,
+        stemEn: `Why does the Minimum Remaining Values (MRV) heuristic improve backtracking performance by 3 to 3,000 times compared to plain backtracking?`,
+        stemZh: `為什麼「最小剩餘值（MRV）」啟發式能讓回溯搜尋的效能比單純回溯提升 3 到 3,000 倍？`,
+        options: [
+          {
+            en: `MRV selects the variable with the most remaining legal values so the agent avoids failure for as long as possible.`,
+            zh: `MRV 挑選剩餘合法值「最多」的變數，讓代理人盡可能晚一點才遇到失敗。`
+          },
+          {
+            en: `MRV selects the variable with the fewest remaining legal values ("fail-first"), detecting inevitable failure immediately and avoiding pointless searches through other variables.`,
+            zh: `MRV 挑選剩餘合法值「最少」的變數（先失敗原則 fail-first），能立即偵測必然發生的失敗，避免在其他變數上做無意義的搜尋。`
+          },
+          {
+            en: `MRV selects the value that maximizes the choices left for neighboring variables.`,
+            zh: `MRV 是用來挑選「值」的啟發式，選擇能替鄰居保留最多選項的值。`
+          },
+          {
+            en: `MRV runs hill-climbing after every backtracking step to escape local maxima.`,
+            zh: `MRV 在每次回溯後執行爬山法，藉此跳脫區域極大值。`
+          }
+        ],
+        answerIndex: 1,
+        explanationMain: `MRV（Minimum Remaining Values，最小剩餘值）回答的是「接下來應該選哪一個變數來賦值？」。它的核心精神是「Fail-first（盡早失敗）」：假設未指派的變數 X 目前只剩下 0 個或 1 個合法值，它最容易卡關甚至已經無解。MRV 會優先挑選 X，如果 X 無解就會「立刻偵測到失敗並回溯」，避免先去展開其他還有好幾個選擇的變數、浪費大量搜尋時間後才發現 X 根本行不通。Ch5 指出 BT + MRV 比單純 BT 快上 3 到 3,000 倍。`,
+        distractorNotes: [
+          `A 選項是反向陷阱：選最多合法值會把必定無解的變數拖到最後才發現，造成搜尋樹大爆炸。`,
+          `C 選項描述的是 Least-Constraining Value（LCV），要注意 MRV 選的是「變數（variable）」，LCV 選的才是「值（value）」。`,
+          `D 選項混用了爬山法與區域極大值的概念。`
+        ],
+        vocab: [
+          { en: `Minimum Remaining Values (MRV)`, zh: `最小剩餘值啟發式` },
+          { en: `Detect failure immediately`, zh: `立即偵測失敗` },
+          { en: `Pointless searches`, zh: `無意義的搜尋分支` }
+        ]
+      },
+      {
+        id: `q10`,
+        chapter: `ch5`,
+        chapterLabel: `Ch5 · CSP`,
+        topicLabel: `Degree Heuristic (DH)`,
+        stemEn: `At the very first step of the Australia map-coloring CSP, all seven regions (WA, NT, Q, NSW, V, SA, T) have 3 legal colors {Red, Green, Blue}. Why does MRV not help here, and which variable does the Degree Heuristic (DH) select?`,
+        stemZh: `在澳洲地圖著色 CSP 的第一步，七個區域（WA, NT, Q, NSW, V, SA, T）最初都有 3 種合法顏色 {紅, 綠, 藍}。為何此時 MRV 派不上用場？「度數啟發式（Degree Heuristic, DH）」又會選擇哪一個變數？`,
+        options: [
+          {
+            en: `All regions tie with 3 remaining values, so MRV cannot break the tie; DH selects T (degree 0) because it has no constraints on other variables.`,
+            zh: `所有區域都平手（皆為 3 個剩餘值），MRV 無法分辨；DH 會選 T（度數 0），因為它對其他變數沒有任何限制。`
+          },
+          {
+            en: `All regions tie with 3 remaining values, so MRV cannot distinguish them; DH selects SA (degree 5) because it has the maximum number of constraints on other unassigned variables.`,
+            zh: `所有區域都平手（皆為 3 個剩餘值），MRV 無法做決定；DH 會選 SA（度數 5），因為它對其他未指派變數擁有「最多限制條件」。`
+          },
+          {
+            en: `MRV always selects the color Red first; DH is only used to pick colors after SA is assigned.`,
+            zh: `MRV 永遠先選紅色；DH 只有在 SA 賦值後才用來挑選顏色。`
+          },
+          {
+            en: `MRV fails because 3 colors are too few; DH randomly restarts the map coloring from T.`,
+            zh: `MRV 失效是因為 3 種顏色太少；DH 會從 T 開始隨機重啟地圖著色。`
+          }
+        ],
+        answerIndex: 1,
+        explanationMain: `在第一步尚未填入任何顏色時，所有地區的剩餘合法值數量都是 3（Red, Green, Blue），MRV 面對平手毫無用武之地。此時就需要「度數啟發式（Degree Heuristic, DH）」作為第一步的助手或平手打破者（tie-breaker）：DH 會選擇「對其他未指派變數擁有最多限制條件」的變數（即在限制圖中連接邊數／度數最大的節點）。在澳洲地圖中，南澳 SA 與 WA、NT、Q、NSW、V 五個州相鄰，度數高達 5（其他地區為 2 或 3，塔斯馬尼亞 T 則為 0），因此 DH 會優先選 SA。Ch5 也提醒：雖然加上 DH 有時能一路無錯完成著色，但整體而言 MRV 依然更強大，DH 主要扮演第一步或平手時的輔助角色。`,
+        distractorNotes: [
+          `A 選項相反：T（Tasmania）度數為 0，對其他地區毫無影響，若先選 T 完全無法縮小其他變數的限制。`,
+          `C 選項錯誤：MRV 與 DH 都是「變數選擇（variable ordering）」啟發式，不是用來選顏色的。`,
+          `D 選項無根據，3 種顏色對澳洲地圖已有解，且 DH 並非隨機重啟。`
+        ],
+        vocab: [
+          { en: `Degree Heuristic (DH)`, zh: `最大度數啟發式` },
+          { en: `Tie-breaker / First step assistant`, zh: `平手打破者／第一步輔助策略` },
+          { en: `Unassigned variables`, zh: `尚未指派值的變數` }
+        ]
+      },
+      {
+        id: `q11`,
+        chapter: `ch5`,
+        chapterLabel: `Ch5 · CSP`,
+        topicLabel: `LCV & Forward Checking`,
+        stemEn: `Suppose {WA = red, NT = green} in Australia map coloring, and the next variable selected is Q (which neighbors NT and SA). Which color does Least-Constraining Value (LCV) prefer for Q, and what does Forward Checking (FC) do upon assignment?`,
+        stemZh: `承接澳洲地圖著色問題，若目前已有 {WA = red, NT = green}，下一個選定的變數是 Q（相鄰 NT 與 SA）。「最少限制值（LCV）」會偏好幫 Q 填入哪種顏色？而「前向檢查（Forward Checking, FC）」在賦值時又會做什麼？`,
+        options: [
+          {
+            en: `LCV prefers Q = blue because it eliminates all choices for SA; FC assigns all remaining variables at the same time.`,
+            zh: `LCV 偏好 Q = blue，因為這樣能把 SA 的選擇全部消滅；FC 會同時替所有剩餘變數完成賦值。`
+          },
+          {
+            en: `LCV prefers Q = red because it leaves SA = blue available (removing fewer choices for neighbors); FC immediately deletes inconsistent values from unassigned neighbors' domains to detect dead ends early.`,
+            zh: `LCV 偏好 Q = red，因為這能替鄰居 SA 保留 blue（排除鄰居最少選擇）；FC 則會在賦值當下立即從未指派鄰居的值域中刪除衝突值，提早發現死路。`
+          },
+          {
+            en: `LCV prefers Q = green to match NT; FC ignores neighbor domains until the very end of the tree.`,
+            zh: `LCV 偏好 Q = green 以配合 NT；FC 會等到整棵搜尋樹結束後才檢查鄰居值域。`
+          },
+          {
+            en: `LCV chooses which variable to assign next; FC counts the degree of T.`,
+            zh: `LCV 用來決定下一個要指派的變數；FC 用來計算 T 的度數。`
+          }
+        ],
+        answerIndex: 1,
+        explanationMain: `這題整合了 Ch5 兩個重要機制：\n1. Least-Constraining Value（LCV，最少限制值）：當變數（這裡是 Q）已經選定後，LCV 決定「先試哪一個值」。原則是選擇「排除鄰居最少選擇的值」（與變數選擇的 fail-first 相反，值選擇要讓後續成功機會最大）。因為 WA=red、NT=green，與 NT 相鄰的 Q 只能選 red 或 blue；同時 SA 也與 WA(red)、NT(green) 相鄰，所以 SA 目前只剩 blue。如果選 Q=blue，SA 就沒有任何顏色可選了；若選 Q=red，SA 還可以選 blue，因此 LCV 偏好 Q=red。\n2. Forward Checking（FC，前向檢查）：每當一個變數被賦值時，FC 會檢查所有與它相連且尚未賦值的鄰居，並立刻從鄰居的合法值域中刪掉會產生衝突的值。一旦發現某個鄰居的值域變成空集合，就立即觸發回溯，不必繼續往下白忙。`,
+        distractorNotes: [
+          `A 選項剛好搞反 LCV 的精神：我們只要找到一組合法解即可，所以選「值」時應保留最大彈性，而非故意堵死 SA。`,
+          `C 選項錯誤：Q 與 NT 相鄰，不可同為 green；且 FC 是「即時（forward）」修剪鄰居值域，不會等到最後才檢查。`,
+          `D 選項混淆了變數選擇（MRV/DH）與值選擇（LCV）的職責。`
+        ],
+        vocab: [
+          { en: `Least-Constraining Value (LCV)`, zh: `最少限制值（保留鄰居最多選擇）` },
+          { en: `Forward Checking (FC)`, zh: `前向檢查（即時刪除衝突值）` },
+          { en: `Neighboring variables`, zh: `限制圖中的相鄰變數` }
+        ]
+      },
+      {
+        id: `q12`,
+        chapter: `ch5`,
+        chapterLabel: `Ch5 · CSP`,
+        topicLabel: `Min-Conflicts Heuristic`,
+        stemEn: `How does the Min-Conflicts heuristic solve a CSP (such as a large N-Queens problem), and what class of algorithm does it belong to?`,
+        stemZh: `「最小衝突（Min-Conflicts）」啟發式如何求解 CSP（例如大規模的 N 皇后問題），它屬於哪一類搜尋演算法？`,
+        options: [
+          {
+            en: `It is a local search / iterative repair method that starts with a complete assignment and repeatedly reassigns a conflicted variable to the value minimizing conflicts with other variables.`,
+            zh: `它屬於區域搜尋／迭代修復方法：從一組完整的初始指派開始，反覆挑選一個發生衝突的變數，並將它改為與其他變數產生「最少衝突數」的值。`
+          },
+          {
+            en: `It is an uninformed breadth-first tree search that assigns one variable at a time from an empty state.`,
+            zh: `它是一種無資訊的廣度優先樹狀搜尋，從空狀態開始一次賦值一個變數。`
+          },
+          {
+            en: `It converts the CSP into First-Order Logic predicates before running resolution.`,
+            zh: `它會先把 CSP 轉換成一階邏輯謂詞，再執行歸結推論。`
+          },
+          {
+            en: `It selects the variable with degree 0 first and refuses to modify any already-assigned variable.`,
+            zh: `它優先挑選度數為 0 的變數，且一旦賦值就絕不修改已指派的變數。`
+          }
+        ],
+        answerIndex: 0,
+        explanationMain: `除了系統性的回溯搜尋（Backtracking + MRV/FC）之外，CSP 也可以用「區域搜尋（Local Search）」來解，代表方法就是 Min-Conflicts（最小衝突啟發式）。它不像回溯法從空狀態一次填一個變數，而是採用「完整狀態公式（complete-state formulation）」：一開始就幫所有變數都隨便填上一個值（此時通常存在許多衝突），接著在每一步隨機挑出一個目前有違反限制的變數，在它的值域中選出「能讓總衝突次數降到最低」的新值並替換上去（實質上是沿著「減少衝突數」的方向做爬山搜尋），能以極少的步數解決百萬規模的 N-Queens 問題。`,
+        distractorNotes: [
+          `B 選項錯誤：從空狀態一次填一個變數的是 Backtracking，且 Min-Conflicts 具有明確的衝突數啟發式，並非 uninformed。`,
+          `C 選項混入了 Ch6 的邏輯推論方法。`,
+          `D 選項錯誤：「絕不修改已指派變數」是沒有回溯或修復能力的意思，恰與 Min-Conflicts 透過不斷替換衝突變數值的本質相反。`
+        ],
+        vocab: [
+          { en: `Min-Conflicts heuristic`, zh: `最小衝突啟發式` },
+          { en: `Iterative repair / Local search`, zh: `迭代修復／區域搜尋` },
+          { en: `Conflicted variable`, zh: `發生限制衝突的變數` }
+        ]
+      },
+      {
+        id: `q13`,
+        chapter: `ch6`,
+        chapterLabel: `Ch6 · Logical Agents`,
+        topicLabel: `Propositional Logic Inference`,
+        stemEn: `Consider the Wumpus World Propositional Logic rules: R1: ¬P1,1; R2: B1,1 ⇔ (P1,2 ∨ P2,1); R3: B2,1 ⇔ (P1,1 ∨ P2,2 ∨ P3,1); R4: ¬B1,1; R5: B2,1. What can the logical agent deduce with certainty?`,
+        stemZh: `已知 Wumpus World 命題邏輯規則如下：R1: ¬P1,1；R2: B1,1 ⇔ (P1,2 ∨ P2,1)；R3: B2,1 ⇔ (P1,1 ∨ P2,2 ∨ P3,1)；R4: ¬B1,1；R5: B2,1。邏輯代理人可以確定推論出什麼結論？`,
+        options: [
+          {
+            en: `Square (1,2) definitely contains a pit (P1,2 is True) because B2,1 is True.`,
+            zh: `因為 B2,1 為真，所以 (1,2) 一定有陷阱（P1,2 為真）。`
+          },
+          {
+            en: `Both (1,2) and (2,1) have no pit (¬P1,2 and ¬P2,1), and at least one of (2,2) or (3,1) contains a pit (P2,2 ∨ P3,1).`,
+            zh: `(1,2) 與 (2,1) 都沒有陷阱（¬P1,2 且 ¬P2,1），並且 (2,2) 或 (3,1) 之中至少有一格有陷阱（P2,2 ∨ P3,1）。`
+          },
+          {
+            en: `Both (2,2) and (3,1) must simultaneously contain pits (P2,2 ∧ P3,1).`,
+            zh: `(2,2) 與 (3,1) 兩格必須「同時」都有陷阱（P2,2 ∧ P3,1）。`
+          },
+          {
+            en: `Square (1,1) contains a pit (P1,1 is True) because B2,1 is True.`,
+            zh: `因為 B2,1 為真，所以 (1,1) 有陷阱（P1,1 為真）。`
+          }
+        ],
+        answerIndex: 1,
+        explanationMain: `讓我們用 Ch6 投影片中的 R1–R5 逐步推論：\n1. 由 R4 (¬B1,1) 得知 (1,1) 沒有微風；代入雙向條件 R2: B1,1 ⇔ (P1,2 ∨ P2,1)，可推得 ¬(P1,2 ∨ P2,1)，依德摩根定律即 ¬P1,2 ∧ ¬P2,1（兩格都安全無陷阱）。\n2. 由 R5 (B2,1) 得知 (2,1) 有微風；代入 R3: B2,1 ⇔ (P1,1 ∨ P2,2 ∨ P3,1)，可知 (P1,1 ∨ P2,2 ∨ P3,1) 為真。再結合 R1 (¬P1,1) 排除 (1,1) 後，就能確定 P2,2 ∨ P3,1 為真（(2,2) 或 (3,1) 至少有一格有陷阱，但無法確定是哪一格或兩格都有）。`,
+        distractorNotes: [
+          `A 選項錯誤：(1,2) 的安全性已由 R4 與 R2 排除，而且 R3 本身也不包含 P1,2。`,
+          `C 選項將「或（∨）」誤解為「且（∧）」，有微風只需相鄰格子「至少有一個」陷阱即可。`,
+          `D 選項直接違反了 R1: ¬P1,1。`
+        ],
+        vocab: [
+          { en: `Propositional Logic (PL)`, zh: `命題邏輯` },
+          { en: `Biconditional (⇔)`, zh: `雙向條件／若且唯若` },
+          { en: `Deduction / Inference`, zh: `演繹／邏輯推論` }
+        ]
+      },
+      {
+        id: `q14`,
+        chapter: `ch6`,
+        chapterLabel: `Ch6 · Logical Agents`,
+        topicLabel: `PL Rule Explosion`,
+        stemEn: `When using Propositional Logic (PL) in a grid-based Wumpus World, why does tracking location and orientation (Up, Down, Left, Right) severely degrade reasoning efficiency?`,
+        stemZh: `在網格式 Wumpus World 中使用命題邏輯（PL）時，為什麼追蹤位置與 4 種面向（上、下、左、右）會嚴重拖垮推論效率？`,
+        options: [
+          {
+            en: `The number of rules increases 4 times for every action (requiring 1,000+ rules even in a 4×4 grid), making 10×10 or 100×100 worlds unmanageable.`,
+            zh: `每一個動作都必須乘上 4 種面向，導致規則數量暴增 4 倍（連 4×4 小地圖都需要 1,000 條以上規則），在 10×10 或 100×100 地圖上幾乎無法處理。`
+          },
+          {
+            en: `Propositional Logic only allows 2 orientations (Up and Down) and cannot encode Left or Right.`,
+            zh: `命題邏輯只支援 2 種方向（上與下），無法編碼左與右。`
+          },
+          {
+            en: `Propositional Logic automatically deletes all rules whenever the agent moves forward.`,
+            zh: `代理人往前走一步時，命題邏輯會自動刪除所有規則。`
+          },
+          {
+            en: `Truth tables in PL run in constant O(1) time regardless of how many squares exist.`,
+            zh: `不論地圖有幾格，命題邏輯的真值表永遠只花費 O(1) 常數時間。`
+          }
+        ],
+        answerIndex: 0,
+        explanationMain: `Ch6 明確指出了命題邏輯在實務環境中的規模瓶頸：在每一個方格內，玩家可能面對「4 種不同面向（Up, Down, Left, Right）」。為了讓代理人能「向前走（move forward）」，每個動作的規則數量都會因此「增加 4 倍（increased 4 times）」。規則過多會大幅影響推論效率（efficiency of reasoning）。在 4×4 的小世界裡就已經需要超過 1,000 條規則（加上時間步與位置面向），當世界擴大到 10×10 甚至 100×100 時，因為需要處理太多「彼此獨立的不同命題（too many distinct propositions）」，PL 就會徹底失去實用性。`,
+        distractorNotes: [
+          `B 選項錯誤：PL 可以硬性列出 4 種方向的命題，問題在於列出後規則數會暴增 4 倍。`,
+          `C 選項無此機制。`,
+          `D 選項完全相反：n 個命題的真值表列舉複雜度是指數級 O(2^n)，會隨格子數劇烈膨脹。`
+        ],
+        vocab: [
+          { en: `Location & orientation`, zh: `位置與面向（4 個方向）` },
+          { en: `Distinct propositions`, zh: `各自獨立的不同命題` },
+          { en: `Efficiency of reasoning`, zh: `推論效率` }
+        ]
+      },
+      {
+        id: `q15`,
+        chapter: `ch6`,
+        chapterLabel: `Ch6 · Logical Agents`,
+        topicLabel: `Weakness of PL`,
+        stemEn: `Why does Ch6 illustrate Propositional Logic with a table listing 1+1=2, 2+2=4, ..., 1000+1000=2000 individually? What core weakness of PL does this demonstrate?`,
+        stemZh: `第六章投影片用「1+1=2、2+2=4、…、1000+1000=2000 必須逐條列舉」的表格，主要是為了說明命題邏輯（PL）的哪一個核心弱點？`,
+        options: [
+          {
+            en: `PL cannot compute Boolean connectives such as AND (∧) and OR (∨).`,
+            zh: `命題邏輯無法計算 AND（∧）與 OR（∨）等布林連接詞。`
+          },
+          {
+            en: `Lack of expressiveness: PL has no power to handle groups of similar objects, so every individual object or square must be specified separately.`,
+            zh: `表達能力不足（Lack of expressiveness）：PL 沒有能力一次處理「一群相似的物件」，因此每一個相似的物件或方格都必須個別列舉出來。`
+          },
+          {
+            en: `PL cannot represent whether a single statement is True or False.`,
+            zh: `命題邏輯無法表示單一語句是 True 還是 False。`
+          },
+          {
+            en: `PL only works in non-deterministic continuous worlds.`,
+            zh: `命題邏輯只能在非確定性的連續世界中使用。`
+          }
+        ],
+        answerIndex: 1,
+        explanationMain: `這是 Ch6 申論題「為什麼需要一階邏輯」最關鍵的論點：命題邏輯最大的弱點就是「表達能力不足（lack of expressiveness）」。在 PL 裡沒有「變數」與「群組」的概念，無法寫出一條通用公式 +(x, x) = 2x，只能把 1+1=2、2+2=4 … 1000+1000=2000 全部當成獨立命題一一寫死；同樣在 Wumpus 地圖中，每一個方格都要各自寫一套規則，無法統一描述「所有相鄰於陷阱的格子都有微風」。`,
+        distractorNotes: [
+          `A 選項錯誤：PL 支援所有標準布林連接詞（¬, ∧, ∨, ⇒, ⇔）。`,
+          `C 選項錯誤：事實與真假值（True or False）正是 PL 最擅長表示的基本單位。`,
+          `D 選項錯誤，這與非確定性或連續世界無關。`
+        ],
+        vocab: [
+          { en: `Lack of expressiveness`, zh: `表達能力不足` },
+          { en: `Groups of similar objects`, zh: `一群相似的物件` },
+          { en: `Specified individually`, zh: `必須個別逐一指定` }
+        ]
+      },
+      {
+        id: `q16`,
+        chapter: `ch6`,
+        chapterLabel: `Ch6 · Logical Agents`,
+        topicLabel: `First-Order Logic Mechanisms`,
+        stemEn: `What mechanisms does First-Order Logic (FOL, also called Predicate Logic) introduce to overcome the weak expressiveness of Propositional Logic?`,
+        stemZh: `一階邏輯（First-Order Logic, FOL，又稱謂詞邏輯 Predicate Logic）引入了什麼核心機制，來克服命題邏輯表達能力不足的問題？`,
+        options: [
+          {
+            en: `Objects and properties / relations / predicates (e.g., brother(x, y)), allowing general rules over groups of similar objects.`,
+            zh: `引入「物件（objects）」與「屬性／關係／謂詞（properties / relations / predicates）」（例如 brother(x, y)），使代理人能透過關係輕鬆處理一群相似物件。`
+          },
+          {
+            en: `Restricting every symbol to represent only a standalone True/False proposition with no arguments.`,
+            zh: `將每個符號都限制為只能代表獨立的 True/False 命題，且不能帶有參數。`
+          },
+          {
+            en: `Expanding the number of orientation rules by 4 times for every square in the grid.`,
+            zh: `將網格中每一格的方向規則擴增 4 倍。`
+          },
+          {
+            en: `Replacing logical inference with random-restart hill-climbing.`,
+            zh: `用隨機重啟爬山法取代所有邏輯推論。`
+          }
+        ],
+        answerIndex: 0,
+        explanationMain: `一階邏輯（FOL / Predicate Logic）為了克服 PL 表達力太弱的缺點，引入了「物件（Objects）」以及「屬性／關係／謂詞（Properties / Relations / Predicates）」的概念（常搭配量詞如 ∀、∃）。例如用 brother(x, y) 來描述兩個物件之間的關係，其中的 x, y 可以是「任何物件」，而不僅限於 True 或 False。憑藉「關係（relations）」與參數化謂詞，原本需要上千條命題才能寫完的規則，現在只需要少數幾條通則就能概括整群相似物件。`,
+        distractorNotes: [
+          `B 選項描述的是命題邏輯（PL）的限制，而非一階邏輯（FOL）的突破。`,
+          `C 選項是 PL 在實作時遭遇的困境，FOL 正是要消除這種規則爆炸。`,
+          `D 選項混淆了 Ch4 的區域搜尋與 Ch6 的知識表示。`
+        ],
+        vocab: [
+          { en: `First-Order Logic / Predicate Logic`, zh: `一階邏輯／謂詞邏輯` },
+          { en: `Objects & Predicates`, zh: `物件與謂詞` },
+          { en: `Relations (e.g., brother(x, y))`, zh: `物件之間的關係` }
+        ]
+      },
+      {
+        id: `q17`,
+        chapter: `ch6`,
+        chapterLabel: `Ch6 · Logical Agents`,
+        topicLabel: `PL vs FOL Comparison`,
+        stemEn: `Which statement best contrasts the core difference between Propositional Logic (PL) and First-Order Logic (FOL)?`,
+        stemZh: `下列哪一項敘述最能準確對比命題邏輯（PL）與一階邏輯（FOL）的核心差異？`,
+        options: [
+          {
+            en: `PL considers relations with arbitrary objects (x, y), while FOL considers only atomic True/False facts.`,
+            zh: `PL 考慮任意物件 (x, y) 之間的關係；而 FOL 只考慮單一的 True/False 事實。`
+          },
+          {
+            en: `PL considers only facts / truth values (x = True or False), whereas FOL considers relations with objects (e.g., brother(x, y) = True or False where x, y can be any objects); both use semantic interpretation.`,
+            zh: `PL 只考慮單純的事實與真假值（x = True 或 False）；FOL 則考慮「物件之間的關係」（如 brother(x, y) = True 或 False，其中 x, y 可為任意物件）；且兩者皆使用語意解釋。`
+          },
+          {
+            en: `PL uses semantic interpretation (truth tables or inference rules), whereas FOL never uses semantic interpretation.`,
+            zh: `PL 使用語意解釋（真值表或推論規則），而 FOL 完全不使用語意解釋。`
+          },
+          {
+            en: `PL is more expressive than FOL because it explicitly lists every distinct proposition separately.`,
+            zh: `PL 的表達能力比 FOL 更強，因為它把每個獨立命題都明確列出來。`
+          }
+        ],
+        answerIndex: 1,
+        explanationMain: `這是老師最常考的「PL vs FOL 差異」標準答案結構：\n1. Propositional Logic (PL)：只把世界看作一個個孤立的「事實／真假值（facts / truth values）」，即 x = True or False，透過真值表或推論規則進行語意解釋（semantic interpretation）來判斷語句真假。\n2. First-Order Logic (FOL)：除了真假判斷與語意解釋之外，進一步考慮「物件與關係（RELATIONS with OBJECTS）」：brother(x, y) = True or False，其中 x, y 可以是任何物件而非只能是布林值。正因為能以關係概括相似物件，FOL 的表達能力與通用性遠勝 PL。`,
+        distractorNotes: [
+          `A 選項將 PL 與 FOL 的定義完全對調。`,
+          `C 選項錯誤：Ch6 明確寫出 FOL「also use semantic interpretation（同樣使用語意解釋）」。`,
+          `D 選項錯誤：逐一列舉是 PL 表達能力「貧乏」的表現，而非優點。`
+        ],
+        vocab: [
+          { en: `Facts / Truth values`, zh: `事實／真假值` },
+          { en: `Relations with objects`, zh: `物件與其關係` },
+          { en: `Semantic interpretation`, zh: `語意解釋` }
+        ]
+      },
+      {
+        id: `q18`,
+        chapter: `ch6`,
+        chapterLabel: `Ch6 · Logical Agents`,
+        topicLabel: `Suitability & Limitations of FOL`,
+        stemEn: `Why is First-Order Logic more suitable for building intelligent logical agents than PL, and which mechanisms are STILL NOT natively provided by standard FOL according to Ch6?`,
+        stemZh: `為什麼一階邏輯（FOL）比命題邏輯更適合用來建構智慧邏輯代理人？且根據第六章投影片，標準 FOL 仍「缺少」下列哪些原生機制？`,
+        options: [
+          {
+            en: `FOL avoids rule explosion by generalizing over objects and relations; however, standard FOL does NOT natively include Categories/Classification, Time (Temporal Logic), or Events.`,
+            zh: `FOL 能透過物件與關係的一般化規則避免規則爆炸；但標準 FOL 仍未原生包含「分類（Categories/Classification）」、「時間（Time / Temporal Logic）」與「事件（Events）」機制。`
+          },
+          {
+            en: `FOL natively includes built-in Temporal Logic, Events, and Categories, so no extensions are ever needed.`,
+            zh: `FOL 已原生內建時間邏輯、事件與分類機制，因此永遠不需要擴充。`
+          },
+          {
+            en: `FOL removes all semantic interpretation so agents can guess answers randomly without inference.`,
+            zh: `FOL 移除了所有語意解釋，讓代理人不必推論即可隨機猜測答案。`
+          },
+          {
+            en: `FOL is suitable because it lacks predicates and treats every square in a 100×100 grid as an unrelated proposition.`,
+            zh: `FOL 較適合的原因是它沒有謂詞，並把 100×100 網格中的每一格都當作互不相關的命題。`
+          }
+        ],
+        answerIndex: 0,
+        explanationMain: `寫 Ch6 申論題第二小題（Why is FOL more suitable for building intelligent logical agents?）時，可以從三點切入：\n1. 高表達力與簡潔性：能直接表示物件、屬性與關係，用少數通則處理大量相似物件。\n2. 避免規則爆炸（Scalability）：不像 PL 在大型地圖或包含多個面向動作時規則倍增，FOL 能讓知識庫（KB）維持可控規模、提升推論效率。\n3. 知識重用性高：同一套關係謂詞可套用到新出現的物件上。\n同時，Ch6 也誠實指出標準 FOL 的邊界——FOL 並不原生具備這三種機制：Categories / Classification（分類）、Time / Temporal Logic（時間／時序邏輯）、Events（事件），這些通常需要額外本體論或時序邏輯擴充來補足。`,
+        distractorNotes: [
+          `B 選項剛好相反，Ch6 明列這三項正是「FOL doesn't have the following mechanisms」。`,
+          `C 與 D 選項皆與 FOL 的設計原理完全背離。`
+        ],
+        vocab: [
+          { en: `Intelligent logical agent`, zh: `智慧邏輯代理人` },
+          { en: `Categories / Classification`, zh: `分類機制` },
+          { en: `Temporal Logic & Events`, zh: `時序邏輯與事件` }
+        ]
+      }
+    ];
+
+    const appState = {
+      answers: {},
+      flagged: [],
+      filterChapter: `all`,
+      bilingualMode: true,
+      revealedZh: {},
+      viewMode: `focus`,
+      currentIndex: 0
+    };
+
+    function getFilteredQuestions() {
+      if (appState.filterChapter === `all`) {
+        return QUESTIONS.slice();
+      }
+      if (appState.filterChapter === `review`) {
+        return QUESTIONS.filter(function(q) {
+          const isFlagged = appState.flagged.indexOf(q.id) !== -1;
+          const ans = appState.answers[q.id];
+          const isWrong = typeof ans === `number` && ans !== q.answerIndex;
+          return isFlagged || isWrong;
+        });
+      }
+      return QUESTIONS.filter(function(q) {
+        return q.chapter === appState.filterChapter;
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function computeStats() {
+      let answeredCount = 0;
+      let correctCount = 0;
+      const chapterCorrect = { ch4: 0, ch5: 0, ch6: 0 };
+      const reviewSet = {};
+
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        const q = QUESTIONS[i];
+        const ans = appState.answers[q.id];
+        const isFlagged = appState.flagged.indexOf(q.id) !== -1;
+        if (typeof ans === `number`) {
+          answeredCount++;
+          if (ans === q.answerIndex) {
+            correctCount++;
+            chapterCorrect[q.chapter]++;
+          } else {
+            reviewSet[q.id] = true;
+          }
+        }
+        if (isFlagged) {
+          reviewSet[q.id] = true;
+        }
+      }
+      const reviewCount = Object.keys(reviewSet).length;
+      return {
+        total: QUESTIONS.length,
+        answeredCount: answeredCount,
+        correctCount: correctCount,
+        chapterCorrect: chapterCorrect,
+        reviewCount: reviewCount
+      };
+    }
+
+    function updateTelemetry() {
+      const s = computeStats();
+      const progressEl = document.getElementById(`stat-progress`);
+      const progressSubEl = document.getElementById(`stat-progress-sub`);
+      const accuracyEl = document.getElementById(`stat-accuracy`);
+      const correctCountEl = document.getElementById(`stat-correct-count`);
+      const reviewEl = document.getElementById(`stat-review`);
+      const chaptersEl = document.getElementById(`stat-chapters`);
+      const reviewFilterCountEl = document.getElementById(`review-filter-count`);
+
+      if (progressEl) progressEl.textContent = s.answeredCount + ` / ` + s.total;
+      if (progressSubEl) {
+        if (s.answeredCount === 0) {
+          progressSubEl.textContent = `尚未開始作答`;
+        } else if (s.answeredCount === s.total) {
+          progressSubEl.textContent = `已完成全部 18 題！`;
+        } else {
+          const pct = Math.round((s.answeredCount / s.total) * 100);
+          progressSubEl.textContent = `已完成 ` + pct + `%`;
+        }
+      }
+
+      if (accuracyEl) {
+        accuracyEl.textContent = s.answeredCount === 0
+          ? `—`
+          : Math.round((s.correctCount / s.answeredCount) * 100) + `%`;
+      }
+      if (correctCountEl) {
+        correctCountEl.textContent = `答對 ` + s.correctCount + ` 題（共答 ` + s.answeredCount + ` 題）`;
+      }
+      if (reviewEl) reviewEl.textContent = String(s.reviewCount);
+      if (chaptersEl) {
+        chaptersEl.textContent = s.chapterCorrect.ch4 + ` / ` + s.chapterCorrect.ch5 + ` / ` + s.chapterCorrect.ch6;
+      }
+      if (reviewFilterCountEl) {
+        reviewFilterCountEl.textContent = String(s.reviewCount);
+      }
+    }
+
+    function updateToolbarButtons() {
+      const filterBtns = document.querySelectorAll(`#chapter-filters button[data-filter]`);
+      for (let i = 0; i < filterBtns.length; i++) {
+        const btn = filterBtns[i];
+        const active = btn.getAttribute(`data-filter`) === appState.filterChapter;
+        btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+      }
+
+      const bilingualBtn = document.getElementById(`btn-bilingual`);
+      if (bilingualBtn) {
+        bilingualBtn.setAttribute(`aria-pressed`, appState.bilingualMode ? `true` : `false`);
+        bilingualBtn.textContent = appState.bilingualMode
+          ? `中文題幹與選項對照：開啟`
+          : `中文題幹與選項對照：關閉（純英模擬）`;
+      }
+
+      const viewBtn = document.getElementById(`btn-viewmode`);
+      if (viewBtn) {
+        const isAll = appState.viewMode === `all`;
+        viewBtn.setAttribute(`aria-pressed`, isAll ? `true` : `false`);
+        viewBtn.textContent = isAll ? `模式：全卷總覽` : `模式：逐題精練`;
+      }
+    }
+
+    function renderNavGrid(filtered) {
+      const navGrid = document.getElementById(`nav-grid`);
+      if (!navGrid) return;
+
+      if (filtered.length === 0) {
+        navGrid.innerHTML = `<div style="grid-column: 1 / -1; color: var(--on-surface-variant); font-size: var(--label-size);">目前篩選條件下沒有題目。</div>`;
+        return;
+      }
+
+      let html = ``;
+      for (let i = 0; i < filtered.length; i++) {
+        const q = filtered[i];
+        const globalNum = QUESTIONS.indexOf(q) + 1;
+        const ans = appState.answers[q.id];
+        const isAnswered = typeof ans === `number`;
+        const isCorrect = isAnswered && ans === q.answerIndex;
+        const isCurrent = appState.viewMode === `focus` && i === appState.currentIndex;
+        const isFlagged = appState.flagged.indexOf(q.id) !== -1;
+
+        let cls = `nav-badge`;
+        if (isCurrent) cls += ` nav-badge--current`;
+        if (isAnswered) {
+          cls += isCorrect ? ` nav-badge--correct` : ` nav-badge--wrong`;
+        }
+
+        const labelNum = globalNum < 10 ? `0` + globalNum : String(globalNum);
+        html += `<button type="button" class="${cls}" onclick="jumpToFilteredIndex(${i})" aria-label="前往第 ${globalNum} 題">${labelNum}${isFlagged ? `<span class="nav-flag-dot">★</span>` : ``}</button>`;
+      }
+      navGrid.innerHTML = html;
+    }
+
+    function buildQuestionCardHtml(q, filteredIdx, filteredLen) {
+      const globalNum = QUESTIONS.indexOf(q) + 1;
+      const badgeText = `Q` + (globalNum < 10 ? `0` + globalNum : String(globalNum));
+      const ans = appState.answers[q.id];
+      const isAnswered = typeof ans === `number`;
+      const isCorrect = isAnswered && ans === q.answerIndex;
+      const isFlagged = appState.flagged.indexOf(q.id) !== -1;
+      const showZh = appState.bilingualMode || Boolean(appState.revealedZh[q.id]);
+
+      const letters = [`A`, `B`, `C`, `D`];
+      let optionsHtml = ``;
+      for (let i = 0; i < q.options.length; i++) {
+        const opt = q.options[i];
+        let btnClass = `option-btn`;
+        let resultTag = ``;
+
+        if (isAnswered) {
+          if (i === q.answerIndex) {
+            btnClass += ` option-btn--correct`;
+            resultTag = `<span class="option-result-tag">正確答案</span>`;
+          } else if (i === ans) {
+            btnClass += ` option-btn--wrong`;
+            resultTag = `<span class="option-result-tag">你的選擇</span>`;
+          } else {
+            btnClass += ` option-btn--dimmed`;
+          }
+        }
+
+        optionsHtml += `
+          <button type="button" class="${btnClass}" ${isAnswered ? `disabled` : ``} onclick="selectAnswer('${q.id}', ${i})">
+            <span class="option-letter">${letters[i]}</span>
+            <span class="option-text-wrap">
+              <span class="option-en">${escapeHtml(opt.en)}</span>
+              ${showZh ? `<span class="option-zh">${escapeHtml(opt.zh)}</span>` : ``}
+            </span>
+            ${resultTag}
+          </button>
+        `;
+      }
+
+      let explanationHtml = ``;
+      if (isAnswered) {
+        const correctLetter = letters[q.answerIndex];
+        const verdictText = isCorrect
+          ? `答對了！正確答案為 ${correctLetter}`
+          : `答錯了，你選了 ${letters[ans]}，正確答案為 ${correctLetter}`;
+
+        let distractorItems = ``;
+        for (let d = 0; d < q.distractorNotes.length; d++) {
+          distractorItems += `<li>${escapeHtml(q.distractorNotes[d])}</li>`;
+        }
+
+        let vocabRows = ``;
+        for (let v = 0; v < q.vocab.length; v++) {
+          vocabRows += `
+            <tr>
+              <td><strong>${escapeHtml(q.vocab[v].en)}</strong></td>
+              <td>${escapeHtml(q.vocab[v].zh)}</td>
+            </tr>
+          `;
+        }
+
+        explanationHtml = `
+          <div class="explanation-box ${isCorrect ? `` : `explanation-box--wrong`}">
+            <div class="explanation-verdict">${verdictText}</div>
+            <div class="explanation-section-title">詳細中文解析</div>
+            <p class="explanation-body">${escapeHtml(q.explanationMain).replace(/\n/g, `<br>`)}</p>
+            <div class="explanation-section-title">錯誤選項辨析</div>
+            <ul class="distractor-list">${distractorItems}</ul>
+            <div class="explanation-section-title">本題必背英中詞彙</div>
+            <table class="vocab-table">
+              <thead>
+                <tr>
+                  <th>英文術語</th>
+                  <th>繁體中文對照</th>
+                </tr>
+              </thead>
+              <tbody>${vocabRows}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      const stemZhBlock = showZh
+        ? `<div class="stem-zh"><span class="stem-zh-label">繁體中文題幹對照</span>${escapeHtml(q.stemZh)}</div>`
+        : `<div class="stem-hidden-hint"><button type="button" class="button button--ghost" onclick="revealQuestionZh('${q.id}')">暫時查看此題中文翻譯</button></div>`;
+
+      const navFooter = appState.viewMode === `focus`
+        ? `
+          <div class="question-actions-right">
+            <button type="button" class="button button--secondary" ${filteredIdx <= 0 ? `disabled` : ``} onclick="stepQuestion(-1)">← 上一題</button>
+            ${filteredIdx < filteredLen - 1
+              ? `<button type="button" class="button" onclick="stepQuestion(1)">下一題 →</button>`
+              : `<button type="button" class="button" onclick="jumpToFilteredIndex(0)">回到本組第 1 題</button>`}
+          </div>
+        `
+        : ``;
+
+      return `
+        <article class="question-card" id="card-${q.id}">
+          <div class="question-meta-row">
+            <div class="question-meta-left">
+              <span class="step-badge">${badgeText}</span>
+              <span class="status-tag">${escapeHtml(q.chapterLabel)}</span>
+              <span class="status-tag status-tag--topic">${escapeHtml(q.topicLabel)}</span>
+            </div>
+            <button type="button" class="button button--secondary" aria-pressed="${isFlagged ? `true` : `false`}" onclick="toggleFlag('${q.id}')">
+              ${isFlagged ? `★ 已標記複習` : `☆ 標記複習`}
+            </button>
+          </div>
+
+          <h2 class="stem-en">${escapeHtml(q.stemEn)}</h2>
+          ${stemZhBlock}
+
+          <div class="options-list" role="group" aria-label="${badgeText} 選項">
+            ${optionsHtml}
+          </div>
+
+          ${explanationHtml}
+
+          <div class="question-actions">
+            <div class="question-actions-left">
+              ${isAnswered ? `<button type="button" class="button button--ghost" onclick="clearSingleAnswer('${q.id}')">重新作答此題</button>` : `<span class="sr-message">請點選 A / B / C / D 作答以查看詳細解析</span>`}
+            </div>
+            ${navFooter}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderWorkspace() {
+      const stage = document.getElementById(`question-stage`);
+      if (!stage) return;
+
+      const filtered = getFilteredQuestions();
+      if (appState.currentIndex >= filtered.length) {
+        appState.currentIndex = Math.max(0, filtered.length - 1);
+      }
+
+      updateTelemetry();
+      updateToolbarButtons();
+      renderNavGrid(filtered);
+
+      if (filtered.length === 0) {
+        stage.innerHTML = `
+          <div class="empty-state">
+            <h3>目前沒有錯題或標記複習的題目</h3>
+            <p>當你答錯題目或點擊題目右上角的「標記複習」後，相關題目就會自動集中到這裡方便考前總複習。</p>
+            <button type="button" class="button" onclick="setFilter('all')">返回全部 18 題</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (appState.viewMode === `all`) {
+        let allHtml = ``;
+        for (let i = 0; i < filtered.length; i++) {
+          allHtml += buildQuestionCardHtml(filtered[i], i, filtered.length);
+        }
+        stage.innerHTML = allHtml;
+      } else {
+        const currentQ = filtered[appState.currentIndex];
+        stage.innerHTML = buildQuestionCardHtml(currentQ, appState.currentIndex, filtered.length);
+      }
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            answers: appState.answers,
+            flagged: appState.flagged,
+            filterChapter: appState.filterChapter,
+            bilingualMode: appState.bilingualMode,
+            viewMode: appState.viewMode,
+            currentIndex: appState.currentIndex
+          });
+        } catch (err) {
+          showStatus(`進度暫存時發生錯誤，但目前頁面作答仍保留。`);
+        }
+      }
+    }
+
+    function showStatus(text) {
+      const el = document.getElementById(`status-message`);
+      if (el) el.textContent = text;
+    }
+
+    function selectAnswer(questionId, optionIndex) {
+      appState.answers[questionId] = optionIndex;
+      renderWorkspace();
+      persistState();
+    }
+
+    function clearSingleAnswer(questionId) {
+      delete appState.answers[questionId];
+      renderWorkspace();
+      persistState();
+    }
+
+    function toggleFlag(questionId) {
+      const idx = appState.flagged.indexOf(questionId);
+      if (idx === -1) {
+        appState.flagged.push(questionId);
+      } else {
+        appState.flagged.splice(idx, 1);
+      }
+      renderWorkspace();
+      persistState();
+    }
+
+    function revealQuestionZh(questionId) {
+      appState.revealedZh[questionId] = true;
+      renderWorkspace();
+    }
+
+    function setFilter(filterKey) {
+      appState.filterChapter = filterKey;
+      appState.currentIndex = 0;
+      showStatus(``);
+      renderWorkspace();
+      persistState();
+    }
+
+    function toggleBilingual() {
+      appState.bilingualMode = !appState.bilingualMode;
+      renderWorkspace();
+      persistState();
+    }
+
+    function toggleViewMode() {
+      appState.viewMode = appState.viewMode === `focus` ? `all` : `focus`;
+      renderWorkspace();
+      persistState();
+    }
+
+    function jumpToFilteredIndex(idx) {
+      const filtered = getFilteredQuestions();
+      if (idx < 0 || idx >= filtered.length) return;
+      appState.currentIndex = idx;
+      renderWorkspace();
+      persistState();
+      if (appState.viewMode === `all`) {
+        const target = document.getElementById(`card-` + filtered[idx].id);
+        if (target) target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function stepQuestion(delta) {
+      const filtered = getFilteredQuestions();
+      const next = appState.currentIndex + delta;
+      if (next >= 0 && next < filtered.length) {
+        appState.currentIndex = next;
+        renderWorkspace();
+        persistState();
+      }
+    }
+
+    function handleReset(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`button--danger-armed`);
+        btn.textContent = `確定清空？再點一次重設`;
+        showStatus(`提醒：再按一次「重設」將清除所有作答與標記紀錄。`);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`button--danger-armed`);
+      btn.textContent = `重設作答紀錄`;
+      appState.answers = {};
+      appState.flagged = [];
+      appState.revealedZh = {};
+      appState.currentIndex = 0;
+      appState.filterChapter = `all`;
+      showStatus(`已清除全部作答與標記紀錄。`);
+      renderWorkspace();
+      persistState();
+    }
+
+    function exportWrongNotes() {
+      const lines = [
+        `CISC3012 Ch4–Ch6 人工智慧複習筆記（錯題與標記）`,
+        `==================================================`,
+        ``
+      ];
+      const letters = [`A`, `B`, `C`, `D`];
+      let count = 0;
+
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        const q = QUESTIONS[i];
+        const ans = appState.answers[q.id];
+        const isWrong = typeof ans === `number` && ans !== q.answerIndex;
+        const isFlagged = appState.flagged.indexOf(q.id) !== -1;
+        if (isWrong || isFlagged) {
+          count++;
+          lines.push(`[Q${i + 1}] ${q.chapterLabel} - ${q.topicLabel}`);
+          lines.push(`EN: ${q.stemEn}`);
+          lines.push(`ZH: ${q.stemZh}`);
+          lines.push(`正確答案 (${letters[q.answerIndex]}): ${q.options[q.answerIndex].en} / ${q.options[q.answerIndex].zh}`);
+          if (isWrong) {
+            lines.push(`你的作答 (${letters[ans]}): ${q.options[ans].en}`);
+          }
+          lines.push(`中文解析: ${q.explanationMain}`);
+          lines.push(``);
+        }
+      }
+
+      if (count === 0) {
+        showStatus(`目前沒有錯題或標記題目可匯出，請先作答或標記重點題目。`);
+        return;
+      }
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `cisc3012_ch4_ch6_review_notes.txt`
+        });
+        showStatus(`已匯出 ${count} 題錯題與標記筆記。`);
+      } else {
+        showStatus(`目前預覽環境不支援檔案下載功能。`);
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.answers && typeof saved.answers === `object`) {
+              appState.answers = saved.answers;
+            }
+            if (Array.isArray(saved.flagged)) {
+              appState.flagged = saved.flagged;
+            }
+            if (typeof saved.filterChapter === `string`) {
+              appState.filterChapter = saved.filterChapter;
+            }
+            if (typeof saved.bilingualMode === `boolean`) {
+              appState.bilingualMode = saved.bilingualMode;
+            }
+            if (saved.viewMode === `focus` || saved.viewMode === `all`) {
+              appState.viewMode = saved.viewMode;
+            }
+            if (typeof saved.currentIndex === `number` && saved.currentIndex >= 0) {
+              appState.currentIndex = saved.currentIndex;
+            }
+          }
+        } catch (err) {
+          showStatus(`無法讀取先前的作答紀錄，已開啟全新練習。`);
+        }
+      }
+
+      renderWorkspace();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function() {
+      initApp();
+    });
+  </script>
+</body>
+</html>
