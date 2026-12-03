@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CISC3028 Entrepreneurship 1 小時考試速記</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --primary:#1e3a8a; --primary-light:#3b82f6;
+    --accent:#f59e0b; --green:#059669; --red:#dc2626; --text:#1f2937; --muted:#6b7280; --border:#e5e7eb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.7;padding:20px;}
+  .container{max-width:1000px;margin:0 auto;}
+  header{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;padding:32px 28px;border-radius:16px;margin-bottom:16px;box-shadow:0 8px 24px rgba(30,58,138,.25);}
+  header h1{font-size:1.7rem;margin-bottom:8px;}
+  header p{opacity:.9;font-size:.95rem;}
+  header .badge{display:inline-block;background:rgba(255,255,255,.2);padding:4px 12px;border-radius:20px;font-size:.8rem;margin:10px 8px 0 0;}
+  header a{color:#fff;}
+  .notice{background:#fff7ed;border:1px solid #fdba74;border-left:5px solid var(--accent);border-radius:10px;padding:16px 20px;margin-bottom:16px;font-size:.9rem;}
+  .notice strong{color:#c2410c;}
+  .clock{position:sticky;top:10px;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin-bottom:18px;box-shadow:0 8px 20px rgba(15,23,42,.08);}
+  .clock-label{display:block;color:var(--muted);font-size:.75rem;letter-spacing:.04em;}
+  .clock b{font-variant-numeric:tabular-nums;font-size:1.35rem;color:var(--primary);letter-spacing:.02em;}
+  .clock-limit{color:var(--muted);font-size:.9rem;margin-left:4px;}
+  .clock-actions{display:flex;gap:8px;flex-shrink:0;}
+  .clock button{font:inherit;border-radius:8px;padding:8px 14px;cursor:pointer;border:1px solid var(--primary);background:var(--primary);color:#fff;font-weight:700;}
+  .clock button.ghost{background:#fff;color:var(--primary);}
+  .clock button:disabled{opacity:.55;cursor:default;}
+  .clock.done{border-color:#fecaca;background:#fef2f2;}
+  .clock.done b{color:var(--red);}
+  .sidebar{position:fixed;top:0;left:0;height:100vh;width:260px;background:var(--card);border-right:1px solid var(--border);padding:72px 18px 24px;overflow-y:auto;z-index:100;transition:transform .25s ease;box-shadow:2px 0 14px rgba(0,0,0,.05);}
+  .sidebar.collapsed{transform:translateX(-100%);}
+  .sidebar h2{font-size:.95rem;color:var(--primary);margin-bottom:12px;line-height:1.4;}
+  .sidebar ul{list-style:none;display:flex;flex-direction:column;gap:3px;}
+  .sidebar a{display:block;color:var(--text);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:.86rem;transition:.15s;}
+  .sidebar a:hover{background:#eff6ff;color:var(--primary);}
+  .sidebar-toggle{position:fixed;top:16px;left:16px;z-index:200;width:42px;height:42px;border-radius:10px;border:1px solid var(--border);background:var(--card);cursor:pointer;font-size:1.2rem;color:var(--primary);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.12);}
+  .page-wrap{margin-left:260px;transition:margin-left .25s ease;}
+  .page-wrap.full{margin-left:0;}
+  .chapter{background:var(--card);border-radius:14px;padding:26px;margin-bottom:28px;box-shadow:0 2px 12px rgba(0,0,0,.06);}
+  .chapter > h2{font-size:1.35rem;color:var(--primary);padding-bottom:12px;border-bottom:3px solid var(--primary-light);margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+  .chapter > h2 .num{background:var(--primary);color:#fff;min-width:36px;height:36px;padding:0 8px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.85rem;}
+  th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top;}
+  th{background:#f1f5f9;color:var(--primary);font-weight:600;}
+  tr:nth-child(even){background:#fafbfc;}
+  .tip{background:#fef2f2;border:1px dashed var(--red);padding:12px 16px;border-radius:8px;font-size:.88rem;margin:14px 0;}
+  .tip strong{color:var(--red);}
+  ul,ol{margin-left:20px;margin-bottom:10px;}
+  li{margin-bottom:4px;}
+  h3{font-size:.95rem;color:var(--primary);margin:12px 0 6px;}
+  footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px;}
+  .zh{color:var(--muted);font-weight:400;}
+  .timebox{display:inline-block;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;padding:2px 12px;border-radius:14px;margin-left:auto;white-space:nowrap;}
+  .chapter > h2{flex-wrap:wrap;}
+  .kp{list-style:none;margin:0 0 10px;padding:0;}
+  .kp li{background:#f8fafc;border:1px solid var(--border);border-left:4px solid var(--primary-light);border-radius:8px;padding:8px 12px;margin-bottom:6px;font-size:.88rem;}
+  .kp li b{color:var(--primary);}
+  .trap{background:#fef2f2;border:1px dashed var(--red);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:.88rem;}
+  .trap b{color:var(--red);}
+  .mnemonic{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:10px 14px;margin:8px 0;font-size:.88rem;}
+  .mnemonic b{color:var(--green);}
+  details.sq{border:1px solid var(--border);border-radius:10px;margin-bottom:8px;overflow:hidden;}
+  details.sq summary{cursor:pointer;padding:10px 14px;background:#f8fafc;font-size:.88rem;font-weight:600;color:var(--primary);}
+  details.sq div{padding:10px 14px;font-size:.88rem;background:#ecfdf5;}
+  .plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:8px;margin-bottom:6px;}
+  .plan a{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:8px 12px;font-size:.84rem;color:inherit;text-decoration:none;display:block;line-break:strict;word-break:keep-all;}
+  .plan a:hover{border-color:var(--primary-light);}
+  .plan a b{display:block;color:var(--primary);}
+  @media(max-width:860px){
+    .sidebar{width:82vw;max-width:300px;box-shadow:4px 0 24px rgba(0,0,0,.18);}
+    .page-wrap{margin-left:0 !important;}
+    .clock{top:64px;}
+  }
+  @media(max-width:600px){
+    body{padding:10px;}
+    header{padding:22px 18px;}
+    header h1{font-size:1.3rem;}
+    .chapter{padding:18px;}
+    table{font-size:.78rem;}
+    .clock{align-items:flex-start;flex-direction:column;}
+  }
+  @media print{
+    .sidebar,.sidebar-toggle,.clock{display:none !important;}
+    .page-wrap{margin-left:0 !important;}
+    body{background:#fff;padding:0;}
+    header,.chapter{box-shadow:none;}
+    .chapter{break-inside:avoid;}
+    details.sq div{display:block;}
+  }
+</style>
+</head>
+<body>
+<button class="sidebar-toggle" id="sidebarToggle" aria-label="切換導航">☰</button>
+<nav class="sidebar" id="sidebar">
+  <h2>1 小時考試速記</h2>
+  <ul>
+    <li><a href="#plan">0–3′ 怎麼用這一小時</a></li>
+    <li><a href="#traps">3–7′ 易混詞</a></li>
+    <li><a href="#ch1">7–13′ Ch1</a></li>
+    <li><a href="#ch2">13–18′ Ch2</a></li>
+    <li><a href="#ch3">18–25′ Ch3 BMC</a></li>
+    <li><a href="#ch4">25–30′ Ch4 與 Timing</a></li>
+    <li><a href="#ch5">30–35′ Ch5</a></li>
+    <li><a href="#ch6">35–39′ Ch6</a></li>
+    <li><a href="#ch7">39–44′ Ch7</a></li>
+    <li><a href="#ch8">44–48′ Ch8</a></li>
+    <li><a href="#ch9">48–52′ Ch9</a></li>
+    <li><a href="#write">52–56′ Part B／C</a></li>
+    <li><a href="#quiz">56–60′ 12 題自測</a></li>
+    <li><a href="quickreview.html">⚡ 只剩 15 分鐘</a></li>
+    <li><a href="midterm_notes.html">📖 期中筆記</a></li>
+    <li><a href="mockpaper.html">🧪 Mock Paper</a></li>
+    <li><a href="pastpaper.html">📄 Past Paper</a></li>
+    <li><a href="exercises.html">📝 Exercises</a></li>
+    <li><a href="socrative.html">🎤 Socrative</a></li>
+  </ul>
+</nav>
+<div class="page-wrap" id="pageWrap">
+<div class="container">
+
+<header>
+  <h1>CISC3028 Entrepreneurship<br>1 小時考試速記</h1>
+  <p>中英對照 · Ch1–9 · Exercises 與 Socrative 的高頻考點 · Part B／C 寫法</p>
+  <span class="badge">照鐘點由上往下讀</span>
+  <span class="badge"><a href="quickreview.html">只剩 15 分鐘 → 快讀頁</a></span>
+</header>
+
+<div class="notice">
+  <strong>用法：</strong>按「開始計時」，對照每一節右上角的分鐘。某一節超時，就只讀粗體，跳到下一節。56 分鐘一定要留給 Part B／C 和 12 題。這頁只整理筆記、Exercises、Socrative 與 Past Paper 裡已經寫過的點，完整例子仍以 <a href="midterm_notes.html">期中筆記</a> 為準。
+</div>
+
+<div class="clock" id="clock">
+  <div>
+    <span class="clock-label" id="timerLabel">已用時間</span>
+    <b id="timerRead" aria-live="polite">00:00</b>
+    <span class="clock-limit">/ 60:00</span>
+  </div>
+  <div class="clock-actions">
+    <button type="button" id="timerBtn">開始計時</button>
+    <button type="button" id="timerReset" class="ghost">重來</button>
+  </div>
+</div>
+
+<section class="chapter" id="plan">
+  <h2><span class="num">0</span>這一小時怎麼排<span class="timebox">0–3′</span></h2>
+  <div class="plan">
+    <a href="#traps"><b>3–7′</b>易混詞，先掃掉丟分點</a>
+    <a href="#ch1"><b>7–13′</b>Ch1 創業者與管理</a>
+    <a href="#ch2"><b>13–18′</b>Ch2 入行與法律形式</a>
+    <a href="#ch3"><b>18–25′</b>Ch3 六種模式與 BMC</a>
+    <a href="#ch4"><b>25–30′</b>Ch4 機會，加上 Bill Gross</a>
+    <a href="#ch5"><b>30–35′</b>Ch5 產業與定價</a>
+    <a href="#ch6"><b>35–39′</b>Ch6 品牌與 4P</a>
+    <a href="#ch7"><b>39–44′</b>Ch7 報表與籌資</a>
+    <a href="#ch8"><b>44–48′</b>Ch8 知識產權</a>
+    <a href="#ch9"><b>48–52′</b>Ch9 成長</a>
+    <a href="#write"><b>52–56′</b>Part B、Part C 模板</a>
+    <a href="#quiz"><b>56–60′</b>12 題，先想再打開</a>
+  </div>
+  <ul class="kp">
+    <li><b>Part A</b> 多是定義題。先記「哪兩個詞長得很像」，再記定義。 <span class="zh">Keywords beat long explanations.</span></li>
+    <li><b>Part B</b> 給一間真實公司填 BMC，並寫優缺點。Past Paper 的公司是 Apple，練習頁用 Netflix 和 Uber。速記頁寫的是至少 120 words。</li>
+    <li><b>Part C</b> 選兩個概念來討論。筆記寫的要求是至少 100 words，用「定義、為什麼相關、一個例子」。</li>
+    <li><b>範圍</b> Ch1–9、Exercises 01–07、Socrative 01–04。Past Paper 的 Q9–Q18 原圖被裁切，那幾題沒有解答。</li>
+  </ul>
+</section>
+
+<section class="chapter" id="traps">
+  <h2><span class="num">!</span>先記這幾組易混詞<span class="timebox">3–7′</span></h2>
+  <div class="trap"><b>Efficient vs Effective：</b>efficient＝doing things right，省資源、省成本。effective＝doing the right things，達成目標。自動電話選單省錢，所以 efficient，但顧客想找真人，所以 often not effective。</div>
+  <div class="trap"><b>Financial planning 溝通的是 finances，不是 profits。</b>目的包括算出要多少錢、用計劃監察結果、向投資者與貸款人說明財務狀況、看清風險與回報。</div>
+  <div class="trap"><b>Breakeven 不是「開始獲利」。</b>是 revenue 足以涵蓋 expenses 的那一點，也就是 gross margin 等於 fixed operating expenses。公式：Total operating expense ÷ Gross margin %。</div>
+  <div class="trap"><b>兩種生命週期不要對調。</b>組織：Introduction → Early Growth → Continuous Growth → Maturity → Decline，<b>沒有 Reinvention</b>。產業：Rapid growth → Maturity → Slow/rapid decline → Reinvention。</div>
+  <div class="trap"><b>Idea 不是 opportunity。</b>idea＝念頭，不一定有結果。opportunity＝有利情勢，要 attractive、timely、durable，而且能為使用者創造價值。Socrative 把定義對調的選項是錯的。</div>
+  <div class="trap"><b>Position 不是 competitive advantage。</b>position＝相對對手所處的位置。competitive advantage＝你比對手強的地方。Socrative 03 這題全班只有約 55% 答對。</div>
+  <div class="trap"><b>三份報表不能選 All of the above。</b>Income statement＝利潤或虧損。Balance sheet＝資產、負債、權益。Cash flow＝資金進出，而且和 budget 相反。</div>
+</section>
+
+<section class="chapter" id="ch1">
+  <h2><span class="num">1</span>Ch1 創業者、組織、管理<span class="timebox">7–13′</span></h2>
+  <ul class="kp">
+    <li><b>Entrepreneurship</b> 是設計、推出並經營一間新事業的過程，也可以說是承擔風險去創造新事業。 <span class="zh">Designing, launching and running a new business; taking risks to create a new enterprise.</span></li>
+    <li><b>Entrepreneur</b> 自己發現機會並創業，通常是小型事業。 <b>Intrapreneur</b> 在既有組織裡，用組織自己的資源去追機會。</li>
+    <li><b>三種組織：</b>For-profit 為了賺錢。Nonprofit 提供服務，例如醫院、大學、社會福利機構。Mutual-benefit 幫自己的成員，例如政黨、工會、商會、俱樂部。</li>
+    <li><b>Management</b> 是有效率而且有效果地追求組織目標。四個功能 <b>POLC</b>：Planning 訂目標與方法；Organizing 安排任務、人和資源；Leading 激勵並影響人；Controlling 監察表現、對照目標、採取修正。</li>
+    <li><b>Necessity</b> 是失去收入後不得不創業。 <b>Opportunity</b> 是出於強烈渴望，不是因為失業。</li>
+    <li><b>三種觀點：</b>Risk bearer 以已知價格買入、以不確定的未來價格賣出。Organizer 把土地、勞動、資本組成產品，付完租金、工資、利息後剩下的才是利潤。Innovator 用新產品、新生產方法、新市場、新原料來源，或新組織形式來創新。</li>
+    <li><b>經濟影響：</b>小型企業每位員工的創新產出是大型企業的兩倍。就業機會也往小型創業公司移動。</li>
+    <li><b>六個管理挑戰：</b>competitive advantage、diversity、globalization、information technology、ethical standards、sustainability，再加上自己的 happiness 與 life goals。</li>
+  </ul>
+  <table>
+    <tr><th>比較</th><th>Entrepreneur</th><th>Manager</th></tr>
+    <tr><td>動機</td><td>為了自我成就而開創新事業</td><td>在別人設立的企業裡提供服務</td></tr>
+    <tr><td>地位</td><td>Owner</td><td>Employee</td></tr>
+    <tr><td>風險與回報</td><td>承擔風險；利潤不固定</td><td>不承擔風險；薪水固定</td></tr>
+    <tr><td>創新</td><td>決定生產什麼、怎麼生產</td><td>執行企業家的計劃</td></tr>
+  </table>
+  <div class="mnemonic"><b>一句：</b>創業是從 0 到 1。管理是把事業維持住並長大。</div>
+</section>
+
+<section class="chapter" id="ch2">
+  <h2><span class="num">2</span>Ch2 準備好了嗎<span class="timebox">13–18′</span></h2>
+  <h3>迷思和現實</h3>
+  <table>
+    <tr><th>迷思</th><th>現實</th></tr>
+    <tr><td>工時不會很長</td><td>創業者的工時比受僱者更長</td></tr>
+    <tr><td>沒有競爭</td><td>永遠有競爭，只是形式或通路不同</td></tr>
+    <tr><td>費用可以全扣，所以不用交稅</td><td>費用可以扣，但仍然要交稅</td></tr>
+    <tr><td>沒有老闆</td><td>客戶就是老闆，而且不只一個</td></tr>
+    <tr><td>想做什麼就做什麼</td><td>仍然有枯燥、困難的工作</td></tr>
+  </table>
+  <h3>六種入行方式，各記一個缺點</h3>
+  <table>
+    <tr><th>方式</th><th>先記這個缺點</th></tr>
+    <tr><td>Start new</td><td>沒有現成顧客，風險較高</td></tr>
+    <tr><td>Buy existing</td><td>可能有隱藏問題，資產也可能被高估</td></tr>
+    <tr><td>Franchise</td><td>要付權利金，自由度低</td></tr>
+    <tr><td>Home-based</td><td>較孤立，融資較難</td></tr>
+    <tr><td>Nonprofit</td><td>利潤留在組織裡，不能私有化</td></tr>
+    <tr><td>Online</td><td>轉換率低，競爭多</td></tr>
+  </table>
+  <ul class="kp">
+    <li><b>Startup：</b>新成立、為了快速成長而設計，用來建立並驗證一個可規模化的商業模式。</li>
+    <li><b>法律形式：</b>Sole proprietorship 只課一次稅，但是無限責任。Partnership 不在企業層面課稅，合夥人要個人承擔債務。Corporation 有限責任，但是雙重課稅。LLC 有責任保障，又沒有雙重課稅。</li>
+    <li><b>Business plan 三種長度：</b>Summary 10–15 頁，用來初步試市場。Full 25–35 頁，用來融資和當營運藍圖。Operational 40–100 頁，給內部營運用。</li>
+    <li><b>Executive summary 放在最前面，但要最後才寫。</b>四個部分是 Executive summary、The Business（含可行性）、Financial forecasts、Supporting data。</li>
+    <li><b>Mission</b> 是現在為什麼存在。 <b>Vision</b> 是將來想成為什麼。</li>
+  </ul>
+</section>
+
+<section class="chapter" id="ch3">
+  <h2><span class="num">3</span>Ch3 商業模式與九宮格<span class="timebox">18–25′</span></h2>
+  <ul class="kp">
+    <li><b>Business model</b> 是如何創造、傳遞、獲取價值，也就是怎麼賺錢。 <b>Business plan</b> 把這個定位寫成策略和預期財務表現。商業模式在商業計劃書的中心。</li>
+  </ul>
+  <table>
+    <tr><th>模式</th><th>怎麼收錢</th><th>速配</th></tr>
+    <tr><td>Production</td><td>賣自己做的產品或服務</td><td>Apple 的硬體</td></tr>
+    <tr><td>Advertising</td><td>賣廣告版位</td><td>YouTube、Google</td></tr>
+    <tr><td>Commission</td><td>中介，每筆交易抽成</td><td>Uber</td></tr>
+    <tr><td>Subscription</td><td>定期訂閱費</td><td>Netflix</td></tr>
+    <tr><td>Freemium</td><td>免費版加上付費版</td><td>Spotify</td></tr>
+    <tr><td>Accessories</td><td>本體便宜或免費，靠配件賺錢</td><td>可和 Apple 的配件、服務一起寫</td></tr>
+  </table>
+  <div class="mnemonic"><b>BMC 九格，各記一個問題：</b>Value Proposition 解決什麼問題。Customer Segments 為誰創造價值。Channels 怎麼接觸。Customer Relationships 期望哪種關係。Revenue Streams 為什麼付、怎麼付。Key Resources 需要什麼資源。Key Activities 必須做什麼。Key Partnerships 關鍵夥伴和供應商是誰。Cost Structure 最貴的成本是什麼。</div>
+  <p class="tip"><strong>默寫：</strong>這一節留下一分鐘，合上頁面，把九格的英文名稱寫出來。寫不出的那一格，就是 Part B 最容易空着的格。</p>
+</section>
+
+<section class="chapter" id="ch4">
+  <h2><span class="num">4</span>Ch4 想法、機會，與 Bill Gross<span class="timebox">25–30′</span></h2>
+  <ul class="kp">
+    <li><b>五個詞：</b>Idea 念頭。Creativity 產生新穎、有用想法的過程。Invention 創造全新事物。Innovation 做新的事來創造價值，可以是產品、服務、流程或經營方式。Opportunity 是能超越現有目標的有利情勢，必須再開發和驗證。</li>
+    <li><b>創意五步：</b>Preparation → Incubation → Insight（Aha）→ Evaluation → Elaboration。Elaboration 是把想法做成事業，也是最辛苦的一步。</li>
+    <li><b>腦力激盪四規則：</b>不批評、鼓勵天馬行空、要數量和速度、鼓勵在別人的想法上 leapfrog。</li>
+    <li><b>其他來源：</b>Focus group、圖書館和產業報告、Customer advisory board、Day-in-the-life。Intuit 會到顧客那裡看產品實際怎麼被使用。</li>
+    <li><b>保護想法三步：</b>留下有日期的紀錄、用專利或保密協議、沒有協議前不要向人透露。</li>
+    <li><b>辨識機會三種：</b>Observing trends（經濟、社會、科技、政治法規）。Solving a problem。Finding gaps。Hulu 是科技進步讓影片能在網上流傳。Daisy Rock Guitars 是發現沒有專為女性設計的結他。</li>
+    <li><b>看得見機會的四個特質：</b>Prior experience、Cognitive factors、Social networks、Creativity。Solo entrepreneurs 靠自己找想法；network entrepreneurs 靠人脈。</li>
+  </ul>
+  <div class="mnemonic"><b>Socrative 02，Bill Gross：</b>五個因素是 Idea、Team/Execution、Business Model、Funding、Timing。在他的樣本裡，Timing 大約解釋成功與失敗差異的 42%，是最相關的一項。Funding 相關性最低。影片提到 Airbnb、Instagram、LinkedIn、Uber、Z.com，沒有提到 Amazon。Z.com 有想法、團隊和資金，但推出時家用寬頻還不普及，所以太早。</div>
+</section>
+
+<section class="chapter" id="ch5">
+  <h2><span class="num">5</span>Ch5 把點子做成生意<span class="timebox">30–35′</span></h2>
+  <ul class="kp">
+    <li><b>六步：</b>市場需求 → 個人背景 → 產業 → 目標市場 → 競爭對手 → 定價。</li>
+    <li><b>研究產業時要答的問題：</b>新事業進不進得去、有沒有服務不足或適合創新的市場、有沒有位置能避開整個產業的負面特質。 <b>「產業是不是正在成熟期」不是必答的關鍵問題</b>，Socrative 03 的 EXCEPT 就是這一項。</li>
+    <li><b>替代品：</b>電影公司讓人用電腦下載影片，令傳統影片行業吸引力下降。這是 threat of substitutes，不是新進入者，也不是現有對手之間的競爭。</li>
+    <li><b>目標市場：</b>看通路位置、顧客人數、收入、人口特徵、生活型態、購買習慣。市場區隔是大市場裡具有共同、可辨識特徵的一部分，不要試圖服務所有人。</li>
+    <li><b>競爭對手：</b>看商業模式、規模、地點、獲利、市場策略、feature 和 benefit、價格、效率。</li>
+    <li><b>定價是持續的努力。</b>先定一個價，再因市場和需求改變而調整。方式包括 market price、依通路（B2B、B2C、經銷、線上、聯盟）、markup on cost、bundling、依目標市場，以及 promotional pricing。</li>
+  </ul>
+</section>
+
+<section class="chapter" id="ch6">
+  <h2><span class="num">6</span>Ch6 行銷<span class="timebox">35–39′</span></h2>
+  <ul class="kp">
+    <li><b>Brand</b> 是人們聽到公司名字時想到的形象。行銷的第一步是建立品牌。 <b>Positioning</b> 是強調產品的兩三項特質，把自己和對手分開。Nike 的 "Just do it" 是在加強定位。</li>
+    <li><b>Feature</b> 是產品能做什麼，例如可存 1,000 個電話。 <b>Benefit</b> 是這對顧客有什麼意義，例如隨時聯絡家人、朋友和客戶。定位要賣 benefit。</li>
+    <li><b>Logo</b> 是門面符號。 <b>Slogan</b> 跟產品有關，較靈活，用於廣告活動。 <b>Tagline</b> 跟企業有關，要經得起時間。</li>
+    <li><b>4P：</b>Product、Price、Place、Promotion。Lauterborn 的 4C 是 Consumer、Cost、Convenience、Communication。</li>
+    <li><b>直銷的主要優勢</b>是掌控產品從源頭到最終使用者的流程，不必依賴第三方。</li>
+    <li><b>行銷訊息</b>用一段話寫出業務、目標市場、產品和獨特之處。線上做法包括網站、本地搜尋、電郵、廣告、社群。社群免費但花時間，要真誠，不要只會推銷，並追蹤目標和 ROI。</li>
+  </ul>
+</section>
+
+<section class="chapter" id="ch7">
+  <h2><span class="num">7</span>Ch7 財務<span class="timebox">39–44′</span></h2>
+  <ul class="kp">
+    <li><b>財務計劃五要素：</b>Startup funds，其中包含 6–18 個月週轉金。Salaries and wages，含稅，附加福利約為薪資的 15%。Fixed operating expenses。Sales forecast，含銷量和 gross margin。Cash receipts and disbursements，付款期常分成 0–30、31–60、60 天以上。</li>
+    <li><b>Breakeven sales</b>＝ Total operating expense ÷ Gross margin percent。Benchmarking 是把自己的數字拿去和同業或產業比率比，用來測試財務計劃可不可行。</li>
+  </ul>
+  <table>
+    <tr><th>來源</th><th>例子</th><th>不要記錯</th></tr>
+    <tr><td>Equity</td><td>個人儲蓄、家人投資、合夥人資本、留在公司的利潤</td><td>代表所有權</td></tr>
+    <tr><td>Debt</td><td>銀行或信用合作社貸款、微型貸款、信用卡</td><td>要償還，不帶來所有權</td></tr>
+    <tr><td>其他</td><td>Angel investor 是投資有潛力公司的個人，常常自己也創過業。Venture capitalist 投資高成長公司，要求快速回報。Crowdfunding 是向很多人收一小筆，通常在網上</td><td>Grants 主要給 nonprofit，不是一般營利新創的典型來源</td></tr>
+  </table>
+  <div class="mnemonic"><b>Six C's of Credit：</b>Character 信用與誠信、Capacity 還款能力、Capital 業主自己投入的錢、Collateral 可抵押的有形資產、Conditions 貸款條件和景氣、Cash flow 用來還款的現金來源。</div>
+</section>
+
+<section class="chapter" id="ch8">
+  <h2><span class="num">8</span>Ch8 知識產權<span class="timebox">44–48′</span></h2>
+  <table>
+    <tr><th></th><th>保護什麼</th><th>要不要註冊</th><th>期限或例子</th></tr>
+    <tr><td>Copyright</td><td>作品的形式，不保護 idea、method、discovery、每日新聞、政治演說、法律</td><td>不用，完成時自動生效</td><td>一般是死後 50 年。共同著作算到最後一位創作者死後 50 年。匿名作品是發表後 50 年。團隊作品由全體共同擁有</td></tr>
+    <tr><td>Patent</td><td>發明的獨家利用權，期內可轉讓。別人要用要先拿授權</td><td>要申請</td><td>發明專利 20 年，實用新型 10 年，外觀設計 25 年，都從申請日起算。發現不能專利。只具功能的設計，例如 USB 插頭，不能登記外觀設計。Amazon 一鍵下單是 business method patent</td></tr>
+    <tr><td>Trademark</td><td>用來區別商品或服務的標誌，可以是文字、顏色、立體形狀，甚至聲音</td><td>保護的是標誌，不是產品外觀本身</td><td>和外觀設計不同：外觀設計保護的是產品整體或部分的形狀、圖案、顏色</td></tr>
+    <tr><td>Trade secret</td><td>能帶來優勢的配方、計劃、預測、流程</td><td>不用註冊，靠 need-to-know</td><td>副總離職後在對手公司複製同一份行銷計劃，是商業機密糾紛</td></tr>
+  </table>
+</section>
+
+<section class="chapter" id="ch9">
+  <h2><span class="num">9</span>Ch9 成長<span class="timebox">48–52′</span></h2>
+  <ul class="kp">
+    <li><b>準備成長三件事：</b>理解成長的本質、守住 core strategy、為成長寫計劃。不是每間公司都該快速擴張，成長太快也會傷公司。</li>
+    <li><b>Early Growth</b> 的創辦人要開始 work on the business，而不只是 work in it，並把政策和程序寫下來。Continuous Growth 常要決定現有管理層能不能帶它走下一步。Maturity 的成長停滯，重心轉到有效率地管理。Decline 不是必然，取決於領導力和適應力。</li>
+    <li><b>為什麼要成長：</b>Economies of scale 是產量上升、平均單位成本下降。Economies of scope 是經營範圍本身帶來效率。另外還有市場領導地位、影響力，以及用晉升機會留住人才。</li>
+    <li><b>日常四個挑戰：</b>Cash flow、Price stability、Quality control、Capital constraints。成長要把「看見機會」轉成「日常執行」，但管理能力受新經理社會化、動機、adverse selection 和 moral hazard 限制。</li>
+  </ul>
+  <table>
+    <tr><th></th><th>包括</th><th>好處</th><th>風險</th></tr>
+    <tr><td>Internal</td><td>新產品、產品線延伸、地域擴張、國際擴張</td><td>漸進、可控、留得住文化、可以內部晉升</td><td>較慢，要新資源，也會增加產業產能</td></tr>
+    <tr><td>External</td><td>合併收購、授權、策略聯盟、合資、加盟</td><td>較快取得產品、市場、技術或品牌，也可分散風險</td><td>文化衝突、營運變複雜、彈性下降</td></tr>
+  </table>
+  <div class="mnemonic"><b>四個詞：</b>Merger 是兩間或以上合成一間。Acquisition 是一間直接買下另一間。Strategic alliance 是為了特定目標的非正式合作，不成立新公司。Joint venture 會成立一家共同擁有的新公司。</div>
+</section>
+
+<section class="chapter" id="write">
+  <h2><span class="num">B</span>Part B 與 Part C 的寫法<span class="timebox">52–56′</span></h2>
+  <h3>Part B：先定性，再填九格，最後寫優缺點</h3>
+  <ul class="kp">
+    <li><b>第一句</b>說明它主要是六種模式中的哪一種，可以同時有第二種，例如 Apple 是 Production，再加上 Accessories 和服務訂閱。</li>
+    <li><b>九格各一句。</b>收入要寫「誰付、為什麼付、怎麼付」。成本要寫最大的一項，不要只寫「有成本」。</li>
+    <li><b>優點</b>可以寫鎖定、經常性收入、網絡效應、輕資產。 <b>缺點</b>可以寫依賴單一產品或供應商、成本高、法規、競爭激烈。Apple 的弱點包括高價策略，以及供應鏈集中。</li>
+    <li><b>對照：</b><a href="pastpaper.html">Past Paper 的 Apple</a>、<a href="mockpaper.html">Mock 的 Netflix 和 Uber</a>。</li>
+  </ul>
+  <h3>Part C：兩個概念都用同一段結構</h3>
+  <div class="mnemonic"><b>Define → Why → Example。</b>先定義，再說明它為什麼和你有關，或為什麼容易混淆，最後給一個具體例子。兩個概念合計至少 100 words。句型可以用 "Before this course, I thought… I learned that… For example, …"。</div>
+  <ul class="kp">
+    <li><b>較好寫的題：</b>Efficient / Effective、Necessity / Opportunity、Idea / Opportunity、Feature / Benefit、Breakeven、Economies of scale、Bill Gross 的 Timing。Timing 可以同時連到 Ch4 的 timely，以及 Z.com 太早、家用寬頻還不普及。</li>
+  </ul>
+</section>
+
+<section class="chapter" id="quiz">
+  <h2><span class="num">✓</span>12 題自測<span class="timebox">56–60′</span></h2>
+  <p class="tip"><strong>先自己答。</strong>打開後如果錯了，回到上面該節的粗體，不要在這一題停留超過 20 秒。</p>
+  <details class="sq"><summary>1. Intrapreneur 和 entrepreneur 差在哪？</summary><div>Entrepreneur 自己出來創業。Intrapreneur 在既有組織內部，動員組織自己的資源去追一個機會。</div></details>
+  <details class="sq"><summary>2. POLC 裡的 Controlling 在做什麼？</summary><div>監察表現，拿來和目標比較，然後採取修正行動。</div></details>
+  <details class="sq"><summary>3. 哪種法律形式是無限責任？哪種是雙重課稅？</summary><div>Sole proprietorship 是無限責任，但只課一次稅。Corporation 是有限責任，公司先被課稅，股東領股息再被課稅。</div></details>
+  <details class="sq"><summary>4. Mission 和 Vision 哪一個講現在？</summary><div>Mission 是現在為什麼存在。Vision 是將來想成為什麼。</div></details>
+  <details class="sq"><summary>5. 一個好機會要有哪四個條件？</summary><div>Attractive、Timely、Durable，而且根植於能為最終使用者創造或增加價值的產品或服務。</div></details>
+  <details class="sq"><summary>6. Hulu 和 Daisy Rock Guitars 各是哪一種辨識機會的方式？</summary><div>Hulu 是 observing trends 裡的 technological advances。Daisy Rock 是 finding a gap：市場上沒有專為女性設計的結他。</div></details>
+  <details class="sq"><summary>7. 研究產業時，哪一句不是必須回答的關鍵問題？</summary><div>「這個產業是不是正處於成熟期」是 EXCEPT。要問的是進不進得去、有沒有服務不足的市場、有沒有位置能避開產業的負面特質。</div></details>
+  <details class="sq"><summary>8. Position 和 competitive advantage 怎麼分？</summary><div>Position 是公司相對競爭對手所處的位置。Competitive advantage 是你比對手強的地方。</div></details>
+  <details class="sq"><summary>9. 三份報表各顯示什麼？現金流量表和 budget 是什麼關係？</summary><div>損益表是利潤或虧損。資產負債表是資產、負債和權益。現金流量表是資金進出，而且和 budget 相反。三份不能合成「以上皆是」。</div></details>
+  <details class="sq"><summary>10. Copyright 要註冊嗎？匿名作品保護多久？</summary><div>不用註冊，作品完成就自動生效。匿名或未公開作者身分的作品，是發表後 50 年。一般作品是創作者死後 50 年。</div></details>
+  <details class="sq"><summary>11. 組織生命週期有沒有 Reinvention？產業生命週期呢？</summary><div>組織沒有。五段是 Introduction、Early Growth、Continuous Growth、Maturity、Decline。產業有，順序是快速成長、成熟、衰退、Reinvention。</div></details>
+  <details class="sq"><summary>12. Bill Gross 的五個因素裡，哪一個最相關、哪一個最不相關？</summary><div>五個是 Idea、Team/Execution、Business Model、Funding、Timing。他的樣本裡 Timing 最相關，大約 42%。Funding 相關性最低。</div></details>
+  <div class="tip"><strong>還有時間：</strong>做 <a href="mockpaper.html">Mock Paper</a> 的 Part A。只剩一刻鐘就改開 <a href="quickreview.html">15 分鐘快速溫習</a>，只看陷阱、BMC 和 10 題。</div>
+</section>
+
+<footer>
+  CISC3028 Entrepreneurship · 1 小時考試速記 · 2026-12 · 整理自期中筆記、Exercises、Socrative 與 Past Paper
+</footer>
+
+</div>
+</div>
+<script>
+(function(){
+  var sidebar=document.getElementById('sidebar');
+  var toggle=document.getElementById('sidebarToggle');
+  var wrap=document.getElementById('pageWrap');
+  function isMobile(){return window.innerWidth<=860;}
+  function setState(hidden){
+    sidebar.classList.toggle('collapsed',hidden);
+    wrap.classList.toggle('full',hidden||isMobile());
+    try{localStorage.setItem('cisc3028_sidebar_hidden',hidden?'1':'0');}catch(e){}
+  }
+  var saved=null;
+  try{saved=localStorage.getItem('cisc3028_sidebar_hidden');}catch(e){}
+  setState(isMobile() ? (saved===null ? true : saved==='1') : saved==='1');
+  toggle.addEventListener('click',function(){
+    setState(!sidebar.classList.contains('collapsed'));
+  });
+  sidebar.addEventListener('click',function(e){
+    if(e.target.tagName==='A' && isMobile()){ setState(true); }
+  });
+  window.addEventListener('resize',function(){
+    wrap.classList.toggle('full', sidebar.classList.contains('collapsed') || isMobile());
+  });
+
+  var LIMIT=60*60;
+  var clock=document.getElementById('clock');
+  var read=document.getElementById('timerRead');
+  var label=document.getElementById('timerLabel');
+  var btn=document.getElementById('timerBtn');
+  var reset=document.getElementById('timerReset');
+  var elapsed=0, running=false, startedAt=0, tick=null;
+  function fmt(total){
+    var m=Math.floor(total/60), s=total%60;
+    return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  }
+  function shown(){
+    if(!running) return elapsed;
+    return elapsed+Math.floor((Date.now()-startedAt)/1000);
+  }
+  function render(){
+    var s=shown();
+    if(s>=LIMIT){
+      running=false;
+      elapsed=LIMIT;
+      if(tick){clearInterval(tick); tick=null;}
+      clock.classList.add('done');
+      label.textContent='時間到';
+      read.textContent='60:00';
+      btn.textContent='已完成';
+      btn.disabled=true;
+      return;
+    }
+    read.textContent=fmt(s);
+  }
+  btn.addEventListener('click',function(){
+    if(clock.classList.contains('done')) return;
+    if(running){
+      elapsed=shown();
+      running=false;
+      if(tick){clearInterval(tick); tick=null;}
+      btn.textContent='繼續';
+      label.textContent='已暫停';
+    }else{
+      startedAt=Date.now();
+      running=true;
+      btn.textContent='暫停';
+      label.textContent='已用時間';
+      tick=setInterval(render,250);
+    }
+    render();
+  });
+  reset.addEventListener('click',function(){
+    running=false;
+    elapsed=0;
+    if(tick){clearInterval(tick); tick=null;}
+    clock.classList.remove('done');
+    btn.disabled=false;
+    btn.textContent='開始計時';
+    label.textContent='已用時間';
+    read.textContent='00:00';
+  });
+})();
+</script>
+</body>
+</html>

@@ -16,7 +16,7 @@
 | [英文（中一）](#英文) | 模擬試卷三卷，新版與初版 | [開啟溫習](https://howenghong.github.io/Tutoring-content/english/) |
 | [CISC3011 數位影像處理](#cisc3011) | 期中溫習站，Lecture 1–6 | [開啟溫習](https://howenghong.github.io/Tutoring-content/cisc3011/) |
 | [CISC3012 人工智能](#cisc3012) | 期中與期末筆記、生字、模擬測驗 | [開啟溫習](https://howenghong.github.io/Tutoring-content/cisc3012/) |
-| [CISC3028 創業學](#cisc3028) | Ch1–9 筆記、練習、Past Paper、模擬卷 | [開啟溫習](https://howenghong.github.io/Tutoring-content/cisc3028/) |
+| [CISC3028 創業學](#cisc3028) | Ch1–9 筆記、1 小時速記、模擬卷 | [開啟溫習](https://howenghong.github.io/Tutoring-content/cisc3028/) |
 | [CampusLoop 示範](#campusloop) | 校園物品租借平台的互動原型 | [開啟示範](https://howenghong.github.io/Tutoring-content/campusloop/) |
 
 線上總目錄：<https://howenghong.github.io/Tutoring-content/>
@@ -133,7 +133,7 @@
 
 [開啟創業學溫習目錄](https://howenghong.github.io/Tutoring-content/cisc3028/)
 
-範圍是 Ch1–9、Exercises 01–07、Socrative 01–04。時間夠就從筆記讀起；只剩一刻鐘就打開快速溫習。Past Paper 的 Q9–Q18 因原圖裁切、選項看不清，這部分沒有解答。
+範圍是 Ch1–9、Exercises 01–07、Socrative 01–04。有一小時就打開考試速記，只剩一刻鐘就打開快速溫習。Past Paper 的 Q9–Q18 因原圖裁切、選項看不清，這部分沒有解答。
 
 | 頁面 | 打開 |
 | --- | --- |
@@ -141,6 +141,7 @@
 | Exercises 01–07 | [開啟](https://howenghong.github.io/Tutoring-content/cisc3028/exercises.html) |
 | Socrative 01–04 | [開啟](https://howenghong.github.io/Tutoring-content/cisc3028/socrative.html) |
 | Past Paper 詳解 | [開啟](https://howenghong.github.io/Tutoring-content/cisc3028/pastpaper.html) |
+| 1 小時考試速記 | [開啟](https://howenghong.github.io/Tutoring-content/cisc3028/hourreview.html) |
 | 15 分鐘快速溫習 | [開啟](https://howenghong.github.io/Tutoring-content/cisc3028/quickreview.html) |
 | Mock Paper 模擬卷（2 套） | [開啟](https://howenghong.github.io/Tutoring-content/cisc3028/mockpaper.html) |
 
@@ -187,6 +188,7 @@ campusloop/         CampusLoop 示範
 
 | 日期 | 更新內容 |
 | --- | --- |
+| 2026 年 12 月 | 新增 CISC3028 一小時考試速記，並從 README 與各科頁面連過去 |
 | 2026 年 12 月 | 每一科加上溫習目錄；README 與總目錄改成從科目入口直接打開各頁 |
 | 2026 年 11 月 | 新增 CISC3012 期末（Ch1–6）：雙語筆記、生字表、重點筆記、Mock Final Test 1–2 |
 | 2026 年 10 月 | 新增並補齊 CISC3028：Ch1–9、Exercises 01–07、Socrative 01–04、Past Paper |
