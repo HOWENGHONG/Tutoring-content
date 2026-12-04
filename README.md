@@ -4,6 +4,15 @@
 
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Online-brightgreen)](https://howenghong.github.io/Tutoring-content/)
 
+## 一小時考試速記
+
+兩科都在這裡打開。
+
+| 科目 | 打開 |
+| --- | --- |
+| CISC3012 人工智能（Ch1–6） | [開啟](https://howenghong.github.io/Tutoring-content/cisc3012/ai_final_hour.html) |
+| CISC3028 創業學（Ch1–9） | [開啟](https://howenghong.github.io/Tutoring-content/cisc3028/hourreview.html) |
+
 ## 科目入口
 
 先開目錄，或直接跳到下面某一頁。
