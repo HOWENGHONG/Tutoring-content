@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CISC3012 AI — 1 小時考試速記 (Ch1–6)</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--accent:#1155CC;--border:#ddd;--bg:#fff;--bg2:#f7f7f9;--good:#0a7d2c;--warn:#9a3412;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",Arial,sans-serif;
+  max-width:920px;margin:0 auto;padding:0 20px 110px;color:var(--fg);line-height:1.65;background:var(--bg);}
+h1{font-size:1.55em;margin:18px 0 4px;}
+.subtitle{color:var(--muted);font-size:0.95em;margin-bottom:14px;}
+h2{margin-top:1.6em;border-bottom:2px solid var(--accent);padding-bottom:6px;font-size:1.2em;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+h3{margin-top:1.1em;color:var(--accent);font-size:1.02em;}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:0.92em;}
+th,td{border:1px solid var(--border);padding:7px 9px;text-align:left;vertical-align:top;}
+th{background:var(--bg2);}
+tr:nth-child(even) td{background:#fbfbfc;}
+ul{padding-left:1.2em;}
+li{margin-bottom:0.45em;}
+.toggle-bar{position:sticky;top:0;background:rgba(255,255,255,0.97);backdrop-filter:blur(4px);
+  padding:12px 0;border-bottom:1px solid var(--border);z-index:50;display:flex;gap:8px;align-items:center;
+  margin-bottom:1em;flex-wrap:wrap;}
+.toggle-label{font-size:0.82em;color:var(--muted);margin-right:2px;}
+.toggle-bar button{padding:6px 16px;border:1.5px solid var(--accent);background:#fff;color:var(--accent);
+  border-radius:20px;cursor:pointer;font-size:0.88em;font-weight:600;}
+.toggle-bar button.active{background:var(--accent);color:#fff;}
+body.mode-en .lang-zh{display:none;}
+body.mode-zh .lang-en{display:none;}
+body.mode-en .sep, body.mode-zh .sep{display:none;}
+.zh{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;}
+.hint{color:var(--muted);font-size:0.9em;}
+.note-box{background:var(--bg2);border-left:4px solid var(--accent);padding:10px 14px;margin:1em 0;border-radius:4px;}
+code,pre{background:var(--bg2);border-radius:6px;}
+code{padding:1px 5px;font-size:0.92em;}
+pre{padding:10px 12px;overflow-x:auto;font-size:0.88em;}
+.tw{overflow-x:auto;}
+.timebox{margin-left:auto;background:#1155CC;color:#fff;font-size:.78rem;font-weight:700;padding:2px 10px;border-radius:14px;white-space:nowrap;}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0 4px;}
+.plan a{display:block;background:#f4f7ff;border:1px solid #d5e1fb;border-radius:10px;padding:8px 10px;color:inherit;text-decoration:none;font-size:.86rem;line-break:strict;word-break:keep-all;}
+.plan a b{display:block;color:var(--accent);}
+.trap{background:#fff7f5;border:1px dashed #e7b2a4;border-radius:10px;padding:10px 12px;margin:0 0 8px;font-size:.92rem;}
+.trap b{color:var(--warn);}
+.kp{list-style:none;padding:0;margin:0;}
+.kp li{background:#f7f7f9;border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:8px;padding:8px 12px;}
+details.sq{border:1px solid var(--border);border-radius:10px;margin:0 0 8px;overflow:hidden;}
+details.sq summary{cursor:pointer;padding:10px 12px;background:#f7f7f9;font-weight:650;}
+details.sq div{padding:10px 12px;background:#f6fff6;}
+.clock{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:10px;
+  background:#fff;border:1px solid var(--border);border-radius:14px;padding:8px 10px 8px 14px;
+  box-shadow:0 8px 24px rgba(17,85,204,.15);}
+.clock b{font-variant-numeric:tabular-nums;font-size:1.2rem;color:var(--accent);}
+.clock .sub{display:block;color:var(--muted);font-size:.72rem;}
+.clock button{font:inherit;border-radius:8px;padding:7px 12px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:700;}
+.clock button.ghost{background:#fff;color:var(--accent);}
+.clock button:disabled{opacity:.55;cursor:default;}
+#timerBtn .when-run{display:none;}
+#timerBtn.running .when-idle{display:none;}
+#timerBtn.running .when-run{display:inline;}
+.clock.done{border-color:#fecaca;background:#fff7f7;}
+.clock.done b{color:#b91c1c;}
+@media(max-width:600px){
+  body{padding-left:14px;padding-right:14px;}
+  .clock{left:12px;right:12px;bottom:12px;justify-content:space-between;}
+}
+@media print{
+  .toggle-bar,.clock{display:none !important;}
+  body{padding-bottom:20px;}
+  details.sq div{display:block;}
+  h2{break-after:avoid;}
+}
+</style>
+</head>
+<body class="mode-both">
+<h1>CISC3012 AI — 1 小時考試速記</h1>
+<div class="subtitle"><span class="lang-en">Chapters 1–6, read against the clock</span><span class="sep"> · </span><span class="lang-zh zh">第一至六章，對著鐘讀完</span></div>
+<p class="hint"><a href="index.html">← <span class="lang-en">This subject</span><span class="sep"> </span><span class="lang-zh zh">這一科</span></a> · <a href="ai_final_notes.html"><span class="lang-en">Full notes</span><span class="sep"> · </span><span class="lang-zh zh">完整筆記</span></a> · <a href="ai_final_cheatsheet.html"><span class="lang-en">One-page sheet</span><span class="sep"> · </span><span class="lang-zh zh">一頁重點</span></a> · <a href="ai_midterm_cheatsheet.html"><span class="lang-en">Ch1–3 sheet</span><span class="sep"> · </span><span class="lang-zh zh">期中速記</span></a></p>
+
+<div class="toggle-bar">
+  <span class="toggle-label">Display 顯示：</span>
+  <button id="btn-both" class="active" type="button" onclick="setMode('both')">中英對照 Both</button>
+  <button id="btn-en" type="button" onclick="setMode('en')">English Only</button>
+  <button id="btn-zh" type="button" onclick="setMode('zh')">中文 Only</button>
+</div>
+
+<div class="note-box">
+  <span class="lang-en">Press start, then follow the minute marks. If a block runs long, keep only the bold terms and move on. Save the last five minutes for the 12 questions. Everything here is taken from the Ch1–6 notes, the one-page sheet, and the Ch1–3 sheet. The practice papers use 100 marks (Section A 40, Section B 30×2) and 90 minutes; they are not the real exam.</span>
+  <span class="sep"> </span>
+  <span class="lang-zh zh">按開始，對著每一節的分鐘讀。某一節超時，就只留粗體，跳去下一節。最後五分鐘留給 12 題。內容來自 Ch1–6 筆記、一頁重點和期中速記。模擬卷是 100 分（Section A 40 分，Section B 30 題 × 2 分）、建議 90 分鐘，不是真題。</span>
+</div>
+
+<div class="clock" id="clock">
+  <div>
+    <span class="sub" id="timerLabel"><span class="lang-en">Elapsed</span><span class="sep"> </span><span class="lang-zh zh">已用</span></span>
+    <b id="timerRead" aria-live="polite">00:00</b>
+    <span class="hint">/ 60:00</span>
+  </div>
+  <div>
+    <button type="button" id="timerBtn"><span class="when-idle"><span class="lang-en">Start</span><span class="sep"> </span><span class="lang-zh zh">開始</span></span><span class="when-run"><span class="lang-en">Pause</span><span class="sep"> </span><span class="lang-zh zh">暫停</span></span></button>
+    <button type="button" id="timerReset" class="ghost"><span class="lang-en">Reset</span><span class="sep"> </span><span class="lang-zh zh">重來</span></button>
+  </div>
+</div>
+
+<h2 id="plan"><span class="lang-en">How to spend the hour</span><span class="sep"> · </span><span class="lang-zh zh">這一小時怎麼排</span><span class="timebox">0–3′</span></h2>
+<div class="plan">
+  <a href="#traps"><b>3–7′</b><span class="lang-en">Traps</span><span class="sep"> · </span><span class="lang-zh zh">易混</span></a>
+  <a href="#ch1"><b>7–12′</b><span class="lang-en">Ch1 What is AI</span><span class="sep"> · </span><span class="lang-zh zh">什麼是 AI</span></a>
+  <a href="#ch2"><b>12–18′</b><span class="lang-en">Ch2 Agents</span><span class="sep"> · </span><span class="lang-zh zh">Agent</span></a>
+  <a href="#ch3"><b>18–27′</b><span class="lang-en">Ch3 Search table</span><span class="sep"> · </span><span class="lang-zh zh">搜尋表</span></a>
+  <a href="#ch4"><b>27–36′</b><span class="lang-en">Ch4 A* and local</span><span class="sep"> · </span><span class="lang-zh zh">A* 與局部</span></a>
+  <a href="#ch5"><b>36–44′</b><span class="lang-en">Ch5 CSP</span><span class="sep"> · </span><span class="lang-zh zh">約束</span></a>
+  <a href="#ch6"><b>44–51′</b><span class="lang-en">Ch6 Logic</span><span class="sep"> · </span><span class="lang-zh zh">邏輯</span></a>
+  <a href="#write"><b>51–55′</b><span class="lang-en">Long-answer shape</span><span class="sep"> · </span><span class="lang-zh zh">長題寫法</span></a>
+  <a href="#quiz"><b>55–60′</b><span class="lang-en">12 checks</span><span class="sep"> · </span><span class="lang-zh zh">12 題</span></a>
+</div>
+
+<h2 id="traps"><span class="lang-en">Split these pairs first</span><span class="sep"> · </span><span class="lang-zh zh">先把這幾組分開</span><span class="timebox">3–7′</span></h2>
+<div class="trap"><b>Humanly vs rational.</b> <span class="lang-en">Thinking or acting humanly can include bias. Rational only cares that the outcome is correct. Acting humanly is the Turing Test. Acting rationally is the rational agent.</span><span class="sep"> — </span><span class="lang-zh zh">像人思考或行動可以包括偏見。Rational 只在乎結果對不對。Acting humanly 用 Turing Test。Acting rationally 是 rational agent。</span></div>
+<div class="trap"><b>Sensors vs actuators.</b> <span class="lang-en">Sensors are input. Actuators are output. Fully observable means the sensors see the whole state, not that the world is simple.</span><span class="sep"> — </span><span class="lang-zh zh">Sensors 是輸入，actuators 是輸出。Fully observable 是感測器看得到完整狀態，不是環境很簡單。</span></div>
+<div class="trap"><b>Static vs dynamic.</b> <span class="lang-en">Dynamic means the world changes while the agent is thinking. Chess with a clock is dynamic.</span><span class="sep"> — </span><span class="lang-zh zh">Dynamic 是 agent 思考時環境會變。有時限的棋是 dynamic。</span></div>
+<div class="trap"><b>Goal-based vs utility-based.</b> <span class="lang-en">A goal only says whether the state is achieved. Utility maps a state to a number, so it can trade off conflicting goals.</span><span class="sep"> — </span><span class="lang-zh zh">Goal 只問有沒有達到。Utility 把狀態變成一個數，可以在互相衝突的目標之間取捨。</span></div>
+<div class="trap"><b>Simple reflex vs model-based.</b> <span class="lang-en">Simple reflex uses the current percept only, and needs full observability. Model-based keeps an internal state.</span><span class="sep"> — </span><span class="lang-zh zh">Simple reflex 只用當下的 percept，而且要 fully observable。Model-based 有 internal state。</span></div>
+<div class="trap"><b>Complete vs optimal. Greedy vs A*.</b> <span class="lang-en">Complete means a solution will be found. Optimal means the best solution. Greedy uses f = h and is neither. A* uses f = g + h and is both when h never overestimates.</span><span class="sep"> — </span><span class="lang-zh zh">Complete 是找得到解。Optimal 是找到最好的解。Greedy 用 f = h，兩個都不是。A* 用 f = g + h，h 永不高估時兩個都是。</span></div>
+<div class="trap"><b>∀ with ⇒, ∃ with ∧.</b> <span class="lang-en">∀x∃y is not ∃y∀x. P ⇒ Q is false only when P is true and Q is false.</span><span class="sep"> — </span><span class="lang-zh zh">∀ 配 ⇒，∃ 配 ∧。∀x∃y 不是 ∃y∀x。P ⇒ Q 只有 P 真、Q 假時才是 false。</span></div>
+
+<h2 id="ch1"><span class="lang-en">Chapter 1 — What is AI?</span><span class="sep"> · </span><span class="lang-zh zh">第一章</span><span class="timebox">7–12′</span></h2>
+<ul class="kp">
+  <li><b><span class="lang-en">No single definition.</span><span class="sep"> </span><span class="lang-zh zh">沒有統一定義。</span></b> <span class="lang-en">Four views: think humanly, act humanly, think rationally, act rationally. Humanly systems are unreliable because we do not know how the brain works, and humans act irrationally. Rational systems use maths and logic and judge the outcome.</span><span class="sep"> — </span><span class="lang-zh zh">四種：像人思考、像人行動、理性思考、理性行動。人類式系統不可靠，因為我們不知道大腦怎麼運作，人也會不理性。Rational 用數學和邏輯，只判斷結果。</span></li>
+  <li><b>Turing Test.</b> <span class="lang-en">A remote human cannot tell computer from human. It needs natural language processing, knowledge representation, automated reasoning and machine learning. The Total Turing Test adds computer vision and robotics.</span><span class="sep"> — </span><span class="lang-zh zh">遠端的人分不出電腦和人。需要自然語言處理、知識表示、自動推理、機器學習。Total Turing Test 再加電腦視覺和機器人。</span></li>
+  <li><b><span class="lang-en">Capability.</span><span class="sep"> </span><span class="lang-zh zh">能力。</span></b> <span class="lang-en">No limit on where it can be applied, but limited capability: it can replace labour-intensive work; humans still do better at intelligence-intensive work.</span><span class="sep"> — </span><span class="lang-zh zh">應用沒有限制，能力有限。可以取代勞力密集的工作；智力密集的工作人類仍然較好。</span></li>
+  <li><b><span class="lang-en">Examples and risks.</span><span class="sep"> </span><span class="lang-zh zh">例子和風險。</span></b> <span class="lang-en">Spacecraft monitoring, Go, driving, logistics (weeks down to hours, up to 50,000 vehicles), surgical robotics, image classification, language and generative AI. Risks: reliability, security, misuse such as fake news, and jobs.</span><span class="sep"> — </span><span class="lang-zh zh">太空船監控、圍棋、駕駛、物流（數週縮到數小時，最多 50,000 輛）、手術機器人、圖像分類、語言和生成式 AI。風險：可靠性、安全、假新聞這類濫用，以及工作。</span></li>
+  <li><b><span class="lang-en">Against ordinary programs.</span><span class="sep"> </span><span class="lang-zh zh">和普通程式的分別。</span></b> <span class="lang-en">Ordinary logic is written by people, so an unsolved problem cannot be coded. AI learns rules or a neural network from data. Assembler and compiler turn programs into machine code. An LLM agent turns natural language into machine code. Programming is still needed, just less intensively.</span><span class="sep"> — </span><span class="lang-zh zh">普通邏輯由人寫，人不會解就寫不出程式。AI 從資料學規則或神經網絡。Assembler 和 compiler 把程式變成機器碼。LLM agent 把自然語言變成機器碼。編程仍然要學，只是不必那麼深。</span></li>
+</ul>
+
+<h2 id="ch2"><span class="lang-en">Chapter 2 — Intelligent agents</span><span class="sep"> · </span><span class="lang-zh zh">第二章</span><span class="timebox">12–18′</span></h2>
+<ul class="kp">
+  <li><b>Agent.</b> <span class="lang-en">Perceives through sensors, acts through actuators. A lookup table cannot implement the agent function because it would be infinite, so an agent program is used.</span><span class="sep"> — </span><span class="lang-zh zh">用 sensors 感知，用 actuators 行動。查表實現不了 agent function，因為表是無限長的，所以用 agent program。</span></li>
+  <li><b><span class="lang-en">Rationality depends on four things.</span><span class="sep"> </span><span class="lang-zh zh">理性看四件事。</span></b> <span class="lang-en">Performance measure, prior knowledge of the environment, the actions it can perform, and the percept sequence so far.</span><span class="sep"> — </span><span class="lang-zh zh">績效指標、對環境的先驗知識、做得到的動作、到目前為止的感知序列。</span></li>
+  <li><b>PEAS.</b> <span class="lang-en">Performance, Environment, Actuators, Sensors. A taxi’s actuators include accelerator, steering, brake and display. Sensors include cameras, GPS and the passenger. Vacuum world: 2 squares, 10,000 steps, 1 point per clean square per step, maximum 20,000.</span><span class="sep"> — </span><span class="lang-zh zh">績效、環境、執行器、感測器。計程車的 actuators 包括油門、方向、剎車和顯示。Sensors 包括攝影機、GPS 和乘客。吸塵世界：2 格、10,000 步、每步每一格乾淨得 1 分，最高 20,000。</span></li>
+</ul>
+<div class="tw"><table>
+  <tr><th><span class="lang-en">Pair</span><span class="sep"> · </span><span class="lang-zh zh">一對</span></th><th><span class="lang-en">How to tell</span><span class="sep"> · </span><span class="lang-zh zh">怎麼判斷</span></th></tr>
+  <tr><td>Fully / partially observable</td><td><span class="lang-en">Sensors do or do not see the whole state</span><span class="sep"> — </span><span class="lang-zh zh">感測器能否看到整個狀態</span></td></tr>
+  <tr><td>Deterministic / stochastic</td><td><span class="lang-en">Next state fixed by state and action, or not. A taxi is stochastic</span><span class="sep"> — </span><span class="lang-zh zh">下一狀態是否由狀態和動作決定。計程車是 stochastic</span></td></tr>
+  <tr><td>Episodic / sequential</td><td><span class="lang-en">This action does not, or does, change the future. Chess is sequential</span><span class="sep"> — </span><span class="lang-zh zh">這一步會不會影響以後。棋是 sequential</span></td></tr>
+  <tr><td>Static / dynamic</td><td><span class="lang-en">The world stays still, or changes, while the agent thinks</span><span class="sep"> — </span><span class="lang-zh zh">思考時環境停住，還是會變</span></td></tr>
+  <tr><td>Discrete / continuous</td><td><span class="lang-en">Finite distinct percepts and actions, or real values</span><span class="sep"> — </span><span class="lang-zh zh">有限個明確的感知和動作，還是實數</span></td></tr>
+  <tr><td>Single / multi-agent</td><td><span class="lang-en">Crossword is single. Chess is competitive. A taxi is cooperative</span><span class="sep"> — </span><span class="lang-zh zh">填字是單人。棋是競爭。計程車是合作</span></td></tr>
+</table></div>
+<p><b><span class="lang-en">Five agents, in order:</span><span class="sep"> </span><span class="lang-zh zh">五種 agent，按這個順序：</span></b> <span class="lang-en">simple reflex → model-based reflex → goal-based → utility-based → learning. A learning agent improves from feedback.</span><span class="sep"> — </span><span class="lang-zh zh">simple reflex → model-based reflex → goal-based → utility-based → learning。Learning agent 靠回饋變好。</span></p>
+
+<h2 id="ch3"><span class="lang-en">Chapter 3 — Search</span><span class="sep"> · </span><span class="lang-zh zh">第三章</span><span class="timebox">18–27′</span></h2>
+<ul class="kp">
+  <li><b><span class="lang-en">Where search applies.</span><span class="sep"> </span><span class="lang-zh zh">搜尋用在哪裡。</span></b> <span class="lang-en">A goal-based agent searches states. That plan-then-execute setup needs a static, fully observable, discrete and deterministic environment.</span><span class="sep"> — </span><span class="lang-zh zh">Goal-based agent 在狀態上搜尋。先計劃再執行，環境要是 static、fully observable、discrete、deterministic。</span></li>
+  <li><b><span class="lang-en">Four parts of a problem.</span><span class="sep"> </span><span class="lang-zh zh">問題的四件。</span></b> <span class="lang-en">Initial state, successor function, goal test, path cost g. A solution is a path to a state that passes the goal test. The optimal solution has the lowest path cost.</span><span class="sep"> — </span><span class="lang-zh zh">初始狀態、後繼函數、目標測試、路徑成本 g。解是走到通過 goal test 的一條路。Optimal 是成本最低的那條。</span></li>
+  <li><b>Node.</b> <span class="lang-en">STATE, PARENT-NODE, ACTION, PATH-COST g(n), DEPTH. The fringe is the queue of unexpanded leaves.</span><span class="sep"> — </span><span class="lang-zh zh">STATE、PARENT-NODE、ACTION、PATH-COST g(n)、DEPTH。Fringe 是還沒展開的葉子，放在 queue。</span></li>
+  <li><b>8-queens.</b> <span class="lang-en">Incremental: start empty and add queens. Complete-state: start with all 8 and move the attacked ones, at most 7! = 5040 states, about 2^12 instead of about 2^48. The formulation changes the size of the space.</span><span class="sep"> — </span><span class="lang-zh zh">Incremental 從空盤加皇后。Complete-state 先放滿 8 個再移被攻擊的，最多 7! = 5040 個狀態，大約 2^12，而不是大約 2^48。形式化會改變空間大小。</span></li>
+  <li><b><span class="lang-en">Repeated states.</span><span class="sep"> </span><span class="lang-zh zh">重複狀態。</span></b> <span class="lang-en">Do not return to the parent. Do not generate a successor equal to its parent. Best: a closed list of expanded states.</span><span class="sep"> — </span><span class="lang-zh zh">不要回到 parent。不要產生和 parent 一樣的後繼。最好用 closed list 記下已展開的狀態。</span></li>
+</ul>
+<div class="tw"><table>
+  <tr><th></th><th>Complete</th><th><span class="lang-en">Time</span><span class="sep"> · </span><span class="lang-zh zh">時間</span></th><th><span class="lang-en">Space</span><span class="sep"> · </span><span class="lang-zh zh">空間</span></th><th>Optimal</th></tr>
+  <tr><td>BFS</td><td>Yes</td><td>O(b^(d+1))</td><td>O(b^(d+1))</td><td><span class="lang-en">Yes if step costs are equal</span><span class="sep"> — </span><span class="lang-zh zh">每步成本相同才是</span></td></tr>
+  <tr><td>UCS</td><td>Yes</td><td>O(b^⌈C*/ε⌉)</td><td>O(b^⌈C*/ε⌉)</td><td>Yes</td></tr>
+  <tr><td>DFS</td><td>No</td><td>O(b^m)</td><td>O(bm)</td><td>No</td></tr>
+  <tr><td>DLS</td><td>No</td><td>O(b^l)</td><td>O(bl)</td><td>No</td></tr>
+  <tr><td>IDS</td><td>Yes</td><td>O(b^d)</td><td>O(bd)</td><td><span class="lang-en">Yes if step costs are equal</span><span class="sep"> — </span><span class="lang-zh zh">每步成本相同才是</span></td></tr>
+  <tr><td><span class="lang-en">Bidirectional</span><span class="sep"> · </span><span class="lang-zh zh">雙向</span></td><td>Yes</td><td>O(b^(d/2))</td><td>O(b^(d/2))</td><td><span class="lang-en">Yes if both sides are BFS</span><span class="sep"> — </span><span class="lang-zh zh">兩邊都是 BFS 才是</span></td></tr>
+</table></div>
+<p class="hint"><span class="lang-en">BFS keeps every generated node. DFS keeps one path plus siblings, about bm. IDS repeats the upper levels, so the time is still O(b^d). Bidirectional searches to depth d/2 from each end. Only DFS and DLS fail completeness. They also fail optimality. BFS and IDS are optimal only when every step costs the same. From the Ch1–3 sheet: ILS is IDS with a path-cost limit instead of a depth limit. Partial information splits into sensorless problems (belief states), contingency problems (search, then act, then search again) and exploration (try actions and learn).</span><span class="sep"> </span><span class="lang-zh zh">BFS 把產生過的節點都留著。DFS 只留一條路和兄弟，大約 bm。IDS 會重做上層，時間仍然是 O(b^d)。雙向從兩頭各搜到 d/2。只有 DFS 和 DLS 不是 complete，它們也不是 optimal。BFS 和 IDS 要每步成本相同才 optimal。期中速記還有：ILS 是用路徑成本當上限的 IDS。部分資訊分成 sensorless（belief states）、contingency（搜尋、行動、再搜尋）和 exploration（試了再學）。</span></p>
+
+<h2 id="ch4"><span class="lang-en">Chapter 4 — Informed and local search</span><span class="sep"> · </span><span class="lang-zh zh">第四章</span><span class="timebox">27–36′</span></h2>
+<ul class="kp">
+  <li><b>Best-first</b> <span class="lang-en">orders the fringe by f(n). Greedy: f = h, incomplete and not optimal. A*: f = g + h. It is complete and optimal when h is admissible, meaning h never overestimates the true cost to the goal. Straight-line distance h_SLD is admissible. A* stops when the goal is selected for expansion.</span><span class="sep"> — </span><span class="lang-zh zh">用 f(n) 排 fringe。Greedy 是 f = h，不 complete、不 optimal。A* 是 f = g + h。h admissible，也就是永不高估到目標的真實成本時，A* 才 complete 而且 optimal。直線距離 h_SLD 是 admissible。A* 在 goal 被選出來展開時才停。</span></li>
+  <li><b>Romania, Arad → Bucharest.</b> <span class="lang-en">Greedy: Arad–Sibiu–Fagaras–Bucharest = 140+99+211 = 450, not optimal. A*: Arad–Sibiu–Rimnicu Vilcea–Pitesti–Bucharest = 140+80+97+101 = 418, optimal.</span><span class="sep"> — </span><span class="lang-zh zh">Greedy：Arad–Sibiu–Fagaras–Bucharest = 140+99+211 = 450，不是 optimal。A*：Arad–Sibiu–Rimnicu Vilcea–Pitesti–Bucharest = 140+80+97+101 = 418，是 optimal。</span></li>
+  <li><b>IDA*.</b> <span class="lang-en">Iterative deepening on f-cost. The next cutoff is the smallest f that went over the previous cutoff. It saves memory.</span><span class="sep"> — </span><span class="lang-zh zh">用 f 的成本做 iterative deepening。下一輪的上限是上一輪超出的那些 f 裡最小的一個。用來省記憶體。</span></li>
+  <li><b>8-puzzle numbers to memorise.</b> <span class="lang-en">h1 = misplaced tiles = 8. h2 = Manhattan distance = 3+1+2+2+2+3+3+2 = 18. True cost = 26. h2 dominates h1 because h2(n) ≥ h1(n) for every n and both are admissible. Use the largest admissible h. If you have several, h = max(h1, …, hm) is still admissible. The exact cost of a relaxed problem is an admissible heuristic for the original problem.</span><span class="sep"> — </span><span class="lang-zh zh">h1 是放錯的格數 = 8。h2 是曼哈頓距離 = 3+1+2+2+2+3+3+2 = 18。真實成本 = 26。h2 dominates h1，因為每個狀態都是 h2(n) ≥ h1(n)，而且兩個都 admissible。用最大的 admissible h。有好幾個時，h = max(h1, …, hm) 仍然 admissible。放寬後的問題的精確成本，對原問題是 admissible heuristic。</span></li>
+  <li><b>b*.</b> <span class="lang-en">Effective branching factor, from N = 1 + b* + (b*)^2 + … + (b*)^d. Smaller is better.</span><span class="sep"> — </span><span class="lang-zh zh">有效分支因子，由 N = 1 + b* + (b*)^2 + … + (b*)^d 得出。越小越好。</span></li>
+  <li><b>Local search</b> <span class="lang-en">keeps one current state and moves to a neighbour. Memory is constant. In theory it is incomplete and not optimal. Hill-climbing takes the best neighbour and gets stuck at a local maximum, a ridge or a plateau. Random restart tries new starts and keeps the best. Local beam search keeps k states and chooses the best k of the m·k successors. Stochastic beam search picks k at random.</span><span class="sep"> — </span><span class="lang-zh zh">只留現在這個狀態，再走到鄰居。記憶體是常數。理論上不 complete、不 optimal。Hill-climbing 走最好的鄰居，會卡在 local maximum、ridge 或 plateau。Random restart 換起點，留下最好的。Local beam search 留 k 個狀態，從 m·k 個後繼裡選最好的 k 個。Stochastic beam search 隨機選 k 個。</span></li>
+  <li><b>Genetic algorithm.</b> <span class="lang-en">A population of k strings. For 8-queens, fitness is the number of non-attacking pairs, maximum 28. Parents 24, 23, 20 and 11 are chosen with about 31%, 29%, 26% and 14%. Crossover of 32752411 and 24748552 can give 32748552. Then a small chance of mutation. Keep the best k of the 2k children and parents.</span><span class="sep"> — </span><span class="lang-zh zh">k 條字串的族群。8-queens 的 fitness 是互不攻擊的皇后對數，最大 28。fitness 為 24、23、20、11 的父代，被選中的機會約是 31%、29%、26%、14%。32752411 和 24748552 交叉可以得到 32748552。然後有小機率 mutation。從 2k 個裡留下最好的 k 個。</span></li>
+</ul>
+
+<h2 id="ch5"><span class="lang-en">Chapter 5 — Constraint satisfaction</span><span class="sep"> · </span><span class="lang-zh zh">第五章</span><span class="timebox">36–44′</span></h2>
+<ul class="kp">
+  <li><b>CSP = ⟨X, C⟩.</b> <span class="lang-en">Variables with domains, plus constraints. A solution is a complete and consistent assignment. There are O(d^n) complete assignments. Australia with 3 colours and 7 regions is 3^7. Unary constraints are handled by deleting values from a domain. Binary constraints make a graph. Alldiff and cryptarithmetic are higher-order.</span><span class="sep"> — </span><span class="lang-zh zh">變數有 domain，再加上 constraints。解是 complete 而且 consistent 的指派。Complete assignment 有 O(d^n) 種。澳洲 3 色、7 區是 3^7。Unary 用刪 domain 裡的值來處理。Binary 畫成圖。Alldiff 和 cryptarithmetic 是 higher-order。</span></li>
+  <li><b>Backtracking</b> <span class="lang-en">starts from the empty assignment, picks an unassigned variable, and assigns a value that does not conflict. Solutions sit at depth n, so this depth-first search is complete.</span><span class="sep"> — </span><span class="lang-zh zh">從空的指派開始，選一個還沒指派的變數，填一個不衝突的值。解在深度 n，所以這種 DFS 是 complete。</span></li>
+</ul>
+<div class="tw"><table>
+  <tr><th></th><th><span class="lang-en">Use it for</span><span class="sep"> · </span><span class="lang-zh zh">用來</span></th></tr>
+  <tr><td>MRV</td><td><span class="lang-en">Choose the variable with the fewest legal values. Fail first</span><span class="sep"> — </span><span class="lang-zh zh">選合法值最少的變數。先讓它失敗</span></td></tr>
+  <tr><td><span class="lang-en">Degree</span><span class="sep"> · </span><span class="lang-zh zh">Degree</span></td><td><span class="lang-en">Break the first tie by choosing the variable that constrains the most unassigned variables. South Australia has degree 5</span><span class="sep"> — </span><span class="lang-zh zh">第一步打平時，選牽連最多未指派變數的那個。南澳的 degree 是 5</span></td></tr>
+  <tr><td>LCV</td><td><span class="lang-en">Choose the value that leaves neighbours the most remaining values</span><span class="sep"> — </span><span class="lang-zh zh">選一個值，讓鄰居剩下的選擇最多</span></td></tr>
+  <tr><td><span class="lang-en">Forward checking</span><span class="sep"> · </span><span class="lang-zh zh">FC</span></td><td><span class="lang-en">After assigning X, delete values in neighbouring domains that no longer work. An empty domain means backtrack</span><span class="sep"> — </span><span class="lang-zh zh">指派 X 之後，刪掉鄰居 domain 裡不再可行的值。Domain 空了就回溯</span></td></tr>
+  <tr><td><span class="lang-en">Arc consistency</span><span class="sep"> · </span><span class="lang-zh zh">AC</span></td><td><span class="lang-en">Every value in Dom(X) must have a partner in Dom(Y). It also sees a clash between two variables that are not yet assigned, such as NT–SA. Repeat until nothing changes. AC is stronger than FC</span><span class="sep"> — </span><span class="lang-zh zh">Dom(X) 的每個值在 Dom(Y) 都要有配對。還沒指派的兩個變數之間的衝突也看得到，例如 NT–SA。重複到不再變化。AC 比 FC 強</span></td></tr>
+  <tr><td>Min-conflicts</td><td><span class="lang-en">Local search on a complete assignment. Pick the value with the fewest conflicts. The running time barely depends on the size of the problem</span><span class="sep"> — </span><span class="lang-zh zh">在一個 complete assignment 上做 local search。選衝突最少的值。時間幾乎不隨問題變大而變</span></td></tr>
+</table></div>
+<div class="note-box">
+  <b>WA = red, Q = green.</b>
+  <span class="lang-en">FC leaves both NT and SA with {blue}. They are neighbours, so that pair is already impossible. AC sees the NT–SA clash immediately. FC sees it only after another assignment. If V is also blue, Dom(SA) is empty and FC backtracks.</span>
+  <span class="sep"> </span>
+  <span class="lang-zh zh">FC 讓 NT 和 SA 都只剩 {blue}。它們相鄰，所以這一對已經不可能。AC 立刻看到 NT–SA 的衝突。FC 要再指派一次才看得到。如果 V 也是 blue，Dom(SA) 是空的，FC 回溯。</span>
+</div>
+<ul class="kp">
+  <li><b><span class="lang-en">Structure.</span><span class="sep"> </span><span class="lang-zh zh">結構。</span></b> <span class="lang-en">Independent subproblems, such as Tasmania, are solved apart: O(d^n) becomes O(d^c · n/c). A tree-structured CSP is linear. To get a tree, delete a node (fix SA) or merge nodes into mega-variables. Every variable and every constraint must appear in some subproblem. A variable that appears in two subproblems must appear in every subproblem on the path between them.</span><span class="sep"> — </span><span class="lang-zh zh">獨立子問題，例如塔斯曼尼亞，分開解：O(d^n) 變成 O(d^c · n/c)。樹狀 CSP 是線性時間。要得到樹，可以刪一個節點（固定 SA），或把節點合成 mega-variable。每個變數和每個 constraint 都要出現在某個子問題。一個變數出現在兩個子問題時，中間路徑上的子問題也要有它。</span></li>
+</ul>
+
+<h2 id="ch6"><span class="lang-en">Chapter 6 — Logical agents</span><span class="sep"> · </span><span class="lang-zh zh">第六章</span><span class="timebox">44–51′</span></h2>
+<ul class="kp">
+  <li><b>KB.</b> <span class="lang-en">A set of sentences. TELL adds a sentence. ASK queries. The inference engine answers. This is how an agent handles a partially observable world.</span><span class="sep"> — </span><span class="lang-zh zh">一組 sentence。TELL 加一句。ASK 查詢。Inference engine 回答。用來處理部分可觀察的世界。</span></li>
+  <li><b>Wumpus.</b> <span class="lang-en">Gold +1000, death −1000, each action −1, using the arrow −10. A 4×4 grid, start at [1,1]. Actions: Forward, Turn, Grab, Shoot, and there is one arrow. Percepts: Stench, Breeze, Glitter, Bump, Scream. About 21% of worlds have no safe solution.</span><span class="sep"> — </span><span class="lang-zh zh">金子 +1000，死亡 −1000，每一步 −1，用掉箭 −10。4×4，從 [1,1] 開始。動作：Forward、Turn、Grab、Shoot，只有一支箭。感知：Stench、Breeze、Glitter、Bump、Scream。大約 21% 的世界沒有安全的解。</span></li>
+  <li><b><span class="lang-en">Propositional logic.</span><span class="sep"> </span><span class="lang-zh zh">命題邏輯。</span></b> <span class="lang-en">Connectives ¬ ∧ ∨ ⇒ ⇔. In P ⇒ Q, P is the antecedent and Q is the consequent. It is false only when P is true and Q is false. n symbols give 2^n rows, which is too large, so use Modus Ponens, And-Elimination, De Morgan, contraposition and implication elimination. The sample KB has 7 symbols, so 128 rows. From ¬B11 and B11 ⇔ (P12 ∨ P21), both [1,2] and [2,1] have no pit. The weakness is expressiveness: a 4×4 world already needs its own proposition for every square and direction, more than a thousand rules.</span><span class="sep"> — </span><span class="lang-zh zh">連接詞 ¬ ∧ ∨ ⇒ ⇔。P ⇒ Q 裡 P 是 antecedent，Q 是 consequent。只有 P 真、Q 假時才是 false。n 個符號有 2^n 列，太大，所以用 Modus Ponens、And-Elimination、De Morgan、contraposition 和 implication elimination。例子的 KB 有 7 個符號，所以 128 列。由 ¬B11 和 B11 ⇔ (P12 ∨ P21)，[1,2] 和 [2,1] 都沒有坑。弱點是表達力：4×4 的每一格、每一個方向都要自己的命題，規則超過一千條。</span></li>
+  <li><b>FOL.</b> <span class="lang-en">Adds objects, relations, functions and quantifiers, so one rule covers a class. A model also has a domain; the example has 5 objects, 2 binary relations, 3 unary relations and 1 function. FOL still has no machinery for categories, time or events.</span><span class="sep"> — </span><span class="lang-zh zh">加上 objects、relations、functions 和量詞，一條規則可以管一整類。Model 還有 domain。例子有 5 個 objects、2 個 binary relations、3 個 unary relations、1 個 function。FOL 仍然沒有 categories、time、events 的機制。</span></li>
+  <li><b><span class="lang-en">Quantifiers.</span><span class="sep"> </span><span class="lang-zh zh">量詞。</span></b> <span class="lang-en">∀ goes with ⇒: ∀x King(x) ⇒ Person(x). ∃ goes with ∧: ∃x Crown(x) ∧ OnHead(x, John). They do not swap. ∀x∃y Loves(x,y) means everyone loves someone. ∃y∀x Loves(x,y) means someone is loved by everyone. ¬∀x P ≡ ∃x ¬P. ¬∃x P ≡ ∀x ¬P. Prolog uses only ∀.</span><span class="sep"> — </span><span class="lang-zh zh">∀ 配 ⇒：∀x King(x) ⇒ Person(x)。∃ 配 ∧：∃x Crown(x) ∧ OnHead(x, John)。兩者不能對調。∀x∃y Loves(x,y) 是每個人都愛某個人。∃y∀x Loves(x,y) 是有一個人被所有人愛。¬∀x P ≡ ∃x ¬P。¬∃x P ≡ ∀x ¬P。Prolog 只用 ∀。</span></li>
+</ul>
+
+<h2 id="write"><span class="lang-en">How to write the long question</span><span class="sep"> · </span><span class="lang-zh zh">長題怎麼寫</span><span class="timebox">51–55′</span></h2>
+<div class="note-box">
+  <b><span class="lang-en">Name, then one sentence of meaning, then the number or the contrast.</span><span class="sep"> </span><span class="lang-zh zh">先給名字，再用一句話說意思，然後給數字或對比。</span></b>
+  <span class="lang-en">For “what is AI”, list the four views, say the Turing Test needs four abilities and Total adds two, and say a rational agent judges the outcome. For an agent, say sensors, actuators and the four things rationality depends on, then PEAS. For a problem, list the four components and say a solution is a path, while an optimal solution is the cheapest path. For search, say BFS is shallowest-first and DFS is deepest-first, then quote complete, optimal, time and space from the table. For A*, write f = g + h, say admissible means never overestimate, and quote 450 against 418 or 8 against 18 against 26.</span>
+  <span class="sep"> </span>
+  <span class="lang-zh zh">問「什麼是 AI」，寫出四種觀點，Turing Test 要四種能力，Total 再加兩種，rational agent 判斷結果。問 agent，寫 sensors、actuators 和理性的四件事，然後 PEAS。問問題形式，寫四個部分，解是一條路，optimal 是最便宜的路。問搜尋，寫 BFS 先淺、DFS 先深，再從表裡抄 complete、optimal、時間和空間。問 A*，寫 f = g + h，admissible 是永不高估，並寫 450 對 418，或 8 對 18 對 26。</span>
+</div>
+
+<h2 id="quiz"><span class="lang-en">12 checks</span><span class="sep"> · </span><span class="lang-zh zh">12 題</span><span class="timebox">55–60′</span></h2>
+<p class="hint"><span class="lang-en">Answer first, then open. If it is wrong, go back to the bold line. Do not stay on one item.</span><span class="sep"> </span><span class="lang-zh zh">先答，再打開。錯了就回到那一行粗體，不要停在同一題。</span></p>
+
+<details class="sq"><summary><span class="lang-en">1. What does the Turing Test require, and what does Total add?</span><span class="sep"> — </span><span class="lang-zh zh">1. Turing Test 要什麼？Total 再加什麼？</span></summary><div><span class="lang-en">Natural language processing, knowledge representation, automated reasoning, machine learning. Total adds computer vision and robotics.</span><span class="sep"> — </span><span class="lang-zh zh">自然語言處理、知識表示、自動推理、機器學習。Total 再加電腦視覺和機器人。</span></div></details>
+<details class="sq"><summary><span class="lang-en">2. Which four things does rationality depend on?</span><span class="sep"> — </span><span class="lang-zh zh">2. 理性取決於哪四件事？</span></summary><div><span class="lang-en">Performance measure, prior knowledge, the actions it can perform, and the percept sequence so far.</span><span class="sep"> — </span><span class="lang-zh zh">績效指標、先驗知識、做得到的動作、到目前的感知序列。</span></div></details>
+<details class="sq"><summary><span class="lang-en">3. Simple reflex or model-based, when the world is only partly observable?</span><span class="sep"> — </span><span class="lang-zh zh">3. 世界只是部分可觀察時，用 simple reflex 還是 model-based？</span></summary><div><span class="lang-en">Model-based. It keeps an internal state. Simple reflex needs the current percept to show the whole state.</span><span class="sep"> — </span><span class="lang-zh zh">Model-based。它有 internal state。Simple reflex 要當下的 percept 就能看到整個狀態。</span></div></details>
+<details class="sq"><summary><span class="lang-en">4. Which environment properties does the basic search setup need?</span><span class="sep"> — </span><span class="lang-zh zh">4. 基本搜尋要哪四種環境？</span></summary><div><span class="lang-en">Static, fully observable, discrete and deterministic.</span><span class="sep"> — </span><span class="lang-zh zh">Static、fully observable、discrete、deterministic。</span></div></details>
+<details class="sq"><summary><span class="lang-en">5. Which two strategies are not complete and not optimal?</span><span class="sep"> — </span><span class="lang-zh zh">5. 哪兩個策略既不 complete 也不 optimal？</span></summary><div><span class="lang-en">DFS and depth-limited search. BFS and IDS are optimal only when every step has the same cost. Uniform-cost is optimal without that extra condition.</span><span class="sep"> — </span><span class="lang-zh zh">DFS 和 depth-limited search。BFS 和 IDS 要每步成本相同才 optimal。Uniform-cost 沒有這個附加條件也是 optimal。</span></div></details>
+<details class="sq"><summary><span class="lang-en">6. Romania: what are the greedy and A* costs?</span><span class="sep"> — </span><span class="lang-zh zh">6. Romania 的 greedy 和 A* 成本是多少？</span></summary><div><span class="lang-en">Greedy 450, via Sibiu and Fagaras, not optimal. A* 418, via Sibiu, Rimnicu Vilcea and Pitesti, optimal. 140+99+211 = 450 and 140+80+97+101 = 418.</span><span class="sep"> — </span><span class="lang-zh zh">Greedy 450，經 Sibiu 和 Fagaras，不是 optimal。A* 418，經 Sibiu、Rimnicu Vilcea 和 Pitesti，是 optimal。140+99+211 = 450，140+80+97+101 = 418。</span></div></details>
+<details class="sq"><summary><span class="lang-en">7. 8-puzzle: h1, h2, and the true cost?</span><span class="sep"> — </span><span class="lang-zh zh">7. 8-puzzle 的 h1、h2 和真實成本？</span></summary><div><span class="lang-en">h1 = 8 misplaced tiles. h2 = 18, the Manhattan sum 3+1+2+2+2+3+3+2. True cost 26. h2 dominates h1. Both are admissible because a relaxed problem never costs more than the real one.</span><span class="sep"> — </span><span class="lang-zh zh">h1 = 8，放錯的格數。h2 = 18，曼哈頓距離 3+1+2+2+2+3+3+2。真實成本 26。h2 dominates h1。兩個都 admissible，因為放寬後的問題不會比真實問題更貴。</span></div></details>
+<details class="sq"><summary><span class="lang-en">8. What fails hill-climbing, and what is the repair?</span><span class="sep"> — </span><span class="lang-zh zh">8. Hill-climbing 敗在哪裡？怎麼補？</span></summary><div><span class="lang-en">Local maxima, ridges and plateaux. Random restart from new starts, then keep the best.</span><span class="sep"> — </span><span class="lang-zh zh">Local maxima、ridges、plateaux。從新的起點 random restart，留下最好的。</span></div></details>
+<details class="sq"><summary><span class="lang-en">9. WA is red and Q is green. What do FC and AC say about NT and SA?</span><span class="sep"> — </span><span class="lang-zh zh">9. WA 是紅、Q 是綠。FC 和 AC 對 NT、SA 怎麼說？</span></summary><div><span class="lang-en">Both domains become {blue}. FC does not yet see that NT and SA are adjacent. AC does. If V is blue as well, Dom(SA) is empty.</span><span class="sep"> — </span><span class="lang-zh zh">兩個 domain 都變成 {blue}。FC 還沒看出 NT 和 SA 相鄰。AC 看得出。如果 V 也是藍，Dom(SA) 是空的。</span></div></details>
+<details class="sq"><summary><span class="lang-en">10. Which heuristic picks the variable, and which picks the value?</span><span class="sep"> — </span><span class="lang-zh zh">10. 哪個方法選變數，哪個選值？</span></summary><div><span class="lang-en">MRV picks the variable with the fewest legal values. Degree breaks the first tie; SA has degree 5. LCV picks the value that leaves neighbours the most choices.</span><span class="sep"> — </span><span class="lang-zh zh">MRV 選合法值最少的變數。Degree 用來打破第一次平手；SA 的 degree 是 5。LCV 選讓鄰居剩下最多選擇的值。</span></div></details>
+<details class="sq"><summary><span class="lang-en">11. From ¬B11 and B11 ⇔ (P12 ∨ P21), what follows?</span><span class="sep"> — </span><span class="lang-zh zh">11. 由 ¬B11 和 B11 ⇔ (P12 ∨ P21) 可以推出什麼？</span></summary><div><span class="lang-en">There is no pit at [1,2] and no pit at [2,1]. The sample KB has 7 symbols and 128 rows.</span><span class="sep"> — </span><span class="lang-zh zh">[1,2] 和 [2,1] 都沒有坑。這個 KB 有 7 個符號、128 列。</span></div></details>
+<details class="sq"><summary><span class="lang-en">12. Which connective goes with ∀, and which with ∃? Do the quantifiers swap?</span><span class="sep"> — </span><span class="lang-zh zh">12. ∀ 和 ∃ 各配哪個連接詞？量詞可以對調嗎？</span></summary><div><span class="lang-en">∀ with ⇒, ∃ with ∧. They do not swap: everyone loves someone is not the same as someone is loved by everyone. ¬∀x P ≡ ∃x ¬P and ¬∃x P ≡ ∀x ¬P.</span><span class="sep"> — </span><span class="lang-zh zh">∀ 配 ⇒，∃ 配 ∧。不能對調：每個人都愛某個人，不等於有一個人被所有人愛。¬∀x P ≡ ∃x ¬P，¬∃x P ≡ ∀x ¬P。</span></div></details>
+<p class="hint"><span class="lang-en">If time remains, do one section of </span><a href="final_mock_test_1.html"><span class="lang-en">Mock Final 1</span><span class="sep"> · </span><span class="lang-zh zh">期末模擬卷一</span></a><span class="lang-en">. The one-page sheet is </span><a href="ai_final_cheatsheet.html"><span class="lang-en">here</span><span class="sep"> · </span><span class="lang-zh zh">在這裡</span></a><span class="lang-en">.</span><span class="sep"> </span><span class="lang-zh zh">還有時間就做期末模擬卷一的一個部分。一頁重點在重點筆記。</span></p>
+
+<p class="hint" style="text-align:center;margin-top:28px;">CISC3012 · <span class="lang-en">1-hour exam sheet</span><span class="sep"> · </span><span class="lang-zh zh">1 小時考試速記</span> · 2026-12</p>
+
+<script>
+function setMode(m){
+  document.body.classList.remove('mode-en','mode-zh','mode-both');
+  document.body.classList.add('mode-'+m);
+  document.querySelectorAll('.toggle-bar button').forEach(function(b){b.classList.remove('active');});
+  document.getElementById('btn-'+m).classList.add('active');
+}
+(function(){
+  var LIMIT=60*60;
+  var clock=document.getElementById('clock');
+  var read=document.getElementById('timerRead');
+  var label=document.getElementById('timerLabel');
+  var btn=document.getElementById('timerBtn');
+  var reset=document.getElementById('timerReset');
+  var elapsed=0, running=false, startedAt=0, tick=null;
+  function fmt(total){
+    var m=Math.floor(total/60), s=total%60;
+    return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  }
+  function shown(){
+    if(!running) return elapsed;
+    return elapsed+Math.floor((Date.now()-startedAt)/1000);
+  }
+  function render(){
+    var s=shown();
+    if(s>=LIMIT){
+      running=false;
+      elapsed=LIMIT;
+      if(tick){clearInterval(tick); tick=null;}
+      clock.classList.add('done');
+      read.textContent='60:00';
+      btn.disabled=true;
+      return;
+    }
+    read.textContent=fmt(s);
+  }
+  btn.addEventListener('click',function(){
+    if(clock.classList.contains('done')) return;
+    if(running){
+      elapsed=shown();
+      running=false;
+      if(tick){clearInterval(tick); tick=null;}
+      btn.classList.remove('running');
+    }else{
+      startedAt=Date.now();
+      running=true;
+      btn.classList.add('running');
+      tick=setInterval(render,250);
+    }
+    render();
+  });
+  reset.addEventListener('click',function(){
+    running=false;
+    elapsed=0;
+    if(tick){clearInterval(tick); tick=null;}
+    clock.classList.remove('done');
+    btn.classList.remove('running');
+    btn.disabled=false;
+    read.textContent='00:00';
+  });
+})();
+</script>
+</body>
+</html>

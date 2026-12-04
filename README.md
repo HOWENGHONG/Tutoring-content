@@ -15,7 +15,7 @@
 | [化學（結構與鍵合）](#化學) | 中英摘要、鍵合比較、MCQ 與練習 | [開啟溫習](https://howenghong.github.io/Tutoring-content/chemistry/) |
 | [英文（中一）](#英文) | 模擬試卷三卷，新版與初版 | [開啟溫習](https://howenghong.github.io/Tutoring-content/english/) |
 | [CISC3011 數位影像處理](#cisc3011) | 期中溫習站，Lecture 1–6 | [開啟溫習](https://howenghong.github.io/Tutoring-content/cisc3011/) |
-| [CISC3012 人工智能](#cisc3012) | 期中與期末筆記、生字、模擬測驗 | [開啟溫習](https://howenghong.github.io/Tutoring-content/cisc3012/) |
+| [CISC3012 人工智能](#cisc3012) | 期中與期末筆記、1 小時速記、模擬測驗 | [開啟溫習](https://howenghong.github.io/Tutoring-content/cisc3012/) |
 | [CISC3028 創業學](#cisc3028) | Ch1–9 筆記、1 小時速記、模擬卷 | [開啟溫習](https://howenghong.github.io/Tutoring-content/cisc3028/) |
 | [CampusLoop 示範](#campusloop) | 校園物品租借平台的互動原型 | [開啟示範](https://howenghong.github.io/Tutoring-content/campusloop/) |
 
@@ -113,7 +113,7 @@
 
 [開啟人工智能溫習目錄](https://howenghong.github.io/Tutoring-content/cisc3012/)
 
-期中先讀筆記，再用速記，最後做兩份模擬測驗。期末（Ch1–6）先讀雙語筆記和生字表，再看重點筆記，最後做兩份期末模擬測驗。
+期中先讀筆記，再用速記，最後做兩份模擬測驗。期末（Ch1–6）有一小時就打開考試速記；時間夠再讀雙語筆記、生字表和重點，最後做兩份期末模擬測驗。
 
 | 頁面 | 打開 |
 | --- | --- |
@@ -123,6 +123,7 @@
 | 期中模擬測驗（二） | [開啟](https://howenghong.github.io/Tutoring-content/cisc3012/mock_test_2.html) |
 | 期末中英雙語筆記（Ch1–6） | [開啟](https://howenghong.github.io/Tutoring-content/cisc3012/ai_final_notes.html) |
 | 期末生字表（99 詞） | [開啟](https://howenghong.github.io/Tutoring-content/cisc3012/ai_final_vocabulary.html) |
+| 1 小時考試速記（Ch1–6） | [開啟](https://howenghong.github.io/Tutoring-content/cisc3012/ai_final_hour.html) |
 | 期末重點筆記 | [開啟](https://howenghong.github.io/Tutoring-content/cisc3012/ai_final_cheatsheet.html) |
 | 期末模擬測驗（一） | [開啟](https://howenghong.github.io/Tutoring-content/cisc3012/final_mock_test_1.html) |
 | 期末模擬測驗（二） | [開啟](https://howenghong.github.io/Tutoring-content/cisc3012/final_mock_test_2.html) |
@@ -188,6 +189,7 @@ campusloop/         CampusLoop 示範
 
 | 日期 | 更新內容 |
 | --- | --- |
+| 2026 年 12 月 | 新增 CISC3012 一小時考試速記（Ch1–6），並從 README 與該科目錄連過去 |
 | 2026 年 12 月 | 新增 CISC3028 一小時考試速記，並從 README 與各科頁面連過去 |
 | 2026 年 12 月 | 每一科加上溫習目錄；README 與總目錄改成從科目入口直接打開各頁 |
 | 2026 年 11 月 | 新增 CISC3012 期末（Ch1–6）：雙語筆記、生字表、重點筆記、Mock Final Test 1–2 |
