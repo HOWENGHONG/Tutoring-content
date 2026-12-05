@@ -99,13 +99,14 @@
 
 [開啟溫習站](https://howenghong.github.io/Tutoring-content/cisc3011/)
 
-期中是 Lecture 1–6，那些頁面都還在。期末是第 7–14 週，題型以選擇題練習。時間有限的話：先看期末重點或 1 小時速記，再做兩份模擬測驗。
+期中是 Lecture 1–6，那些頁面都還在。期末是第 7–14 週，題型以選擇題練習。時間有限的話：先看期末重點或 1 小時速記，再做兩份模擬測驗。另有一份五題練習卷的中英詳解，不是真題：Q1–Q3 是 Lecture 1–6，Q4–Q5 是第 6 週之後；Eigenfaces 不在已公布的第 7–13 週投影片裡。
 
 第 8 週只有 scale space part 1。壓縮在 lecture 11 part 2。第 14 週深度學習投影片沒有，頁面上只標缺口，沒有另寫一份深度學習講義。
 
 | 頁面 | 打開 |
 | --- | --- |
 | 首頁（期中地圖、期末路徑） | [開啟](https://howenghong.github.io/Tutoring-content/cisc3011/) |
+| 練習卷詳解（5 題，不是真題） | [開啟](https://howenghong.github.io/Tutoring-content/cisc3011/dip_practice_answers.html) |
 | 期末中英雙語筆記（Week 7–14） | [開啟](https://howenghong.github.io/Tutoring-content/cisc3011/dip_final_notes.html) |
 | 期末生字表 | [開啟](https://howenghong.github.io/Tutoring-content/cisc3011/dip_final_vocabulary.html) |
 | 1 小時考試速記 | [開啟](https://howenghong.github.io/Tutoring-content/cisc3011/dip_final_hour.html) |
@@ -209,6 +210,7 @@ campusloop/         CampusLoop 示範
 
 | 日期 | 更新內容 |
 | --- | --- |
+| 2026 年 12 月 | 新增 CISC3011 練習卷詳解（5 題、100 分，中英對照）。Q1–Q3 為 Lecture 1–6，Q4–Q5 為第 6 週之後。不是真題。Eigenfaces 標明不在已公布的第 7–13 週投影片 |
 | 2026 年 12 月 | 新增 CISC3011 期末（Week 7–14）：雙語筆記、生字表、1 小時速記、重點、兩份選擇題模擬。第 8 週只含 scale space part 1，壓縮用 lecture 11 part 2，第 14 週深度學習投影片未附。期中 Lecture 1–6 頁面保留 |
 | 2026 年 12 月 | 新增 CISC3012 Ch4–Ch6 考前精讀與雙語選擇題（18 題），並從 README 與該科目錄連過去 |
 | 2026 年 12 月 | 新增 CISC3012 一小時考試速記（Ch1–6），並從 README 與該科目錄連過去 |
