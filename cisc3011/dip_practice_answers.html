@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CISC3011 數位影像處理 — 練習卷詳解</title>
+<link rel="stylesheet" href="final.css">
+<style>
+table.mat{width:auto;margin:0.35em 0 0.2em;font-variant-numeric:tabular-nums;}
+table.mat td{text-align:center;padding:4px 12px;min-width:3.1em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}
+table.num td,table.num th{font-variant-numeric:tabular-nums;}
+table.num td{text-align:right;}
+table.num td:first-child,table.num th:first-child{text-align:center;}
+table.num td:nth-child(2),table.num th:nth-child(2){text-align:left;}
+.sketches{display:flex;flex-wrap:wrap;gap:18px;margin:12px 0 4px;}
+.sketches figure{margin:0;flex:1 1 280px;max-width:460px;}
+.sketches svg{width:100%;height:auto;display:block;background:#fff;}
+.sketches figcaption{font-size:0.88em;color:var(--muted);margin-top:6px;}
+.ask{background:#f4f7ff;border-left:4px solid var(--accent);padding:8px 12px;margin:0.7em 0 0.5em;border-radius:4px;}
+.pair{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start;margin:0.3em 0 0.8em;}
+.pair .blk{flex:0 0 auto;}
+.cap{font-size:0.85em;color:var(--muted);margin:0 0 2px;}
+@media print{
+  .sketches figure,.ask,.pair{break-inside:avoid;}
+}
+</style>
+</head>
+<body class="mode-both">
+<h1>CISC3011 — 練習卷詳解</h1>
+<div class="subtitle"><span class="lang-en">Five questions, 20 marks each. Worked solutions for a practice paper.</span><span class="sep"> · </span><span class="lang-zh zh">五題，每題 20 分。一份練習卷的逐步詳解。</span></div>
+<p class="hint"><a href="index.html">← 這一科</a> · <a href="dip_final_notes.html">期末筆記</a> · <a href="dip_final_hour.html">1 小時考試速記</a> · <a href="dip_final_cheatsheet.html">重點</a> · <a href="dip_final_vocabulary.html">生字表</a> · <a href="cheatsheet.html">期中速記</a> · <a href="pastpaper.html">Past Paper</a></p>
+<div class="toggle-bar">
+  <span class="toggle-label">Display 顯示：</span>
+  <button id="btn-both" class="active" type="button" onclick="setMode('both')">中英對照 Both</button>
+  <button id="btn-en" type="button" onclick="setMode('en')">English Only</button>
+  <button id="btn-zh" type="button" onclick="setMode('zh')">中文 Only</button>
+</div>
+
+<div class="note-box">
+  <span class="lang-en"><strong>This is a worked practice paper, not the real exam.</strong> The final on the matching lecture is <strong>7 December 2026, 19:00 HKT, 3 hours</strong>, rooms E22-4012 and E22-4015, on topics after week 6 that were actually lectured. Q1–Q3 below are <strong>Lecture 1–6 (midterm)</strong> topics. Q4–Q5 are <strong>after week 6</strong>. Write the steps; the arithmetic is already checked.</span>
+  <span class="sep"> </span>
+  <span class="lang-zh zh"><strong>這是練習卷的詳解，不是真正的期末考卷。</strong>Matching 講義上的期末是 <strong>2026 年 12 月 7 日 19:00（HKT）、3 小時</strong>，課室 E22-4012 與 E22-4015，範圍是第 6 週之後、講義有講到的內容。下面 Q1–Q3 是 <strong>Lecture 1–6（期中）</strong>。Q4–Q5 是<strong>第 6 週之後</strong>。過程要寫出來；下面的數字已經驗算過。</span>
+</div>
+<p class="hint"><a href="#q1">Q1</a> · <a href="#q2">Q2</a> · <a href="#q3">Q3</a> · <a href="#q4">Q4</a> · <a href="#q5">Q5</a></p>
+
+<h2 id="q1"><span class="tag">Lecture 1–6</span> <span class="lang-en">Question 1 — Digital image fundamentals and histograms</span><span class="sep"> · </span><span class="lang-zh zh">第 1 題 — 數位影像基礎與直方圖</span> <span class="lang-en">(20 marks)</span><span class="sep"> </span><span class="lang-zh zh">（20 分）</span></h2>
+<p class="hint"><span class="lang-en">Midterm range: sampling, connectivity, dynamic range, histogram equalization.</span><span class="sep"> — </span><span class="lang-zh zh">期中範圍：取樣、連通、動態範圍、直方圖均衡化。</span></p>
+
+<h3><span class="lang-en">(a) Definitions</span><span class="sep"> · </span><span class="lang-zh zh">(a) 定義</span></h3>
+<div class="ask"><span class="lang-en">Define briefly: (i) sampling and quantization; (ii) 4-connectivity vs 8-connectivity; (iii) dynamic range of an image.</span><span class="sep"> — </span><span class="lang-zh zh">簡述：(i) 取樣與量化；(ii) 4-連通與 8-連通；(iii) 影像的動態範圍。</span></div>
+
+<p><b>(i) <span class="lang-en">Sampling and quantization</span><span class="sep"> · </span><span class="lang-zh zh">取樣與量化</span></b></p>
+<p><span class="lang-en">Sampling discretizes a continuous image in space: measure the scene on a regular grid, so a coordinate (x, y) becomes an integer pixel index. Quantization discretizes the amplitude: map each continuous intensity (or colour) to a finite set of integers, for example 8-bit grey levels 0…255, or the 3-bit levels 0…7 in (b). Together they turn a continuous scene into a digital image.</span><span class="sep"> — </span><span class="lang-zh zh">取樣在空間上把連續影像離散化：在規則網格上量度，座標 (x, y) 變成整數像素位置。量化在幅度上離散化：把連續亮度（或顏色）對應到有限個整數，例如 8-bit 的 0…255，或 (b) 的 3-bit 灰階 0…7。兩者合起來才是數位影像。</span></p>
+
+<p><b>(ii) <span class="lang-en">4-connectivity vs 8-connectivity</span><span class="sep"> · </span><span class="lang-zh zh">4-連通與 8-連通</span></b></p>
+<p><span class="lang-en">Two pixels are 4-connected if they share an edge (up, down, left, right). They are 8-connected if they share an edge or a corner (those four, plus the four diagonals). 8-connectivity is the looser rule, so a diagonal staircase can be one connected component under 8-connectivity and two under 4-connectivity. Say which rule you are using when you talk about objects, boundaries, or connected components.</span><span class="sep"> — </span><span class="lang-zh zh">4-連通：兩個像素只在上下左右共邊時才相鄰。8-連通：共邊或共角（再加四條對角線）都相鄰。8-連通較寬，一條對角階梯在 8-連通下可以是同一塊，在 4-連通下可能拆成兩塊。談物體、邊界或連通分量時要講明用哪一種。</span></p>
+
+<p><b>(iii) <span class="lang-en">Dynamic range</span><span class="sep"> · </span><span class="lang-zh zh">動態範圍</span></b></p>
+<p><span class="lang-en">The dynamic range is the span of intensities the image can represent, or the span it actually uses: the ratio, or the difference, between the highest and lowest recordable (or observed) grey levels, depending on the lecture wording. A low dynamic range looks washed out or clipped. A high one keeps both dark and bright detail. Bit depth caps it: 3-bit grey has only 8 levels.</span><span class="sep"> — </span><span class="lang-zh zh">動態範圍是影像能表示、或實際用到的亮度跨度：可記錄（或實際出現）的最高與最低灰階之比，或之差，跟講義的用詞。動態範圍低會發白、死黑或對比較弱。高則暗部與亮部細節都較能留下。位元深度會封頂：3-bit 灰階只有 8 級。</span></p>
+
+<h3><span class="lang-en">(b) Histogram equalization</span><span class="sep"> · </span><span class="lang-zh zh">(b) 直方圖均衡化</span></h3>
+<div class="ask"><span class="lang-en">A 3-bit grayscale image (levels 0–7) has p(r) = 0.1, 0.2, 0.1, 0.05, 0.05, 0.2, 0.2, 0.1 for r = 0…7. Equalize the histogram and give the new levels s<sub>k</sub>, rounded to integers 0–7.</span><span class="sep"> — </span><span class="lang-zh zh">一張 3-bit 灰階圖（0–7），r = 0…7 的 p(r) 依序是 0.1、0.2、0.1、0.05、0.05、0.2、0.2、0.1。做直方圖均衡化，把新灰階 s<sub>k</sub> 四捨五入到 0–7 的整數。</span></div>
+<p><span class="lang-en">L = 8 levels, so the standard map is</span><span class="sep"> — </span><span class="lang-zh zh">L = 8 級，標準映射是</span></p>
+<pre>s_k = (L − 1) · Σ_{j=0}^{k} p_r(r_j) = 7 · CDF(k)
+then round to the nearest integer in {0, …, 7}.
+Half-integers: 3.5 rounds to 4.</pre>
+<p><span class="lang-en">The eight probabilities already sum to 1, so they are used directly as p<sub>r</sub>(r<sub>k</sub>).</span><span class="sep"> — </span><span class="lang-zh zh">這八個機率已經加總為 1，直接當作 p<sub>r</sub>(r<sub>k</sub>)。</span></p>
+<div class="tw"><table class="num">
+<tr><th>r<sub>k</sub></th><th>p(r<sub>k</sub>)</th><th>CDF = Σ p</th><th>7 × CDF</th><th>s<sub>k</sub></th></tr>
+<tr><td>0</td><td>0.10</td><td>0.10</td><td>0.70</td><td><strong>1</strong></td></tr>
+<tr><td>1</td><td>0.20</td><td>0.30</td><td>2.10</td><td><strong>2</strong></td></tr>
+<tr><td>2</td><td>0.10</td><td>0.40</td><td>2.80</td><td><strong>3</strong></td></tr>
+<tr><td>3</td><td>0.05</td><td>0.45</td><td>3.15</td><td><strong>3</strong></td></tr>
+<tr><td>4</td><td>0.05</td><td>0.50</td><td>3.50</td><td><strong>4</strong></td></tr>
+<tr><td>5</td><td>0.20</td><td>0.70</td><td>4.90</td><td><strong>5</strong></td></tr>
+<tr><td>6</td><td>0.20</td><td>0.90</td><td>6.30</td><td><strong>6</strong></td></tr>
+<tr><td>7</td><td>0.10</td><td>1.00</td><td>7.00</td><td><strong>7</strong></td></tr>
+</table></div>
+<p><span class="lang-en">Mapping: 0→1, 1→2, 2→3, 3→3, 4→4, 5→5, 6→6, 7→7. Levels 2 and 3 share the new level 3. The CDF is already 1 at r = 7, so the top level stays 7.</span><span class="sep"> — </span><span class="lang-zh zh">對應：0→1、1→2、2→3、3→3、4→4、5→5、6→6、7→7。原灰階 2 和 3 都映到 3。r = 7 的累積已是 1，最高層仍是 7。</span></p>
+
+<h3><span class="lang-en">(c) Advantages and limitations</span><span class="sep"> · </span><span class="lang-zh zh">(c) 優點與限制</span></h3>
+<div class="ask"><span class="lang-en">State two advantages and two limitations of histogram equalization for enhancement.</span><span class="sep"> — </span><span class="lang-zh zh">說出直方圖均衡化用於增強時的兩個優點和兩個限制。</span></div>
+<p><b><span class="lang-en">Advantages</span><span class="sep"> · </span><span class="lang-zh zh">優點</span></b></p>
+<ul>
+  <li><span class="lang-en">It is fully automatic. You do not choose a target brightness or contrast. The CDF of the image is the mapping.</span><span class="sep"> — </span><span class="lang-zh zh">全自動。不用人手選目標亮度或對比。映射就是這張影像自己的累積分布。</span></li>
+  <li><span class="lang-en">It increases contrast when the histogram sits in a narrow band, so detail in dark or washed-out regions becomes easier to see.</span><span class="sep"> — </span><span class="lang-zh zh">直方圖擠在狹窄區間時會拉開對比，暗位或發白區域的細節比較容易看見。</span></li>
+</ul>
+<p><b><span class="lang-en">Limitations</span><span class="sep"> · </span><span class="lang-zh zh">限制</span></b></p>
+<ul>
+  <li><span class="lang-en">Noise and artefacts are stretched too. A nearly flat region with a little noise can look grainy.</span><span class="sep"> — </span><span class="lang-zh zh">雜訊和偽影也會被拉開。原本接近平坦、只帶一點噪聲的區域，可能變得顆粒明顯。</span></li>
+  <li><span class="lang-en">It does not know which regions should stay flat. An image that is meant to be mostly dark can be pushed toward a more uniform histogram, and different images get different mappings, so grey levels are not comparable across photos. Close levels can also collapse, as 2 and 3 did above: some new levels are unused, and others are merged.</span><span class="sep"> — </span><span class="lang-zh zh">它不管哪裡本應保持平坦。一張本應偏暗的圖也可能被拉向較均勻的直方圖；每張圖的映射不同，灰階不能跨圖直接比較。相近灰階還會合併，像上面的 2 和 3：有些新灰階沒用到，有些被擠在一起。</span></li>
+</ul>
+
+<h2 id="q2"><span class="tag">Lecture 1–6</span> <span class="lang-en">Question 2 — Spatial filtering and edge detection</span><span class="sep"> · </span><span class="lang-zh zh">第 2 題 — 空間濾波與邊緣偵測</span> <span class="lang-en">(20 marks)</span><span class="sep"> </span><span class="lang-zh zh">（20 分）</span></h2>
+<p class="hint"><span class="lang-en">Midterm range: Gaussian smoothing, Sobel, Laplacian, Canny.</span><span class="sep"> — </span><span class="lang-zh zh">期中範圍：高斯平滑、Sobel、Laplacian、Canny。</span></p>
+
+<h3><span class="lang-en">(a) 3×3 Gaussian, zero padding</span><span class="sep"> · </span><span class="lang-zh zh">(a) 3×3 高斯，邊界補 0</span></h3>
+<div class="ask"><span class="lang-en">Apply the 3×3 Gaussian below to the 3×3 image, with zero-padding at the borders. Compute g(x, y).</span><span class="sep"> — </span><span class="lang-zh zh">把下面的 3×3 高斯核用到這張 3×3 影像，邊界以 0 填補。算出 g(x, y)。</span></div>
+<p><span class="lang-en">The kernel already sums to 16, so dividing by 16 makes the weights sum to 1. It is symmetric, so a 180° flip (convolution versus correlation) does not change the numbers.</span><span class="sep"> — </span><span class="lang-zh zh">核的係數和是 16，除以 16 之後權重和為 1。核是對稱的，旋轉 180°（卷積和相關的差別）不會改變這些數字。</span></p>
+<div class="pair">
+  <div class="blk">
+    <p class="cap">h = (1/16) ×</p>
+    <table class="mat">
+      <tr><td>1</td><td>2</td><td>1</td></tr>
+      <tr><td>2</td><td>4</td><td>2</td></tr>
+      <tr><td>1</td><td>2</td><td>1</td></tr>
+    </table>
+  </div>
+  <div class="blk">
+    <p class="cap">f</p>
+    <table class="mat">
+      <tr><td>10</td><td>20</td><td>30</td></tr>
+      <tr><td>40</td><td>50</td><td>60</td></tr>
+      <tr><td>70</td><td>80</td><td>90</td></tr>
+    </table>
+  </div>
+  <div class="blk">
+    <p class="cap"><span class="lang-en">f zero-padded to 5×5</span><span class="sep"> · </span><span class="lang-zh zh">f 補零成 5×5</span></p>
+    <table class="mat">
+      <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>0</td><td>10</td><td>20</td><td>30</td><td>0</td></tr>
+      <tr><td>0</td><td>40</td><td>50</td><td>60</td><td>0</td></tr>
+      <tr><td>0</td><td>70</td><td>80</td><td>90</td><td>0</td></tr>
+      <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+    </table>
+  </div>
+</div>
+<p><span class="lang-en">At every output pixel, add the element-wise products with h. Taps that land on the padding contribute 0 and are omitted below. g is the same size as f. Rows increase downward, columns increase to the right, and (0, 0) is the top-left.</span><span class="sep"> — </span><span class="lang-zh zh">每個輸出像素把鄰域和 h 逐點相乘再相加。落在補零上的項是 0，下面省略。g 和 f 一樣大。列向下增加，行向右增加，(0, 0) 是左上角。</span></p>
+<div class="tw"><table class="num">
+<tr><th>(x, y)</th><th><span class="lang-en">Non-zero products</span><span class="sep"> · </span><span class="lang-zh zh">非零的乘積</span></th><th><span class="lang-en">Sum</span><span class="sep"> </span><span class="lang-zh zh">和</span></th><th>g = sum/16</th></tr>
+<tr><td>(0, 0)</td><td>4·10 + 2·20 + 2·40 + 1·50</td><td>210</td><td><strong>13.125</strong></td></tr>
+<tr><td>(0, 1)</td><td>2·10 + 4·20 + 2·30 + 1·40 + 2·50 + 1·60</td><td>360</td><td><strong>22.5</strong></td></tr>
+<tr><td>(0, 2)</td><td>2·20 + 4·30 + 1·50 + 2·60</td><td>330</td><td><strong>20.625</strong></td></tr>
+<tr><td>(1, 0)</td><td>2·10 + 1·20 + 4·40 + 2·50 + 2·70 + 1·80</td><td>520</td><td><strong>32.5</strong></td></tr>
+<tr><td>(1, 1)</td><td>1·10 + 2·20 + 1·30 + 2·40 + 4·50 + 2·60 + 1·70 + 2·80 + 1·90</td><td>800</td><td><strong>50</strong></td></tr>
+<tr><td>(1, 2)</td><td>1·20 + 2·30 + 2·50 + 4·60 + 1·80 + 2·90</td><td>680</td><td><strong>42.5</strong></td></tr>
+<tr><td>(2, 0)</td><td>2·40 + 1·50 + 4·70 + 2·80</td><td>570</td><td><strong>35.625</strong></td></tr>
+<tr><td>(2, 1)</td><td>1·40 + 2·50 + 1·60 + 2·70 + 4·80 + 2·90</td><td>840</td><td><strong>52.5</strong></td></tr>
+<tr><td>(2, 2)</td><td>1·50 + 2·60 + 2·80 + 4·90</td><td>690</td><td><strong>43.125</strong></td></tr>
+</table></div>
+<div class="pair">
+  <div class="blk">
+    <p class="cap">g</p>
+    <table class="mat">
+      <tr><td>13.125</td><td>22.5</td><td>20.625</td></tr>
+      <tr><td>32.5</td><td>50</td><td>42.5</td></tr>
+      <tr><td>35.625</td><td>52.5</td><td>43.125</td></tr>
+    </table>
+  </div>
+  <div class="blk">
+    <p class="cap">g = (1/16) ×</p>
+    <table class="mat">
+      <tr><td>210</td><td>360</td><td>330</td></tr>
+      <tr><td>520</td><td>800</td><td>680</td></tr>
+      <tr><td>570</td><td>840</td><td>690</td></tr>
+    </table>
+  </div>
+</div>
+<p><span class="lang-en">The centre stays 50: the weights sum to 1, and this patch is a linear ramp. Border values drop because zero-padding pulls the weighted average toward 0. Leave the results as these decimals or as sixteenths. The question does not ask for a further rounding rule.</span><span class="sep"> — </span><span class="lang-zh zh">中心仍是 50：權重和為 1，而且這一塊是線性斜坡。邊界變小，是因為外面補 0，加權平均被往 0 拉。答案留成這些小數或十六分之一即可。題目沒有再要求四捨五入。</span></p>
+
+<h3><span class="lang-en">(b) Sobel vs Laplacian</span><span class="sep"> · </span><span class="lang-zh zh">(b) Sobel 與 Laplacian</span></h3>
+<div class="ask"><span class="lang-en">(i) Which is first-order, and which is second-order? (ii) Which is more sensitive to noise, and why?</span><span class="sep"> — </span><span class="lang-zh zh">(i) 哪一個是一階、哪一個是二階？(ii) 哪一個對雜訊更敏感？為什麼？</span></div>
+<p><b>(i)</b> <span class="lang-en">Sobel is a first-order (gradient) detector. Two kernels estimate ∂f/∂x and ∂f/∂y, and the magnitude is what is usually kept. The Laplacian is second-order: it estimates ∇²f = ∂²f/∂x² + ∂²f/∂y². An edge is a zero-crossing of the Laplacian, not a large first derivative.</span><span class="sep"> — </span><span class="lang-zh zh">Sobel 是一階（梯度）偵測器。兩個核估計 ∂f/∂x 和 ∂f/∂y，通常再取幅值。Laplacian 是二階：估計 ∇²f = ∂²f/∂x² + ∂²f/∂y²。邊緣出現在 Laplacian 的零交叉，而不是「一階導數很大」的位置。</span></p>
+<p><b>(ii)</b> <span class="lang-en">The Laplacian is more sensitive to noise. A second derivative amplifies high-frequency fluctuations more than a first derivative: each derivative multiplies the spectrum by a factor that grows with frequency. Sobel also smooths a little, because each kernel weights a 3×3 neighbourhood rather than taking a raw central difference. In practice a Gaussian is often applied first (LoG / DoG) before a second-order edge.</span><span class="sep"> — </span><span class="lang-zh zh">Laplacian 對雜訊更敏感。二階導數比一階更放大高頻起伏：每微分一次，頻譜就多乘一個隨頻率變大的因子。Sobel 本身在 3×3 鄰域上加權，帶一點平滑，比裸的 Laplacian 較不容易被噪聲帶走。實務上做二階邊緣之前，常常先做高斯平滑（LoG / DoG）。</span></p>
+
+<h3><span class="lang-en">(c) Canny, four steps</span><span class="sep"> · </span><span class="lang-zh zh">(c) Canny 的四步</span></h3>
+<div class="ask"><span class="lang-en">Briefly describe the Canny edge detector (four key steps).</span><span class="sep"> — </span><span class="lang-zh zh">簡述 Canny 邊緣偵測的四個關鍵步驟。</span></div>
+<ol>
+  <li><span class="lang-en"><strong>Smooth</strong> with a Gaussian so noise is suppressed before any derivative.</span><span class="sep"> — </span><span class="lang-zh zh"><strong>高斯平滑</strong>，先抑噪再做導數。</span></li>
+  <li><span class="lang-en"><strong>Gradient</strong> (often Sobel): magnitude and orientation at each pixel.</span><span class="sep"> — </span><span class="lang-zh zh"><strong>梯度</strong>（常用 Sobel）：每個像素的幅值與方向。</span></li>
+  <li><span class="lang-en"><strong>Non-maximum suppression:</strong> along the gradient direction, keep a pixel only when its magnitude is a local maximum. Edges thin to about one pixel.</span><span class="sep"> — </span><span class="lang-zh zh"><strong>非極大值抑制：</strong>沿梯度方向，只保留局部最大的點，邊緣減到大約一個像素寬。</span></li>
+  <li><span class="lang-en"><strong>Double threshold and hysteresis.</strong> Pixels above the high threshold are sure edges. Pixels below the low threshold are discarded. A pixel between the two thresholds is kept only when it connects to a sure edge. Weak but genuine contours stay; isolated weak responses go.</span><span class="sep"> — </span><span class="lang-zh zh"><strong>雙閾值與滯後連接。</strong>高於高閾值的是確定邊緣。低於低閾值的丟掉。介於兩者之間的點，只有連到確定邊緣才保留。微弱但真實的輪廓留下，孤立的弱響應丟掉。</span></li>
+</ol>
+
+<h2 id="q3"><span class="tag">Lecture 1–6</span> <span class="lang-en">Question 3 — Morphological image processing</span><span class="sep"> · </span><span class="lang-zh zh">第 3 題 — 形態學影像處理</span> <span class="lang-en">(20 marks)</span><span class="sep"> </span><span class="lang-zh zh">（20 分）</span></h2>
+<p class="hint"><span class="lang-en">Midterm range: dilation, erosion, opening, closing, holes. Binary images: 1 is foreground, 0 is background. B is a structuring element with a marked origin. Pixels outside the image count as 0.</span><span class="sep"> — </span><span class="lang-zh zh">期中範圍：膨脹、腐蝕、開運算、閉運算、填洞。二值圖：1 是前景，0 是背景。B 是標了原點的結構元素。影像外面的像素當作 0。</span></p>
+
+<h3><span class="lang-en">(a) Definitions and 3×3 examples</span><span class="sep"> · </span><span class="lang-zh zh">(a) 定義與 3×3 例子</span></h3>
+<div class="ask"><span class="lang-en">Define and illustrate with 3×3 examples: (i) dilation and erosion; (ii) opening and closing.</span><span class="sep"> — </span><span class="lang-zh zh">定義並用 3×3 例子說明：(i) 膨脹與腐蝕；(ii) 開運算與閉運算。</span></div>
+
+<p><b>(i) <span class="lang-en">Dilation and erosion</span><span class="sep"> · </span><span class="lang-zh zh">膨脹與腐蝕</span></b></p>
+<p><span class="lang-en">Dilation A ⊕ B expands the object: the output pixel is 1 when B, placed with its origin on that pixel, hits any 1 of A. Erosion A ⊖ B shrinks the object: the output pixel is 1 only when the whole of B fits inside A.</span><span class="sep"> — </span><span class="lang-zh zh">膨脹 A ⊕ B 把物體擴大：結構元素的原點放在該像素上，只要 B 碰到 A 的任何一個 1，輸出就是 1。腐蝕 A ⊖ B 把物體縮小：只有整個 B 都落在 A 裡，輸出才是 1。</span></p>
+<p><span class="lang-en">Example. A is a single 1 at the centre. B is the 3×3 cross, origin at its centre.</span><span class="sep"> — </span><span class="lang-zh zh">例子。A 只有中心一個 1。B 是 3×3 十字，原點在十字中心。</span></p>
+<div class="pair">
+  <div class="blk"><p class="cap">A</p><table class="mat"><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td></tr></table></div>
+  <div class="blk"><p class="cap">B</p><table class="mat"><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td></tr></table></div>
+  <div class="blk"><p class="cap">A ⊕ B</p><table class="mat"><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td></tr></table></div>
+  <div class="blk"><p class="cap">A ⊖ B</p><table class="mat"><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td></tr></table></div>
+</div>
+<p><span class="lang-en">Dilation copies the shape of B onto the object point. Erosion removes the isolated 1, because the cross does not fit inside A.</span><span class="sep"> — </span><span class="lang-zh zh">膨脹等於把 B 的形狀蓋在那個物體點上。腐蝕把這個孤立的 1 去掉，因為十字無法整份放進 A。</span></p>
+
+<p><b>(ii) <span class="lang-en">Opening and closing</span><span class="sep"> · </span><span class="lang-zh zh">開運算與閉運算</span></b></p>
+<p><span class="lang-en">Opening is A ∘ B = (A ⊖ B) ⊕ B: erode, then dilate. Closing is A • B = (A ⊕ B) ⊖ B: dilate, then erode. Opening cuts thin protrusions and small white specks and rounds convex corners, while large objects keep roughly their size. Closing fills thin gaps and small holes and rounds concave corners, while the outer size stays roughly the same.</span><span class="sep"> — </span><span class="lang-zh zh">開運算 A ∘ B = (A ⊖ B) ⊕ B：先腐蝕再膨脹。閉運算 A • B = (A ⊕ B) ⊖ B：先膨脹再腐蝕。開運算去掉細突起和細小白點，並把凸角修圓，大物體的尺寸大致保留。閉運算填補細縫和小組洞，並把凹角修圓，外輪廓尺寸大致保留。</span></p>
+<p><span class="lang-en">Example of opening, same cross B. The field is a 2×2 block plus an isolated 1:</span><span class="sep"> — </span><span class="lang-zh zh">開運算的例子，仍用上面的十字 B。這一塊是 2×2 的物體加一顆孤立的 1：</span></p>
+<div class="pair">
+  <div class="blk"><p class="cap">A</p><table class="mat"><tr><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td></tr></table></div>
+  <div class="blk"><p class="cap">A ⊖ B = A ∘ B</p><table class="mat"><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td></tr></table></div>
+</div>
+<p><span class="lang-en">The cross fits nowhere in this 3×3 field: not on the speck, and not on the 2×2 block, which is smaller than B. Erosion is all zeros, and dilation of an empty image stays empty, so the opening is empty. That is the mechanism. Specks smaller than B disappear, and so does any object that B cannot sit inside. When the object is larger than B, erosion only shrinks it, and the following dilation grows it back; the speck has no seed left, so it stays gone. Part (b) is that usual case.</span><span class="sep"> — </span><span class="lang-zh zh">十字在這張 3×3 裡哪裡都放不下：孤立點放不下，2×2 的塊也比 B 小。腐蝕後全是 0，空圖再膨脹還是空的，所以開運算是空的。機制就是這樣。比 B 小的雜點會消失，裝不下 B 的物體也會消失。物體比 B 大時，腐蝕只是把它縮小，接著的膨脹再把它長回去；雜點已經沒有種子，不會再出現。(b) 說的就是這個常見情形。</span></p>
+
+<h3><span class="lang-en">(b) Why opening removes binary noise</span><span class="sep"> · </span><span class="lang-zh zh">(b) 為什麼開運算能去二值雜訊</span></h3>
+<div class="ask"><span class="lang-en">Why is opening used to remove noise in binary images? Explain with an example.</span><span class="sep"> — </span><span class="lang-zh zh">為什麼開運算用來去掉二值圖裡的雜訊？用一個例子說明。</span></div>
+<p><span class="lang-en">Salt noise in a binary image is isolated 1s smaller than the structuring element. Erosion deletes every pattern that B cannot fit into, so those specks vanish at once and the main object only shrinks. The following dilation grows the main object back, approximately to its original size and shape, and cannot resurrect the specks, because nothing is left to grow from. Example: a large disk, or any foreground region that contains B, plus one noisy 1 far from it. After opening, only the large object remains.</span><span class="sep"> — </span><span class="lang-zh zh">二值圖裡的鹽狀雜訊是比結構元素還小的孤立 1。腐蝕會刪掉任何裝不下 B 的形狀，這些小點立刻消失，主物體只是縮小。接著的膨脹把主物體大致長回原來的大小和形狀，小點卻長不回來，因為已經沒有種子。例子：一個大圓盤，或任何裝得下 B 的前景，加上遠處一顆孤立的 1。開運算之後只剩下大物體。</span></p>
+
+<h3><span class="lang-en">(c) Filling holes</span><span class="sep"> · </span><span class="lang-zh zh">(c) 填洞</span></h3>
+<div class="ask"><span class="lang-en">A binary image has small holes inside objects. Which morphological operation fills holes, and how?</span><span class="sep"> — </span><span class="lang-zh zh">二值圖的物體裡有小洞。哪一種形態學運算能填洞？怎麼填？</span></div>
+<p><span class="lang-en"><strong>Closing</strong> fills small holes. A hole is a small region of 0s completely surrounded by 1s. Dilation expands the object into the hole and can close it when the hole is smaller than B. The following erosion restores the outer boundary, so the outer size comes back and the filled hole stays filled.</span><span class="sep"> — </span><span class="lang-zh zh"><strong>閉運算</strong>可以填小組洞。洞是被 1 完全包圍的一小塊 0。先膨脹，物體向洞裡長；洞比 B 小就會被封住。再腐蝕把外輪廓修回，外形大致回來，裡面的洞卻不會重新打開。</span></p>
+<p><span class="lang-en">The short exam answer for small holes is closing. A more precise textbook algorithm is morphological hole filling (geodesic dilation / reconstruction): put a seed 1 inside the hole, or start from the border of the complement, dilate repeatedly, and intersect every step with the complement of the object so the fill cannot leak into the background. Stop when the region stops growing. Reconstruction depends less on one structuring-element size, and it rounds the outer contour less.</span><span class="sep"> — </span><span class="lang-zh zh">小組洞的簡答寫閉運算即可。教科書裡更精確的做法是形態學填洞（測地膨脹／重建）：在洞裡放一個種子 1，或從補集的邊界開始，反覆膨脹，每一步都與物體的補集相交，填充就不會漏到背景，直到不再長大。重建對結構元素的大小沒那麼敏感，也比較不會把外輪廓修圓。</span></p>
+
+<h2 id="q4"><span class="tag">After week 6</span> <span class="lang-en">Question 4 — Frequency-domain processing</span><span class="sep"> · </span><span class="lang-zh zh">第 4 題 — 頻率域處理</span> <span class="lang-en">(20 marks)</span><span class="sep"> </span><span class="lang-zh zh">（20 分）</span></h2>
+<p class="hint"><span class="lang-en">After week 6: 2D DFT, what the spectrum means, padding, ideal low-pass and high-pass filters. The 1/(MN) factor sits on the inverse, which is how the week-10 lecture writes the 2D pair.</span><span class="sep"> — </span><span class="lang-zh zh">第 6 週之後：2D DFT、頻譜的意義、補零、理想低通與高通。1/(MN) 放在反變換，和第 10 週講義的二維寫法一致。</span></p>
+
+<h3><span class="lang-en">(a) 2D DFT and IDFT</span><span class="sep"> · </span><span class="lang-zh zh">(a) 二維 DFT 與 IDFT</span></h3>
+<div class="ask"><span class="lang-en">Write the 2D DFT of an M×N image f(x, y), and its inverse. Define every variable.</span><span class="sep"> — </span><span class="lang-zh zh">寫出 M×N 影像 f(x, y) 的二維 DFT 和它的反變換。定義每一個變數。</span></div>
+<pre>F(u,v) = Σ_{x=0}^{M−1} Σ_{y=0}^{N−1} f(x,y) · exp( −j 2π (u x/M + v y/N) )
+
+f(x,y) = (1/(M N)) Σ_{u=0}^{M−1} Σ_{v=0}^{N−1} F(u,v) · exp( +j 2π (u x/M + v y/N) )</pre>
+<ul>
+  <li><span class="lang-en">x = 0…M−1 and y = 0…N−1 are spatial sample indices. u = 0…M−1 and v = 0…N−1 are frequency indices: how many cycles fit across the width and the height.</span><span class="sep"> — </span><span class="lang-zh zh">x = 0…M−1、y = 0…N−1 是空間取樣的索引。u = 0…M−1、v = 0…N−1 是頻率索引：影像的寬和高各容納多少個週期。</span></li>
+  <li><span class="lang-en">j = √(−1). F(u, v) is complex. It is the 2D spectrum.</span><span class="sep"> — </span><span class="lang-zh zh">j = √(−1)。F(u, v) 是複數，也就是二維頻譜。</span></li>
+  <li><span class="lang-en">The factor 1/(MN) is on the inverse here (Gonzalez, and the week-10 lecture’s 2D pair). Some notes put 1/√(MN) on both sides. The pair has to be consistent, so that IDFT(DFT(f)) = f. Do not move the 2D factor onto the forward transform just because the same lecture puts 1/N on the forward 1D DFT.</span><span class="sep"> — </span><span class="lang-zh zh">這裡把 1/(MN) 放在反變換（Gonzalez，也是第 10 週講義的二維配對）。有的筆記兩邊各放 1/√(MN)。正反變換要配成一對，IDFT(DFT(f)) = f。不要因為同一講把一維的 1/N 放在正向轉換，就把二維的係數也搬到正向。</span></li>
+</ul>
+
+<h3><span class="lang-en">(b) Frequencies, and why pad</span><span class="sep"> · </span><span class="lang-zh zh">(b) 頻率代表什麼，為什麼要補零</span></h3>
+<div class="ask"><span class="lang-en">(i) What do low-frequency and high-frequency components represent? (ii) Why is zero-padding used in DFT-based filtering?</span><span class="sep"> — </span><span class="lang-zh zh">(i) 低頻和高頻分量各代表什麼？(ii) 為什麼以 DFT 濾波時要補零？</span></div>
+<p><b>(i)</b> <span class="lang-en">Low-frequency components, near the origin after the spectrum is centered, are the slow spatial changes: overall brightness, smooth shading, and the large-scale shape of objects. High-frequency components are the fast changes: edges, texture, fine detail, and noise.</span><span class="sep"> — </span><span class="lang-zh zh">低頻在頻譜置中之後靠近原點，對應空間上變化慢的部分：整體亮度、平滑的明暗、物體的大輪廓。高頻對應變化快的部分：邊緣、紋理、細節，以及雜訊。</span></p>
+<p><b>(ii)</b> <span class="lang-en">Multiplying spectra is circular (periodic) convolution in space, not ordinary linear convolution. Without padding, opposite borders wrap around and bleed into each other. Zero-pad the image and the kernel, typically to at least (M+P−1)×(N+Q−1) for an M×N image and a P×Q kernel, and often on to a convenient FFT size. Circular convolution then agrees with linear convolution on the original support, and the kernel and the image share one DFT size.</span><span class="sep"> — </span><span class="lang-zh zh">頻域相乘，回到空間是循環卷積，不是普通的線性卷積。若不補零，對邊會繞過來互相汙染（wraparound）。把影像和核都補零，M×N 的影像配 P×Q 的核時，通常至少補到 (M+P−1)×(N+Q−1)，並常常再補成適合 FFT 的尺寸。這樣，循環卷積在原圖範圍內等於線性卷積，核和影像也能用同一個 DFT 尺寸。</span></p>
+
+<h3><span class="lang-en">(c) ILPF, IHPF, and one artefact</span><span class="sep"> · </span><span class="lang-zh zh">(c) ILPF、IHPF，以及一個偽影</span></h3>
+<div class="ask"><span class="lang-en">Sketch the ideal low-pass filter (ILPF) and the ideal high-pass filter (IHPF) in the frequency domain. Label the axes and the cutoff D<sub>0</sub>. Name one artefact of the ILPF.</span><span class="sep"> — </span><span class="lang-zh zh">在頻率域畫出理想低通（ILPF）和理想高通（IHPF）。標出座標軸和截止頻率 D<sub>0</sub>。說出 ILPF 的一個偽影。</span></div>
+<p><span class="lang-en">Work in the centered frequency plane. D(u, v) = √(u² + v²) is the distance from the origin, and D<sub>0</sub> &gt; 0 is the cutoff.</span><span class="sep"> — </span><span class="lang-zh zh">在置中後的頻率平面上畫。D(u, v) = √(u² + v²) 是到原點的距離，D<sub>0</sub> &gt; 0 是截止頻率。</span></p>
+<pre>ILPF:  H(u,v) = 1  if D(u,v) ≤ D₀,   else 0
+IHPF:  H(u,v) = 0  if D(u,v) ≤ D₀,   else 1</pre>
+<p><span class="lang-en">ILPF is a disk of radius D<sub>0</sub>: pass inside, stop outside. IHPF is the complement: a hole of radius D<sub>0</sub>.</span><span class="sep"> — </span><span class="lang-zh zh">ILPF 是半徑 D<sub>0</sub> 的圓盤：圓內通過，圓外擋住。IHPF 是它的補集：半徑 D<sub>0</sub> 的圓洞。</span></p>
+<div class="sketches">
+  <figure>
+    <svg viewBox="0 0 360 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ILPF sketch">
+      <title>ILPF</title>
+      <rect x="1" y="1" width="358" height="318" fill="#fff" stroke="#ddd"/>
+      <circle cx="180" cy="162" r="68" fill="#d6e2fb" stroke="#1155CC" stroke-width="2"/>
+      <line x1="28" y1="162" x2="332" y2="162" stroke="#1a1a1a" stroke-width="1.4"/>
+      <polygon points="332,162 322,157 322,167" fill="#1a1a1a"/>
+      <line x1="180" y1="292" x2="180" y2="28" stroke="#1a1a1a" stroke-width="1.4"/>
+      <polygon points="180,28 175,38 185,38" fill="#1a1a1a"/>
+      <line x1="180" y1="162" x2="232" y2="119" stroke="#9a3412" stroke-width="1.7"/>
+      <circle cx="180" cy="162" r="2.4" fill="#1a1a1a"/>
+      <text x="196" y="128" fill="#9a3412" font-size="16" font-family="Segoe UI, Noto Sans TC, sans-serif" font-weight="700">D₀</text>
+      <text x="314" y="154" font-size="16" font-family="Segoe UI, Noto Sans TC, sans-serif" font-weight="700">u</text>
+      <text x="188" y="26" font-size="16" font-family="Segoe UI, Noto Sans TC, sans-serif" font-weight="700">v</text>
+      <text x="186" y="178" font-size="13" font-family="Segoe UI, Noto Sans TC, sans-serif">0</text>
+      <text x="158" y="206" fill="#1155CC" font-size="15" font-family="Segoe UI, Noto Sans TC, sans-serif" font-weight="700">H = 1</text>
+      <text x="28" y="48" fill="#666" font-size="14" font-family="Segoe UI, Noto Sans TC, sans-serif">H = 0</text>
+      <text x="14" y="22" font-size="14" font-family="Segoe UI, Noto Sans TC, sans-serif" font-weight="700">ILPF</text>
+    </svg>
+    <figcaption><span class="lang-en">ILPF: the disk of radius D<sub>0</sub> passes (H = 1). Outside the disk, H = 0.</span><span class="sep"> — </span><span class="lang-zh zh">ILPF：半徑 D<sub>0</sub> 的圓內通過（H = 1）。圓外 H = 0。</span></figcaption>
+  </figure>
+  <figure>
+    <svg viewBox="0 0 360 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IHPF sketch">
+      <title>IHPF</title>
+      <rect x="1" y="1" width="358" height="318" fill="#d6e2fb" stroke="#ddd"/>
+      <circle cx="180" cy="162" r="68" fill="#fff" stroke="#1155CC" stroke-width="2"/>
+      <line x1="28" y1="162" x2="332" y2="162" stroke="#1a1a1a" stroke-width="1.4"/>
+      <polygon points="332,162 322,157 322,167" fill="#1a1a1a"/>
+      <line x1="180" y1="292" x2="180" y2="28" stroke="#1a1a1a" stroke-width="1.4"/>
+      <polygon points="180,28 175,38 185,38" fill="#1a1a1a"/>
+      <line x1="180" y1="162" x2="232" y2="119" stroke="#9a3412" stroke-width="1.7"/>
+      <circle cx="180" cy="162" r="2.4" fill="#1a1a1a"/>
+      <text x="196" y="128" fill="#9a3412" font-size="16" font-family="Segoe UI, Noto Sans TC, sans-serif" font-weight="700">D₀</text>
+      <text x="314" y="154" font-size="16" font-family="Segoe UI, Noto Sans TC, sans-serif" font-weight="700">u</text>
+      <text x="188" y="26" font-size="16" font-family="Segoe UI, Noto Sans TC, sans-serif" font-weight="700">v</text>
+      <text x="186" y="178" font-size="13" font-family="Segoe UI, Noto Sans TC, sans-serif">0</text>
+      <text x="158" y="206" fill="#666" font-size="15" font-family="Segoe UI, Noto Sans TC, sans-serif" font-weight="700">H = 0</text>
+      <text x="28" y="48" fill="#1155CC" font-size="14" font-family="Segoe UI, Noto Sans TC, sans-serif" font-weight="700">H = 1</text>
+      <text x="14" y="22" font-size="14" font-family="Segoe UI, Noto Sans TC, sans-serif" font-weight="700">IHPF</text>
+    </svg>
+    <figcaption><span class="lang-en">IHPF: the disk of radius D<sub>0</sub> stops (H = 0). Outside the disk, H = 1.</span><span class="sep"> — </span><span class="lang-zh zh">IHPF：半徑 D<sub>0</sub> 的圓內擋住（H = 0）。圓外 H = 1。</span></figcaption>
+  </figure>
+</div>
+<p><span class="lang-en">One artefact of the ILPF is <strong>ringing</strong> (the Gibbs phenomenon). A sharp disk in frequency is a sinc-like function in space. Convolution with that sinc puts oscillating ripples beside edges.</span><span class="sep"> — </span><span class="lang-zh zh">ILPF 的一個偽影是<strong>振鈴</strong>（Gibbs 現象）。頻域裡這道銳利的圓盤，在空間域是 sinc 一類的函數，和邊緣卷積之後，邊緣旁邊會出現一圈圈波動。</span></p>
+
+<h2 id="q5"><span class="tag">After week 6</span> <span class="lang-en">Question 5 — Colour imaging and image matching</span><span class="sep"> · </span><span class="lang-zh zh">第 5 題 — 色彩與影像匹配</span> <span class="lang-en">(20 marks)</span><span class="sep"> </span><span class="lang-zh zh">（20 分）</span></h2>
+<p class="hint"><span class="lang-en">After week 6: RGB and HSI are week 12. SIFT is the matching lecture. Eigenfaces is the exception noted in (c).</span><span class="sep"> — </span><span class="lang-zh zh">第 6 週之後：RGB 與 HSI 在第 12 週。SIFT 在匹配那一講。Eigenfaces 是 (c) 標出的例外。</span></p>
+
+<h3><span class="lang-en">(a) RGB vs HSI</span><span class="sep"> · </span><span class="lang-zh zh">(a) RGB 與 HSI</span></h3>
+<div class="ask"><span class="lang-en">(i) Which model is hardware-oriented, and which is oriented to human perception? (ii) Why is HSI preferred for colour enhancement?</span><span class="sep"> — </span><span class="lang-zh zh">(i) 哪一個偏向硬體，哪一個偏向人的感知？(ii) 為什麼顏色增強較常用 HSI？</span></div>
+<p><b>(i)</b> <span class="lang-en"><strong>RGB is hardware-oriented.</strong> Cameras, displays, and most sensors add red, green, and blue primaries. <strong>HSI is oriented to human perception.</strong> It separates hue (which colour, an angle), saturation (how pure the colour is, versus how much white is mixed in), and intensity (brightness). That split is closer to the way people describe colour.</span><span class="sep"> — </span><span class="lang-zh zh"><strong>RGB 偏向硬體。</strong>相機、顯示器和多數感光元件把紅、綠、藍三原色加起來。<strong>HSI 偏向人的感知。</strong>它把色相（是什麼顏色，一個角度）、飽和度（有多純，還是摻了多少白）和強度（亮度）分開，比較接近人描述顏色的方式。</span></p>
+<p><b>(ii)</b> <span class="lang-en">In HSI you can stretch or equalize <strong>intensity</strong>, and sometimes saturation, while leaving <strong>hue</strong> unchanged, so the colour identity of an object does not shift. The same operations done independently on R, G, and B often change the hue. A grey object can pick up a colour cast.</span><span class="sep"> — </span><span class="lang-zh zh">在 HSI 裡可以只拉<strong>強度</strong>（有時也拉飽和度），<strong>色相保持不變</strong>，物體「是什麼顏色」不會跑掉。若在 R、G、B 三個通道上各自做同樣的運算，色相常常會變。本來偏灰的物體可能出現色偏。</span></p>
+
+<h3><span class="lang-en">(b) SIFT pipeline and scale invariance</span><span class="sep"> · </span><span class="lang-zh zh">(b) SIFT 的流程與尺度不變</span></h3>
+<div class="ask"><span class="lang-en">Describe the SIFT keypoint pipeline (four main steps). What is scale invariance?</span><span class="sep"> — </span><span class="lang-zh zh">描述 SIFT 關鍵點的四個主要步驟。什麼是尺度不變？</span></div>
+<ol>
+  <li><span class="lang-en"><strong>Scale-space extrema.</strong> Build a Gaussian scale space and take candidate points as extrema of the Difference of Gaussians (DoG) across adjacent scales and in the spatial neighbourhood.</span><span class="sep"> — </span><span class="lang-zh zh"><strong>尺度空間極值。</strong>建立高斯尺度空間，在相鄰尺度和空間鄰域裡找 DoG（高斯差分）的極值，當作候選點。</span></li>
+  <li><span class="lang-en"><strong>Keypoint localization.</strong> Fit a sub-pixel location and scale. Reject low-contrast points and edge responses that are poorly localized.</span><span class="sep"> — </span><span class="lang-zh zh"><strong>關鍵點定位。</strong>擬合到亞像素的位置和尺度。丟掉對比太低的點，以及在邊緣上定位不穩的響應。</span></li>
+  <li><span class="lang-en"><strong>Orientation assignment.</strong> From the local gradient histogram, assign one or more dominant orientations. The descriptor is later rotated into that frame, which is what gives rotation invariance.</span><span class="sep"> — </span><span class="lang-zh zh"><strong>方向賦值。</strong>用局部梯度直方圖指定一個或多個主方向。描述子之後轉到這個方向，這就是旋轉不變的來源。</span></li>
+  <li><span class="lang-en"><strong>Descriptor.</strong> In a window around the point, aligned to that orientation and sized by the selected scale, accumulate gradient histograms. The standard SIFT descriptor is a 4×4 grid of 8-bin orientation histograms: 128 dimensions.</span><span class="sep"> — </span><span class="lang-zh zh"><strong>描述子。</strong>在該點周圍、依主方向對齊、並以選定尺度決定大小的視窗裡，累積梯度直方圖。標準 SIFT 是 4×4 格、每格 8 個方向，共 128 維。</span></li>
+</ol>
+<p><span class="lang-en"><strong>Scale invariance</strong> means the same physical point can still be found when the object appears larger or smaller. Candidates are searched at many scales, and each descriptor is written in units of that keypoint’s own characteristic scale, then matched across images.</span><span class="sep"> — </span><span class="lang-zh zh"><strong>尺度不變</strong>是指物體在影像裡變大或變小時，同一個物理點仍找得到。候選點在多個尺度上搜尋，描述子以該點自己的特徵尺度為單位來寫，再跨圖匹配。</span></p>
+
+<h3><span class="lang-en">(c) Eigenfaces (PCA)</span><span class="sep"> · </span><span class="lang-zh zh">(c) 特徵臉（PCA）</span></h3>
+<div class="ask"><span class="lang-en">Explain Eigenfaces (PCA) for face recognition: (i) the training process; (ii) how a new face is recognized.</span><span class="sep"> — </span><span class="lang-zh zh">用特徵臉（PCA）說明人臉辨識：(i) 訓練過程；(ii) 一張新的臉怎麼辨認。</span></div>
+<div class="gap">
+  <b><span class="lang-en">Not in the posted week 7–13 slides.</span><span class="sep"> </span><span class="lang-zh zh">已公布的第 7–13 週投影片裡沒有這個題目。</span></b>
+  <span class="lang-en">Eigenfaces / PCA face recognition was not found in the posted week 7–13 lecture files. The matching lecture (week 10) covers template matching, part-based matching, and feature / SIFT matching. The steps below are the standard textbook method, not a quotation from those slides.</span>
+  <span class="sep"> </span>
+  <span class="lang-zh zh">特徵臉／以 PCA 做人臉辨識，在已公布的第 7–13 週講義裡沒有找到。匹配那一講（第 10 週）講的是模板匹配、以部件匹配，以及特徵／SIFT 匹配。下面是教科書的標準做法，不是那些投影片的引文。</span>
+</div>
+<p><b>(i) <span class="lang-en">Training</span><span class="sep"> · </span><span class="lang-zh zh">訓練</span></b></p>
+<p><span class="lang-en">Collect aligned face images of the same size. Treat each face as one long vector, compute the <strong>mean face</strong>, and subtract it from every sample. Run <strong>PCA</strong> on this centered data: the eigenvectors of the covariance. When there are fewer images than pixels, the usual trick is the smaller matrix AᵀA. The leading eigenvectors, reshaped back to image size, are the <strong>eigenfaces</strong>. Project each training face onto the first K eigenfaces. The coefficients are that face’s weight vector.</span><span class="sep"> — </span><span class="lang-zh zh">收集已對齊、同樣大小的臉。每張臉拉成一個長向量，算出<strong>平均臉</strong>，再從每張樣本減去。對中心化後的資料做 <strong>PCA</strong>，也就是協方差的特徵向量。影像維度很高、樣本較少時，常用較小的 AᵀA。把主要的特徵向量重整回影像大小，就是 <strong>eigenfaces（特徵臉）</strong>。每張訓練臉投影到前 K 張特徵臉，係數就是這張臉的權重向量。</span></p>
+<p><b>(ii) <span class="lang-en">A new face</span><span class="sep"> · </span><span class="lang-zh zh">一張新的臉</span></b></p>
+<p><span class="lang-en">Align and resize the new image the same way, subtract the same mean face, and project onto the same K eigenfaces to get a weight vector. Classify by <strong>nearest neighbour</strong> (or a similar distance) in that weight space, against a training face or a class mean. If the distance to the mean face, or to every class, is larger than a threshold, reject the image as “not a face” or as an unknown person.</span><span class="sep"> — </span><span class="lang-zh zh">把新圖用同樣的方式對齊、縮放，減去同一個平均臉，再投影到同一組 K 張特徵臉，得到權重向量。在這個權重空間裡用<strong>最近鄰</strong>（或同類的距離）對上某張訓練臉，或某一類的平均。若離平均臉或所有類都超過閾值，就判成「不是臉」或「不認識的人」。</span></p>
+
+<p class="foot"><span class="lang-en">Worked solutions for a five-question CISC3011 practice paper (100 marks). Q1–Q3: Lecture 1–6. Q4–Q5: after week 6, except Eigenfaces, which was not in the posted week 7–13 slides. Not the real exam. If a lecture states a formula differently, follow the lecture.</span><span class="sep"> </span><span class="lang-zh zh">CISC3011 五題練習卷（100 分）的詳解。Q1–Q3 是 Lecture 1–6。Q4–Q5 是第 6 週之後；特徵臉不在已公布的第 7–13 週投影片裡。不是真題。講義的公式若寫法不同，以講義為準。</span><br><a href="index.html">回到這一科</a></p>
+<script src="final.js"></script>
+</body>
+</html>
