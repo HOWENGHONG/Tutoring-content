@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CISC3011 數位影像處理 — 期末生字表 Week 7–14</title>
+<link rel="stylesheet" href="final.css">
+</head>
+<body class="mode-both">
+<h1>CISC3011 — 期末生字表</h1>
+<div class="subtitle"><span class="lang-en">Terms for weeks 7–14. The Lecture 1–6 glossary stays where it is.</span><span class="lang-zh zh"><br>第 7–14 週詞彙。Lecture 1–6 的英中對照仍在原頁。</span></div>
+<p class="hint"><a href="index.html">← 這一科</a> · <a href="glossary.html">期中英中對照（Ch1–6）</a> · <a href="dip_final_notes.html">期末筆記</a> · <a href="dip_final_hour.html">1 小時考試速記</a> · <a href="dip_final_cheatsheet.html">重點</a></p>
+<div class="toggle-bar">
+  <span class="toggle-label">Display 顯示：</span>
+  <button id="btn-both" class="active" type="button" onclick="setMode('both')">中英對照 Both</button>
+  <button id="btn-en" type="button" onclick="setMode('en')">English Only</button>
+  <button id="btn-zh" type="button" onclick="setMode('zh')">中文 Only</button>
+</div>
+<p class="hint"><a href="#w7">Week 7</a> · <a href="#w8">Week 8</a> · <a href="#w10">Week 10</a> · <a href="#w11">Week 11</a> · <a href="#comp">Compression</a> · <a href="#w12">Week 12</a> · <a href="#w13">Week 13</a> · <a href="#w14">Week 14</a></p>
+<div class="gap"><b>Week 14.</b> <span class="lang-en">No deep-learning slide deck was available, so this page does not add a week-14 word list. Network words that do appear come from the restoration lecture and sit under Week 13.</span><span class="sep"> — </span><span class="lang-zh zh">沒有第 14 週的深度學習投影片，所以這裡不加那一週的詞。出現的網路詞來自修復那一講，放在第 13 週。</span></div>
+
+<h2 id="w7">Week 7 · Lines and corners</h2>
+<div class="tw"><table>
+<tr><th>Term</th><th>中文</th><th>Meaning 意思</th></tr>
+<tr><td><strong>Hough transform</strong></td><td class="zh">霍夫轉換</td><td><span class="lang-en">Find a parametric shape (line, circle, ellipse) in a cloud of edge points by voting in parameter space</span><span class="sep"> — </span><span class="lang-zh zh">在參數空間投票，從邊緣點雲裡找出能用參數描述的形狀（線、圓、橢圓）</span></td></tr>
+<tr><td><strong>Image space / parameter space</strong></td><td class="zh">影像空間／參數空間</td><td><span class="lang-en">A point in one space is a line in the other, for y = kx + d</span><span class="sep"> — </span><span class="lang-zh zh">對 y = kx + d 來說，一邊的點是另一邊的線</span></td></tr>
+<tr><td><strong>Accumulator array</strong></td><td class="zh">累加器陣列</td><td><span class="lang-en">Discrete parameter space; each edge point increments a whole line of cells</span><span class="sep"> — </span><span class="lang-zh zh">離散的參數空間；每個邊緣點沿著一整條線的格子加一</span></td></tr>
+<tr><td><strong>Normal form</strong></td><td class="zh">法線式</td><td><span class="lang-en">x cos θ + y sin θ = ρ. Needed because slope k is infinite for a vertical line</span><span class="sep"> — </span><span class="lang-zh zh">x cos θ + y sin θ = ρ。垂直線的斜率是無限大，所以改用這個</span></td></tr>
+<tr><td><strong>Non-maximum suppression</strong></td><td class="zh">非極大值抑制</td><td><span class="lang-en">Keep a cell only when it is strictly greater than its neighbors</span><span class="sep"> — </span><span class="lang-zh zh">只有嚴格大於所有鄰居的格子才保留</span></td></tr>
+<tr><td><strong>Circle Hough</strong></td><td class="zh">圓的霍夫轉換</td><td><span class="lang-en">Known radius: votes equivalent to convolving with a circle. Unknown radius: 3D (x0, y0, r), or 2D “spokes” using edge orientation</span><span class="sep"> — </span><span class="lang-zh zh">已知半徑：投票等價於用圓做卷積。未知半徑：三維 (x0, y0, r)，或用邊緣方向的二維 spokes</span></td></tr>
+<tr><td><strong>Keypoint</strong></td><td class="zh">關鍵點</td><td><span class="lang-en">A localized feature for registration, stitching, tracking, recognition. Want localization, invariance, repeatability</span><span class="sep"> — </span><span class="lang-zh zh">用來對齊、拼接、追蹤、辨識的局部特徵。要定位準、不變、可重複</span></td></tr>
+<tr><td><strong>LoG keypoint</strong></td><td class="zh">LoG 關鍵點</td><td><span class="lang-en">LoG convolution, threshold, then local min/max. One figure keeps the 500 strongest</span><span class="sep"> — </span><span class="lang-zh zh">LoG 卷積、門檻、再取局部極值。一張圖留最強的 500 個</span></td></tr>
+<tr><td><strong>Harris corner</strong></td><td class="zh">Harris 角點</td><td><span class="lang-en">A window whose intensity changes in every direction. Built from the 2×2 matrix of image derivatives</span><span class="sep"> — </span><span class="lang-zh zh">一個往每個方向移動都會變亮或變暗的窗子。由影像導數的 2×2 矩陣做出來</span></td></tr>
+<tr><td><strong>Structure matrix M</strong></td><td class="zh">結構矩陣 M</td><td><span class="lang-en">Sum of w times [Ix², Ix Iy; Ix Iy, Iy²]. Eigenvalues classify flat, edge, corner</span><span class="sep"> — </span><span class="lang-zh zh">w 乘上 [Ix², Ix Iy; Ix Iy, Iy²] 再加總。特徵值用來分平坦、邊緣、角點</span></td></tr>
+<tr><td><strong>Corner response Q or R</strong></td><td class="zh">角點反應</td><td><span class="lang-en">det(M) − α (trace M)². α about 0.04–0.06. Large positive is a corner, large negative is an edge</span><span class="sep"> — </span><span class="lang-zh zh">det(M) − α (trace M)²。α 約 0.04–0.06。大正是角點，大負是邊緣</span></td></tr>
+</table></div>
+
+<h2 id="w8">Week 8 · Scale space (part 1 only)</h2>
+<div class="tw"><table>
+<tr><th>Term</th><th>中文</th><th>Meaning 意思</th></tr>
+<tr><td><strong>Scale space</strong></td><td class="zh">尺度空間</td><td><span class="lang-en">A family of smoothed images so processing can be shift-invariant and scale-invariant</span><span class="sep"> — </span><span class="lang-zh zh">一族平滑過的影像，讓處理可以同時對平移和尺度不變</span></td></tr>
+<tr><td><strong>Gaussian pyramid</strong></td><td class="zh">高斯金字塔</td><td><span class="lang-en">Filter with G(σ = 1), keep every other pixel, repeat. Higher levels are lower frequencies</span><span class="sep"> — </span><span class="lang-zh zh">用 G(σ = 1) 濾波，隔一個像素取一次，再重複。越高層頻率越低</span></td></tr>
+<tr><td><strong>Laplacian pyramid</strong></td><td class="zh">拉普拉斯金字塔</td><td><span class="lang-en">Band-pass levels, L_i = G_i − blur(G_i) or L_i = G_i − expand(G_{i+1})</span><span class="sep"> — </span><span class="lang-zh zh">帶通的每一層，L_i = G_i − blur(G_i)，或 L_i = G_i − expand(G_{i+1})</span></td></tr>
+<tr><td><strong>LoG</strong></td><td class="zh">高斯的拉普拉斯</td><td><span class="lang-en">Smooth first, then Laplacian. ∇²(G ⊗ f) = (∇²G) ⊗ f</span><span class="sep"> — </span><span class="lang-zh zh">先平滑再做拉普拉斯。∇²(G ⊗ f) = (∇²G) ⊗ f</span></td></tr>
+<tr><td><strong>DoG</strong></td><td class="zh">高斯差</td><td><span class="lang-en">Difference of two Gaussians, used as a cheaper stand-in for LoG. Figure ratios 1.75:1 and 1.6:1</span><span class="sep"> — </span><span class="lang-zh zh">兩個高斯相減，用來便宜地代替 LoG。圖上的比是 1.75:1 和 1.6:1</span></td></tr>
+<tr><td><strong>Harris-Laplacian</strong></td><td class="zh">Harris-拉普拉斯</td><td><span class="lang-en">Pick t_h = argmax |t · ∇² f^t| at a Harris corner, then re-detect Harris at that scale</span><span class="sep"> — </span><span class="lang-zh zh">在 Harris 角點上取 t_h = argmax |t · ∇² f^t|，再在那個尺度重跑 Harris</span></td></tr>
+<tr><td><strong>Characteristic scale</strong></td><td class="zh">特徵尺度</td><td><span class="lang-en">The scale at which the scale-normalized LoG magnitude peaks</span><span class="sep"> — </span><span class="lang-zh zh">尺度正規化後的 LoG 幅度達到高峰的那個尺度</span></td></tr>
+</table></div>
+
+<h2 id="w10">Week 10 · Spectral methods</h2>
+<div class="tw"><table>
+<tr><th>Term</th><th>中文</th><th>Meaning 意思</th></tr>
+<tr><td><strong>Fourier series</strong></td><td class="zh">傅立葉級數</td><td><span class="lang-en">A periodic signal as a sum of harmonic sines and cosines</span><span class="sep"> — </span><span class="lang-zh zh">把週期訊號寫成諧波正弦和餘弦的和</span></td></tr>
+<tr><td><strong>Harmonic</strong></td><td class="zh">諧波</td><td><span class="lang-en">A frequency that is an integer multiple of the fundamental</span><span class="sep"> — </span><span class="lang-zh zh">基本頻率的整數倍</span></td></tr>
+<tr><td><strong>DFT</strong></td><td class="zh">離散傅立葉轉換</td><td><span class="lang-en">Finite sum that replaces the integral. 1D puts 1/N on the forward transform; 2D puts 1/(MN) on the inverse</span><span class="sep"> — </span><span class="lang-zh zh">用有限和代替積分。一維把 1/N 放在正向；二維把 1/(MN) 放在反向</span></td></tr>
+<tr><td><strong>DC component</strong></td><td class="zh">直流分量</td><td><span class="lang-en">F(0,0), the sum of every sample</span><span class="sep"> — </span><span class="lang-zh zh">F(0,0)，所有取樣的和</span></td></tr>
+<tr><td><strong>Centering</strong></td><td class="zh">頻譜置中</td><td><span class="lang-en">Swap the four quadrants so DC moves to the middle for display</span><span class="sep"> — </span><span class="lang-zh zh">對調四個象限，顯示時 DC 才在中間</span></td></tr>
+<tr><td><strong>Conjugate symmetry</strong></td><td class="zh">共軛對稱</td><td><span class="lang-en">Half of a real image’s DFT is redundant: F(u,v) = F*(−u+pM, −v+qN)</span><span class="sep"> — </span><span class="lang-zh zh">實數影像的 DFT 有一半是多餘的：F(u,v) = F*(−u+pM, −v+qN)</span></td></tr>
+<tr><td><strong>Spectrum</strong></td><td class="zh">頻譜</td><td><span class="lang-en">The magnitudes |F|. Display log(1+|F|) because DC dominates</span><span class="sep"> — </span><span class="lang-zh zh">幅度 |F|。DC 太大，所以顯示 log(1+|F|)</span></td></tr>
+<tr><td><strong>Separability</strong></td><td class="zh">可分離性</td><td><span class="lang-en">A 2D DFT is a 1D DFT of the rows followed by a 1D DFT of the columns</span><span class="sep"> — </span><span class="lang-zh zh">二維 DFT 是先對每一列做一維 DFT，再對每一行做一維 DFT</span></td></tr>
+<tr><td><strong>Convolution theorem</strong></td><td class="zh">卷積定理</td><td><span class="lang-en">Spatial convolution becomes an element-wise product of DFTs, after the filter is padded</span><span class="sep"> — </span><span class="lang-zh zh">空間卷積變成 DFT 的逐元素相乘，濾波器要先補成一樣大</span></td></tr>
+<tr><td><strong>Ideal low-pass / high-pass</strong></td><td class="zh">理想低通／高通</td><td><span class="lang-en">Hard circular cutoff D. Low-pass blurs and rings. High-pass keeps edges</span><span class="sep"> — </span><span class="lang-zh zh">以半徑 D 硬切。低通會模糊而且 ringing。高通留下邊緣</span></td></tr>
+<tr><td><strong>Ringing</strong></td><td class="zh">振鈴</td><td><span class="lang-en">Ripples caused by a sharp cutoff in the spectrum, or by a hard-edged circle in the image</span><span class="sep"> — </span><span class="lang-zh zh">頻譜被銳利切斷，或影像裡有硬邊的圓，所造成的波紋</span></td></tr>
+<tr><td><strong>Butterworth filter</strong></td><td class="zh">巴特沃斯濾波器</td><td><span class="lang-en">1 / (1 + (x/D)^{2n}) for low-pass. Order n softens the cutoff and reduces ringing</span><span class="sep"> — </span><span class="lang-zh zh">低通是 1 / (1 + (x/D)^{2n})。階數 n 把截止變緩，減少 ringing</span></td></tr>
+<tr><td><strong>Notch filter</strong></td><td class="zh">陷波濾波器</td><td><span class="lang-en">Zero the rows and columns where periodic noise appears as spikes</span><span class="sep"> — </span><span class="lang-zh zh">把週期雜訊那些尖峰所在的列和行設成 0</span></td></tr>
+<tr><td><strong>Band-reject filter</strong></td><td class="zh">帶拒濾波器</td><td><span class="lang-en">Zero a ring at the noise radius, leave 1 elsewhere</span><span class="sep"> — </span><span class="lang-zh zh">在雜訊那個半徑的環上設 0，其他是 1</span></td></tr>
+<tr><td><strong>Windowing</strong></td><td class="zh">加窗</td><td><span class="lang-en">Multiply the image so it fades at the border before a DFT. Named: elliptical, Gaussian, super-Gaussian, cosine, Bartlett, Hanning, Parzen</span><span class="sep"> — </span><span class="lang-zh zh">DFT 之前先把影像乘一個窗，讓邊界淡掉。點名：elliptical、Gaussian、super-Gaussian、cosine、Bartlett、Hanning、Parzen</span></td></tr>
+</table></div>
+
+<h2 id="w11">Week 11 · Matching</h2>
+<div class="tw"><table>
+<tr><th>Term</th><th>中文</th><th>Meaning 意思</th></tr>
+<tr><td><strong>Template matching</strong></td><td class="zh">模板匹配</td><td><span class="lang-en">Slide a template across the image and score every position</span><span class="sep"> — </span><span class="lang-zh zh">把模板在影像上滑過，為每個位置打分</span></td></tr>
+<tr><td><strong>Area correlation</strong></td><td class="zh">區域相關</td><td><span class="lang-en">r[p,q] = s convolved with t[−x, −y]. Maximizing it minimizes the squared error</span><span class="sep"> — </span><span class="lang-zh zh">r[p,q] 是 s 和 t[−x, −y] 的卷積。把它最大化就等於把平方誤差最小化</span></td></tr>
+<tr><td><strong>Cauchy–Schwarz equality</strong></td><td class="zh">柯西不等式的等號</td><td><span class="lang-en">Holds when the patch is a positive scale of the template</span><span class="sep"> — </span><span class="lang-zh zh">當影像塊是模板的正倍數時成立</span></td></tr>
+<tr><td><strong>Histogram of gradients</strong></td><td class="zh">梯度直方圖</td><td><span class="lang-en">Dalal and Triggs pedestrian descriptor, built from derivative-mask gradients</span><span class="sep"> — </span><span class="lang-zh zh">Dalal 與 Triggs 的行人描述子，由導數遮罩的梯度做出來</span></td></tr>
+<tr><td><strong>Part-based model</strong></td><td class="zh">部件模型</td><td><span class="lang-en">Small templates linked by springs. Score S(x,z) = w · Φ(x,z). Inference uses convolution and max pooling</span><span class="sep"> — </span><span class="lang-zh zh">小模板用彈簧連起來。分數 S(x,z) = w · Φ(x,z)。推論用卷積和 max pooling</span></td></tr>
+<tr><td><strong>SIFT</strong></td><td class="zh">尺度不變特徵轉換</td><td><span class="lang-en">Lowe 1999/2004. 16×16 gradients, 4×4 cells, 8 bins, 128 dimensions</span><span class="sep"> — </span><span class="lang-zh zh">Lowe 1999/2004。16×16 梯度、4×4 小塊、8 個方向、128 維</span></td></tr>
+<tr><td><strong>Dominant orientation</strong></td><td class="zh">主方向</td><td><span class="lang-en">The peak of the orientation histogram. A second strong peak makes a second feature</span><span class="sep"> — </span><span class="lang-zh zh">方向直方圖的峰。第二個夠強的峰會再產生一個特徵</span></td></tr>
+<tr><td><strong>Similarity transform</strong></td><td class="zh">相似變換</td><td><span class="lang-en">Scaled rotation plus translation</span><span class="sep"> — </span><span class="lang-zh zh">縮放後的旋轉，再加上平移</span></td></tr>
+<tr><td><strong>Affine transform</strong></td><td class="zh">仿射變換</td><td><span class="lang-en">6 degrees of freedom. Keeps parallel lines parallel. Planar motion under orthographic projection</span><span class="sep"> — </span><span class="lang-zh zh">6 個自由度。平行線仍然平行。正投影下的平面運動</span></td></tr>
+<tr><td><strong>RANSAC</strong></td><td class="zh">隨機抽樣一致</td><td><span class="lang-en">Fischler and Bolles, 1981. Sample k pairs, fit, count inliers within ε (typically 1–3 px), keep the best of S trials</span><span class="sep"> — </span><span class="lang-zh zh">Fischler 與 Bolles，1981。抽 k 對、擬合、數 ε 以內的 inlier（通常 1–3 像素），S 次裡留最好的</span></td></tr>
+<tr><td><strong>Inlier</strong></td><td class="zh">內點</td><td><span class="lang-en">A correspondence that lands within ε of its match after the mapping</span><span class="sep"> — </span><span class="lang-zh zh">套上映射之後，距離配對點不到 ε 的對應</span></td></tr>
+<tr><td><strong>Image warping</strong></td><td class="zh">影像扭曲</td><td><span class="lang-en">Apply the affine map and interpolate at the new coordinates</span><span class="sep"> — </span><span class="lang-zh zh">套上仿射映射，在新座標插值</span></td></tr>
+</table></div>
+
+<h2 id="comp">Compression · lecture 11 part 2</h2>
+<div class="tw"><table>
+<tr><th>Term</th><th>中文</th><th>Meaning 意思</th></tr>
+<tr><td><strong>Compression ratio C</strong></td><td class="zh">壓縮比</td><td><span class="lang-en">b / b′, original bits over compressed bits</span><span class="sep"> — </span><span class="lang-zh zh">b / b′，原始位元數除以壓縮後位元數</span></td></tr>
+<tr><td><strong>Relative redundancy R</strong></td><td class="zh">相對冗餘</td><td><span class="lang-en">1 − 1/C</span><span class="sep"> — </span><span class="lang-zh zh">1 − 1/C</span></td></tr>
+<tr><td><strong>Coding redundancy</strong></td><td class="zh">編碼冗餘</td><td><span class="lang-en">Fixed-length codes waste bits on rare symbols</span><span class="sep"> — </span><span class="lang-zh zh">固定長度的碼把位元浪費在很少出現的符號上</span></td></tr>
+<tr><td><strong>Spatial / temporal redundancy</strong></td><td class="zh">空間／時間冗餘</td><td><span class="lang-en">Neighbors in space or time have similar intensity</span><span class="sep"> — </span><span class="lang-zh zh">空間或時間上的鄰居亮度接近</span></td></tr>
+<tr><td><strong>Irrelevant information</strong></td><td class="zh">無關資訊</td><td><span class="lang-en">Detail a viewer will not use. Quantization throws it away and cannot be undone</span><span class="sep"> — </span><span class="lang-zh zh">觀者用不到的細節。量化把它丟掉，而且不能還原</span></td></tr>
+<tr><td><strong>Entropy H</strong></td><td class="zh">熵</td><td><span class="lang-en">Average information −Σ p log2 p. Shannon: no lossless code beats H</span><span class="sep"> — </span><span class="lang-zh zh">平均資訊量 −Σ p log2 p。Shannon：無損編碼不能低於 H</span></td></tr>
+<tr><td><strong>Huffman coding</strong></td><td class="zh">霍夫曼編碼</td><td><span class="lang-en">Optimal block code from merging the least likely symbols. Instantaneous and uniquely decodable</span><span class="sep"> — </span><span class="lang-zh zh">把最不可能的符號併起來得到的最佳區塊碼。即時而且可以唯一解碼</span></td></tr>
+<tr><td><strong>Run-length encoding</strong></td><td class="zh">行程編碼</td><td><span class="lang-en">Store a value and how many times it repeats. Strong on binary images, can grow on natural images</span><span class="sep"> — </span><span class="lang-zh zh">存一個值和它連續出現的次數。二值圖很有效，自然影像可能反而變大</span></td></tr>
+<tr><td><strong>Contrast sensitivity function</strong></td><td class="zh">對比敏感函數</td><td><span class="lang-en">Band-pass in space. At high temporal frequency it acts as a low-pass. Chrominance sensitivity is lower than luminance</span><span class="sep"> — </span><span class="lang-zh zh">空間上是帶通。時間頻率高時變成低通。對色度的敏感度低於亮度</span></td></tr>
+<tr><td><strong>Chroma subsampling</strong></td><td class="zh">色度次取樣</td><td><span class="lang-en">Keep Y, take U and V at 1/4 the rate in each direction. The 4×4 block on the slide saves 62.5%</span><span class="sep"> — </span><span class="lang-zh zh">保留 Y，U 和 V 在每個方向以 1/4 取樣。投影片的 4×4 區塊省下 62.5%</span></td></tr>
+<tr><td><strong>Motion compensation</strong></td><td class="zh">運動補償</td><td><span class="lang-en">Encode the change from a reference frame. Global for a static scene, local (blocks) when objects move</span><span class="sep"> — </span><span class="lang-zh zh">編碼和參考幀的差。場景不動用全域，物體在動就用局部區塊</span></td></tr>
+<tr><td><strong>Objective vs subjective fidelity</strong></td><td class="zh">客觀／主觀保真度</td><td><span class="lang-en">rms or SNR versus the 1-to-6 viewer scale. They can disagree</span><span class="sep"> — </span><span class="lang-zh zh">rms 或 SNR，對上 1 到 6 的觀看分數。兩者可能不一致</span></td></tr>
+</table></div>
+
+<h2 id="w12">Week 12 · Color</h2>
+<div class="tw"><table>
+<tr><th>Term</th><th>中文</th><th>Meaning 意思</th></tr>
+<tr><td><strong>Hue / saturation / lightness</strong></td><td class="zh">色相／飽和度／明度</td><td><span class="lang-en">Dominant wavelength, purity (distance from gray), and intensity</span><span class="sep"> — </span><span class="lang-zh zh">主波長、純度（離灰色多遠）、以及強度</span></td></tr>
+<tr><td><strong>Cone / rod</strong></td><td class="zh">錐細胞／桿細胞</td><td><span class="lang-en">Cones see color (L 610, M 560, S 430 nm). Rods see dim light and little color. About 6–7 million cones</span><span class="sep"> — </span><span class="lang-zh zh">錐細胞看顏色（L 610、M 560、S 430 nm）。桿細胞看暗處、幾乎不看顏色。錐細胞約 6–7 百萬</span></td></tr>
+<tr><td><strong>Tristimulus</strong></td><td class="zh">三刺激值</td><td><span class="lang-en">Amounts of three primaries that match a test color</span><span class="sep"> — </span><span class="lang-zh zh">為了匹配一個測試色所需要的三個原色的量</span></td></tr>
+<tr><td><strong>Luminance</strong></td><td class="zh">輝度</td><td><span class="lang-en">Physical light leaving a surface, in cd/m² (nits). In CIE XYZ this is Y</span><span class="sep"> — </span><span class="lang-zh zh">表面射出的物理光，單位 cd/m²（nit）。在 CIE XYZ 裡這是 Y</span></td></tr>
+<tr><td><strong>Brightness</strong></td><td class="zh">明度</td><td><span class="lang-en">Subjective impression of intensity. Not the same number as luminance</span><span class="sep"> — </span><span class="lang-zh zh">人覺得有多亮。和輝度不是同一個數</span></td></tr>
+<tr><td><strong>Chromaticity</strong></td><td class="zh">色度</td><td><span class="lang-en">Color without brightness. x = X/(X+Y+Z), y = Y/(X+Y+Z). White and gray match</span><span class="sep"> — </span><span class="lang-zh zh">拿掉亮度之後的顏色。x = X/(X+Y+Z)，y = Y/(X+Y+Z)。白色和灰色相同</span></td></tr>
+<tr><td><strong>Metamerism</strong></td><td class="zh">同色異譜</td><td><span class="lang-en">Different spectra, same tristimulus values, same perceived color</span><span class="sep"> — </span><span class="lang-zh zh">光譜不同、三刺激值相同、看起來是同一個顏色</span></td></tr>
+<tr><td><strong>Gamut</strong></td><td class="zh">色域</td><td><span class="lang-en">The colors a device can make. A monitor is a triangle of three primaries</span><span class="sep"> — </span><span class="lang-zh zh">一個裝置做得出的顏色。螢幕是三個原色圍成的三角形</span></td></tr>
+<tr><td><strong>RGB</strong></td><td class="zh">紅綠藍</td><td><span class="lang-en">Additive space for monitors and cameras. (0,0,0) black, (1,1,1) white</span><span class="sep"> — </span><span class="lang-zh zh">螢幕和相機用的加色空間。(0,0,0) 黑，(1,1,1) 白</span></td></tr>
+<tr><td><strong>CMY / CMYK</strong></td><td class="zh">青洋紅黃／加黑</td><td><span class="lang-en">Subtractive printing. [C,M,Y] = 1 − [R,G,B]. K is extra black</span><span class="sep"> — </span><span class="lang-zh zh">印刷用的減色。[C,M,Y] = 1 − [R,G,B]。K 是額外的黑</span></td></tr>
+<tr><td><strong>HSI</strong></td><td class="zh">色相飽和強度</td><td><span class="lang-en">Splits color from gray level. I = (R+G+B)/3, S = 1 − 3 min/(R+G+B)</span><span class="sep"> — </span><span class="lang-zh zh">把顏色和灰階拆開。I = (R+G+B)/3，S = 1 − 3 min/(R+G+B)</span></td></tr>
+<tr><td><strong>CIELAB</strong></td><td class="zh">CIE 1976 L*a*b*</td><td><span class="lang-en">The perceptually uniform space drawn against CIE 1931</span><span class="sep"> — </span><span class="lang-zh zh">投影片拿來和 CIE 1931 對照的感知均勻空間</span></td></tr>
+<tr><td><strong>Colorization</strong></td><td class="zh">上色</td><td><span class="lang-en">Predict ab from grayscale L, then concatenate. Inherently ambiguous</span><span class="sep"> — </span><span class="lang-zh zh">由灰階 L 預測 ab，再接起來。先天就有不止一個答案</span></td></tr>
+<tr><td><strong>Intrinsic image</strong></td><td class="zh">本質影像</td><td><span class="lang-en">Reflectance (albedo) plus shading. Also depth and surface normal on the later slides</span><span class="sep"> — </span><span class="lang-zh zh">反射率（反照率）加上陰影。後面的投影片還有深度和表面法線</span></td></tr>
+<tr><td><strong>Albedo</strong></td><td class="zh">反照率</td><td><span class="lang-en">Material color that does not change with the light</span><span class="sep"> — </span><span class="lang-zh zh">不隨照明改變的材料顏色</span></td></tr>
+</table></div>
+
+<h2 id="w13">Week 13 · Restoration, including the network pages in that lecture</h2>
+<div class="tw"><table>
+<tr><th>Term</th><th>中文</th><th>Meaning 意思</th></tr>
+<tr><td><strong>Degradation model</strong></td><td class="zh">退化模型</td><td><span class="lang-en">g = h ⊗ f + η, and G = H F + N</span><span class="sep"> — </span><span class="lang-zh zh">g = h ⊗ f + η，以及 G = H F + N</span></td></tr>
+<tr><td><strong>Salt-and-pepper noise</strong></td><td class="zh">椒鹽雜訊</td><td><span class="lang-en">Impulse noise. Salt is bright, pepper is dark. The figure uses Pa = Pb = 0.1</span><span class="sep"> — </span><span class="lang-zh zh">脈衝雜訊。鹽是亮點，胡椒是暗點。圖用 Pa = Pb = 0.1</span></td></tr>
+<tr><td><strong>Arithmetic mean</strong></td><td class="zh">算術平均</td><td><span class="lang-en">Linear average of the window. For continuous noise</span><span class="sep"> — </span><span class="lang-zh zh">窗子的線性平均。用於連續雜訊</span></td></tr>
+<tr><td><strong>Geometric mean</strong></td><td class="zh">幾何平均</td><td><span class="lang-en">Product to the power 1/mn. Removes salt, fails on pepper</span><span class="sep"> — </span><span class="lang-zh zh">乘積的 1/mn 次方。去鹽，對胡椒失敗</span></td></tr>
+<tr><td><strong>Harmonic mean</strong></td><td class="zh">調和平均</td><td><span class="lang-en">mn / Σ(1/g). Removes salt, fails on pepper</span><span class="sep"> — </span><span class="lang-zh zh">mn / Σ(1/g)。去鹽，對胡椒失敗</span></td></tr>
+<tr><td><strong>Contraharmonic mean</strong></td><td class="zh">反調和平均</td><td><span class="lang-en">Σ g^{Q+1} / Σ g^Q. Positive Q removes pepper, negative Q removes salt. Q = 0 and Q = −1 are the special cases</span><span class="sep"> — </span><span class="lang-zh zh">Σ g^{Q+1} / Σ g^Q。Q 為正去胡椒，Q 為負去鹽。Q = 0 和 Q = −1 是 special cases</span></td></tr>
+<tr><td><strong>Median filter</strong></td><td class="zh">中位數濾波</td><td><span class="lang-en">Order statistic for impulses. Repeating it cleans more and blurs more</span><span class="sep"> — </span><span class="lang-zh zh">對付脈衝的次序統計。多做幾次更乾淨，也更糊</span></td></tr>
+<tr><td><strong>Max / min filter</strong></td><td class="zh">最大／最小濾波</td><td><span class="lang-en">Max on pepper, min on salt</span><span class="sep"> — </span><span class="lang-zh zh">最大值對胡椒，最小值對鹽</span></td></tr>
+<tr><td><strong>Midpoint filter</strong></td><td class="zh">中點濾波</td><td><span class="lang-en">(max + min) / 2. Gaussian or uniform noise, not impulses</span><span class="sep"> — </span><span class="lang-zh zh">(max + min) / 2。高斯或均勻雜訊，不是脈衝</span></td></tr>
+<tr><td><strong>Alpha-trimmed mean</strong></td><td class="zh">截尾平均</td><td><span class="lang-en">Drop d/2 lows and d/2 highs, average the rest. Salt-and-pepper plus Gaussian</span><span class="sep"> — </span><span class="lang-zh zh">丟掉 d/2 個最低和 d/2 個最高，再平均。椒鹽加上高斯</span></td></tr>
+<tr><td><strong>Moiré</strong></td><td class="zh">摩爾紋</td><td><span class="lang-en">Periodic pattern from sampling a print. Removed with a Butterworth notch-reject filter</span><span class="sep"> — </span><span class="lang-zh zh">對印刷品取樣產生的週期花紋。用 Butterworth notch-reject 拿掉</span></td></tr>
+<tr><td><strong>Motion blur model</strong></td><td class="zh">運動模糊模型</td><td><span class="lang-en">Constant velocity x0 = at/T, y0 = bt/T. Example a = b = 0.1, T = 1</span><span class="sep"> — </span><span class="lang-zh zh">等速 x0 = at/T、y0 = bt/T。例子 a = b = 0.1、T = 1</span></td></tr>
+<tr><td><strong>Super-resolution</strong></td><td class="zh">超解析度</td><td><span class="lang-en">Recover a larger image. The slide compares bicubic and SRGAN</span><span class="sep"> — </span><span class="lang-zh zh">把影像變大並補細節。投影片比較 bicubic 和 SRGAN</span></td></tr>
+<tr><td><strong>ReLU</strong></td><td class="zh">線性整流</td><td><span class="lang-en">max(0, F), the element-wise nonlinearity on the CNN slide</span><span class="sep"> — </span><span class="lang-zh zh">max(0, F)，CNN 那頁的逐元素非線性</span></td></tr>
+<tr><td><strong>Max pooling</strong></td><td class="zh">最大池化</td><td><span class="lang-en">Keep the largest response in a window, so a small shift still fires</span><span class="sep"> — </span><span class="lang-zh zh">留下窗子裡最大的反應，小平移仍然會觸發</span></td></tr>
+<tr><td><strong>Fully convolutional network</strong></td><td class="zh">全卷積網路</td><td><span class="lang-en">Shelhamer, Long, Darrell, CVPR 2015. Convolution replaces the fully connected layers</span><span class="sep"> — </span><span class="lang-zh zh">Shelhamer、Long、Darrell，CVPR 2015。用卷積換掉全連接層</span></td></tr>
+<tr><td><strong>U-Net</strong></td><td class="zh">U-Net</td><td><span class="lang-en">Encoder–decoder whose early and late maps have the same shape and are concatenated</span><span class="sep"> — </span><span class="lang-zh zh">編碼–解碼，前後特徵圖形狀相同並沿通道接起來</span></td></tr>
+</table></div>
+
+<h2 id="w14">Week 14 · Deep learning for digital image processing</h2>
+<div class="gap"><span class="lang-en">No terms are listed, because the week-14 slides were not available. Do not treat a generic deep-learning glossary as if it came from this lecture.</span><span class="sep"> — </span><span class="lang-zh zh">沒有列詞，因為第 14 週投影片不在。不要把一份通用的深度學習詞表當成這一講的內容。</span></div>
+
+<p class="foot">詞義依 Lecture 7 至 Lecture 13 的投影片，不是通用教科書改寫。期中 Ch1–6 的詞在 <a href="glossary.html">英中對照</a>。<br><a href="index.html">回到這一科</a></p>
+<script src="final.js"></script>
+</body>
+</html>
