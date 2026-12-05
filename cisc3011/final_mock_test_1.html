@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CISC3011 — 期末模擬測驗（一）</title>
+<link rel="stylesheet" href="final.css">
+</head>
+<body class="mode-both">
+<h1>CISC3011 — 期末模擬測驗（一）</h1>
+<div class="subtitle"><span class="lang-en">20 single-best-answer questions across weeks 7–13</span><span class="lang-zh zh"><br>20 題單選，覆蓋第 7–13 週</span></div>
+<p class="hint"><a href="index.html">← 這一科</a> · <a href="dip_final_hour.html">1 小時考試速記</a> · <a href="dip_final_notes.html">筆記</a> · <a href="final_mock_test_2.html">模擬（二）</a></p>
+<div class="toggle-bar">
+  <span class="toggle-label">Display 顯示：</span>
+  <button id="btn-both" class="active" type="button" onclick="setMode('both')">中英對照 Both</button>
+  <button id="btn-en" type="button" onclick="setMode('en')">English Only</button>
+  <button id="btn-zh" type="button" onclick="setMode('zh')">中文 Only</button>
+</div>
+<div class="note-box">
+  <span class="lang-en">Click one choice. The explanation opens immediately and the score stays at the bottom. The printed final cover still says a question may have more than one correct answer and that every correct choice must be selected. This practice uses one best answer so each explanation can name the slide fact. Week 14 is not quizzed: those slides were not available. Nothing here is the real paper.</span>
+  <span class="sep"> </span>
+  <span class="lang-zh zh">點一個選項。解析會立刻打開，分數停在下面。期末封面仍寫一題可能有多個正確答案，而且必須全選。這份練習用一個最佳答案，好讓解析對上投影片。第 14 週不出題：那些投影片沒有。這不是真題。</span>
+</div>
+
+<div class="q" data-ans="1">
+  <div class="qstem"><span class="tag">W7</span>1. <span class="lang-en">Which representation can describe a vertical line?</span><span class="sep"> — </span><span class="lang-zh zh">哪一種寫法表示得了垂直線？</span></div>
+  <div class="opt">A. <span class="lang-en">y = kx + d, including k = ∞ as an ordinary number</span><span class="sep"> — </span><span class="lang-zh zh">y = kx + d，把 k = ∞ 當成普通數字</span></div>
+  <div class="opt">B. <span class="lang-en">x cos θ + y sin θ = ρ</span><span class="sep"> — </span><span class="lang-zh zh">x cos θ + y sin θ = ρ</span></div>
+  <div class="opt">C. <span class="lang-en">d = −xk + y, read as a vertical line in the image</span><span class="sep"> — </span><span class="lang-zh zh">d = −xk + y，把它讀成影像裡的垂直線</span></div>
+  <div class="opt">D. <span class="lang-en">Only the circle Hough transform</span><span class="sep"> — </span><span class="lang-zh zh">只有圓的霍夫轉換</span></div>
+  <div class="exp"><span class="lang-en"><strong>B.</strong> The lecture says y = kx + d cannot express a vertical line because k is infinite, and switches to ρ, θ. If ρ may be negative, θ stays in (−90°, 90°). Option C is the parameter-space line of a point, not a vertical image line.</span><span class="sep"> </span><span class="lang-zh zh"><strong>B。</strong>講義說 y = kx + d 表示不了垂直線，因為 k 是無限大，所以改用 ρ、θ。若 ρ 可為負，θ 留在 (−90°, 90°)。C 是一個點在參數空間的線，不是影像裡的垂直線。</span></div>
+</div>
+
+<div class="q" data-ans="1">
+  <div class="qstem"><span class="tag">W7</span>2. <span class="lang-en">If N lines meet at (k′, d′) in parameter space, what is true in the image?</span><span class="sep"> — </span><span class="lang-zh zh">若參數空間有 N 條線交在 (k′, d′)，影像裡什麼成立？</span></div>
+  <div class="opt">A. <span class="lang-en">N image lines meet at one pixel</span><span class="sep"> — </span><span class="lang-zh zh">N 條影像線交在一個像素</span></div>
+  <div class="opt">B. <span class="lang-en">N image points lie on y = k′x + d′</span><span class="sep"> — </span><span class="lang-zh zh">有 N 個影像點落在 y = k′x + d′</span></div>
+  <div class="opt">C. <span class="lang-en">The accumulator at that cell is zero</span><span class="sep"> — </span><span class="lang-zh zh">那一格的累加器是 0</span></div>
+  <div class="opt">D. <span class="lang-en">The image line must be vertical</span><span class="sep"> — </span><span class="lang-zh zh">那條影像線一定是垂直的</span></div>
+  <div class="exp"><span class="lang-en"><strong>B.</strong> The duality table: an image point becomes a parameter line, and a meeting point in parameter space is one image line. The accumulator is high there, not zero.</span><span class="sep"> </span><span class="lang-zh zh"><strong>B。</strong>對偶表：影像點變成參數線，參數空間的交點是一條影像線。那一格的累加器是高的，不是 0。</span></div>
+</div>
+
+<div class="q" data-ans="1">
+  <div class="qstem"><span class="tag">W7</span>3. <span class="lang-en">In the five-point example, (k, d) = (1, −1) means</span><span class="sep"> — </span><span class="lang-zh zh">五點例題裡，(k, d) = (1, −1) 是</span></div>
+  <div class="opt">A. <span class="lang-en">y = 1, met by 3 parameter lines</span><span class="sep"> — </span><span class="lang-zh zh">y = 1，有 3 條參數線經過</span></div>
+  <div class="opt">B. <span class="lang-en">y = x − 1, met by 3 parameter lines</span><span class="sep"> — </span><span class="lang-zh zh">y = x − 1，有 3 條參數線經過</span></div>
+  <div class="opt">C. <span class="lang-en">y = x + 1, met by all 5 points</span><span class="sep"> — </span><span class="lang-zh zh">y = x + 1，五個點都在上面</span></div>
+  <div class="opt">D. <span class="lang-en">y = 1, met by 2 parameter lines</span><span class="sep"> — </span><span class="lang-zh zh">y = 1，有 2 條參數線經過</span></div>
+  <div class="exp"><span class="lang-en"><strong>B.</strong> The slide converts (0, 1) → y = 1 and (1, −1) → y = x − 1. Each of those two parameter points is the intersection of 3 lines. Points were (1,0), (1,1), (2,1), (4,1), (3,2).</span><span class="sep"> </span><span class="lang-zh zh"><strong>B。</strong>投影片把 (0, 1) 轉成 y = 1，把 (1, −1) 轉成 y = x − 1。這兩個參數點各是 3 條線的交點。五個點是 (1,0)、(1,1)、(2,1)、(4,1)、(3,2)。</span></div>
+</div>
+
+<div class="q" data-ans="2">
+  <div class="qstem"><span class="tag">W7</span>4. <span class="lang-en">Both eigenvalues of M are large and similar. The patch is a</span><span class="sep"> — </span><span class="lang-zh zh">M 的兩個特徵值都大而且接近。這塊是</span></div>
+  <div class="opt">A. <span class="lang-en">flat region</span><span class="sep"> — </span><span class="lang-zh zh">平坦區</span></div>
+  <div class="opt">B. <span class="lang-en">edge</span><span class="sep"> — </span><span class="lang-zh zh">邊緣</span></div>
+  <div class="opt">C. <span class="lang-en">corner</span><span class="sep"> — </span><span class="lang-zh zh">角點</span></div>
+  <div class="opt">D. <span class="lang-en">vertical line in Hough space</span><span class="sep"> — </span><span class="lang-zh zh">霍夫空間裡的垂直線</span></div>
+  <div class="exp"><span class="lang-en"><strong>C.</strong> Flat: both small (ideally M = 0). Edge: one much larger than the other, so E changes across the edge and not along it. Corner: both large and λ1 ~ λ2, so E rises in every direction.</span><span class="sep"> </span><span class="lang-zh zh"><strong>C。</strong>平坦：兩個都小（理想情況 M = 0）。邊緣：一個遠大於另一個，E 跨過邊緣會變、沿著邊緣不變。角點：兩個都大而且 λ1 ~ λ2，E 往每個方向都升。</span></div>
+</div>
+
+<div class="q" data-ans="1">
+  <div class="qstem"><span class="tag">W7</span>5. <span class="lang-en">In Q = det(M) − α (trace M)², raising α</span><span class="sep"> — </span><span class="lang-zh zh">在 Q = det(M) − α (trace M)² 裡，把 α 加大會</span></div>
+  <div class="opt">A. <span class="lang-en">makes the detector more sensitive</span><span class="sep"> — </span><span class="lang-zh zh">讓偵測器更敏感</span></div>
+  <div class="opt">B. <span class="lang-en">makes the detector less sensitive</span><span class="sep"> — </span><span class="lang-zh zh">讓偵測器更不敏感</span></div>
+  <div class="opt">C. <span class="lang-en">is required to be 1.5</span><span class="sep"> — </span><span class="lang-zh zh">必須設成 1.5</span></div>
+  <div class="opt">D. <span class="lang-en">removes the need to look at eigenvalues</span><span class="sep"> — </span><span class="lang-zh zh">就不必再看特徵值</span></div>
+  <div class="exp"><span class="lang-en"><strong>B.</strong> The slide assigns α a fixed value in 0.04–0.06, and says the maximum quoted is 0.25. Larger α makes the detector function less sensitive. The example plot treats R &gt; 10000 as corners and R &lt; −10000 as edges.</span><span class="sep"> </span><span class="lang-zh zh"><strong>B。</strong>投影片把 α 固定在 0.04–0.06，並說提到的最大值是 0.25。α 愈大，偵測函數愈不敏感。例圖把 R &gt; 10000 當角點、R &lt; −10000 當邊緣。</span></div>
+</div>
+
+<div class="q" data-ans="1">
+  <div class="qstem"><span class="tag">W8</span>6. <span class="lang-en">The Gaussian-pyramid algorithm on the scale-space slides is</span><span class="sep"> — </span><span class="lang-zh zh">尺度空間投影片上的高斯金字塔演算法是</span></div>
+  <div class="opt">A. <span class="lang-en">sharpen, then upsample</span><span class="sep"> — </span><span class="lang-zh zh">先銳化再放大</span></div>
+  <div class="opt">B. <span class="lang-en">filter with G(σ = 1), resample every other pixel, repeat</span><span class="sep"> — </span><span class="lang-zh zh">用 G(σ = 1) 濾波，隔一個像素取一次，再重複</span></div>
+  <div class="opt">C. <span class="lang-en">subtract two Laplacian images and call that the Gaussian level</span><span class="sep"> — </span><span class="lang-zh zh">把兩張拉普拉斯圖相減，稱它為高斯層</span></div>
+  <div class="opt">D. <span class="lang-en">a DFT followed by an ideal high-pass</span><span class="sep"> — </span><span class="lang-zh zh">先 DFT 再做理想高通</span></div>
+  <div class="exp"><span class="lang-en"><strong>B.</strong> Level 0 is the original; later levels are 1/2, 1/4, 1/8, and they keep lower frequencies. The Laplacian level is the difference, G_i − blur(G_i) or G_i − expand(G_{i+1}), not the Gaussian level itself. This is part 1 only.</span><span class="sep"> </span><span class="lang-zh zh"><strong>B。</strong>第 0 層是原圖；後面是 1/2、1/4、1/8，保留更低的頻率。拉普拉斯層才是那個差，G_i − blur(G_i) 或 G_i − expand(G_{i+1})，不是高斯層本身。這只有 part 1。</span></div>
+</div>
+
+<div class="q" data-ans="1">
+  <div class="qstem"><span class="tag">W8</span>7. <span class="lang-en">Harris-Laplacian chooses the characteristic scale by</span><span class="sep"> — </span><span class="lang-zh zh">Harris-Laplacian 用什麼選特徵尺度？</span></div>
+  <div class="opt">A. <span class="lang-en">always taking the smallest Gaussian σ</span><span class="sep"> — </span><span class="lang-zh zh">永遠取最小的高斯 σ</span></div>
+  <div class="opt">B. <span class="lang-en">t_h = argmax |t · ∇² f^t(x_h, y_h)|</span><span class="sep"> — </span><span class="lang-zh zh">t_h = argmax |t · ∇² f^t(x_h, y_h)|</span></div>
+  <div class="opt">C. <span class="lang-en">setting t_h equal to the Harris α</span><span class="sep"> — </span><span class="lang-zh zh">把 t_h 設成 Harris 的 α</span></div>
+  <div class="opt">D. <span class="lang-en">the width of the image in pixels</span><span class="sep"> — </span><span class="lang-zh zh">影像的寬度像素數</span></div>
+  <div class="exp"><span class="lang-en"><strong>B.</strong> Detect Harris at an initial scale, maximize that scale-normalized LoG magnitude, run Harris again in a neighborhood at t_h, and repeat until it settles. The examples mark the 150 and the 200 strongest peaks.</span><span class="sep"> </span><span class="lang-zh zh"><strong>B。</strong>先在一個初始尺度找 Harris，把那個尺度正規化的 LoG 幅度最大化，再在 t_h 的鄰域重跑 Harris，重複到收斂。例圖標了最強的 150 個和 200 個峰。</span></div>
+</div>
+
+<div class="q" data-ans="1">
+  <div class="qstem"><span class="tag">W10</span>8. <span class="lang-en">In this lecture’s 1D DFT pair, the factor 1/N is</span><span class="sep"> — </span><span class="lang-zh zh">在這一講的一維 DFT，係數 1/N</span></div>
+  <div class="opt">A. <span class="lang-en">on the inverse only</span><span class="sep"> — </span><span class="lang-zh zh">只在反向</span></div>
+  <div class="opt">B. <span class="lang-en">on the forward transform; the inverse has no 1/N and a positive exponent</span><span class="sep"> — </span><span class="lang-zh zh">在正向；反向沒有 1/N，而且指數是正的</span></div>
+  <div class="opt">C. <span class="lang-en">on both the forward and the inverse</span><span class="sep"> — </span><span class="lang-zh zh">正向和反向都有</span></div>
+  <div class="opt">D. <span class="lang-en">absent from both, as in the 2D formulas</span><span class="sep"> — </span><span class="lang-zh zh">兩邊都沒有，和二維公式一樣</span></div>
+  <div class="exp"><span class="lang-en"><strong>B.</strong> The inverse-DFT slide says so in words: no scaling factor 1/N, and the sign inside the bracket becomes positive. The 2D formulas are different: 1/(MN) sits on the inverse, and the forward exponent is still negative. Do not mix the two.</span><span class="sep"> </span><span class="lang-zh zh"><strong>B。</strong>反向 DFT 那頁用文字寫了：沒有 1/N，括號裡的符號改成正。二維公式不一樣：1/(MN) 在反向，正向的指數仍然是負的。不要混在一起。</span></div>
+</div>
+
+<div class="q" data-ans="1">
+  <div class="qstem"><span class="tag">W10</span>9. <span class="lang-en">An ideal low-pass filter with a hard cutoff D</span><span class="sep"> — </span><span class="lang-zh zh">截止很硬的理想低通</span></div>
+  <div class="opt">A. <span class="lang-en">sharpens the image and cannot ring</span><span class="sep"> — </span><span class="lang-zh zh">會銳化影像，而且不會 ringing</span></div>
+  <div class="opt">B. <span class="lang-en">blurs the image, and the sharp cutoff causes ringing</span><span class="sep"> — </span><span class="lang-zh zh">會模糊影像，而且銳利的截止造成 ringing</span></div>
+  <div class="opt">C. <span class="lang-en">is the same filter as a Butterworth of order 2</span><span class="sep"> — </span><span class="lang-zh zh">和 2 階 Butterworth 是同一個濾波器</span></div>
+  <div class="opt">D. <span class="lang-en">removes only the DC term</span><span class="sep"> — </span><span class="lang-zh zh">只去掉 DC</span></div>
+  <div class="exp"><span class="lang-en"><strong>B.</strong> Low-pass keeps frequencies closer to the center than D. The figure uses D = 5, 15 and 30 and notes that a sharp cutoff rings. Butterworth, 1/(1+(x/D)^{2n}) with n = 2 or 4, is the gentler cutoff that avoids that.</span><span class="sep"> </span><span class="lang-zh zh"><strong>B。</strong>低通保留離中心比 D 近的頻率。圖用了 D = 5、15、30，並註明銳利截止會 ringing。Butterworth，1/(1+(x/D)^{2n})，n = 2 或 4，是比較緩、用來避開 ringing 的截止。</span></div>
+</div>
+
+<div class="q" data-ans="1">
+  <div class="qstem"><span class="tag">W10</span>10. <span class="lang-en">Stretching an image in space</span><span class="sep"> — </span><span class="lang-zh zh">在空間把影像拉長</span></div>
+  <div class="opt">A. <span class="lang-en">stretches the spectrum by the same factor</span><span class="sep"> — </span><span class="lang-zh zh">頻譜也以同樣的倍率拉長</span></div>
+  <div class="opt">B. <span class="lang-en">contracts the spectrum</span><span class="sep"> — </span><span class="lang-zh zh">頻譜會縮小</span></div>
+  <div class="opt">C. <span class="lang-en">rotates the spectrum by 90°</span><span class="sep"> — </span><span class="lang-zh zh">把頻譜轉 90°</span></div>
+  <div class="opt">D. <span class="lang-en">destroys conjugate symmetry</span><span class="sep"> — </span><span class="lang-zh zh">會破壞共軛對稱</span></div>
+  <div class="exp"><span class="lang-en"><strong>B.</strong> The scaling slide: stretch the image and the spectrum contracts, and the other way around. Rotation is the other fact: the spectrum rotates by the same angle as the image. Conjugate symmetry is a separate property of the DFT of a real image.</span><span class="sep"> </span><span class="lang-zh zh"><strong>B。</strong>縮放那頁：拉長影像，頻譜縮小，反過來也是。旋轉是另一件事：頻譜轉的角度和影像一樣。共軛對稱是實數影像 DFT 的另一個性質。</span></div>
+</div>
+
+<div class="q" data-ans="1">
+  <div class="qstem"><span class="tag">W11</span>11. <span class="lang-en">Area correlation r[p, q] is</span><span class="sep"> — </span><span class="lang-zh zh">區域相關 r[p, q] 是</span></div>
+  <div class="opt">A. <span class="lang-en">convolution of the image with the template unflipped, t[x, y]</span><span class="sep"> — </span><span class="lang-zh zh">影像和沒有翻轉的模板 t[x, y] 的卷積</span></div>
+  <div class="opt">B. <span class="lang-en">convolution of s[x, y] with the impulse response t[−x, −y]</span><span class="sep"> — </span><span class="lang-zh zh">s[x, y] 和脈衝響應 t[−x, −y] 的卷積</span></div>
+  <div class="opt">C. <span class="lang-en">the Harris response Q</span><span class="sep"> — </span><span class="lang-zh zh">Harris 反應 Q</span></div>
+  <div class="opt">D. <span class="lang-en">the entropy H of the template</span><span class="sep"> — </span><span class="lang-zh zh">模板的熵 H</span></div>
+  <div class="exp"><span class="lang-en"><strong>B.</strong> Minimizing the summed squared error is the same search as maximizing r. The lecture also says to remove the mean first, or the score is biased toward bright regions. Equality in Cauchy–Schwarz holds when the patch is a positive multiple of the template.</span><span class="sep"> </span><span class="lang-zh zh"><strong>B。</strong>把平方誤差的和最小化，和把 r 最大化是同一次搜尋。講義還說要先扣掉平均，否則分數會偏向亮的區域。柯西不等式的等號在影像塊是模板的正倍數時成立。</span></div>
+</div>
+
+<div class="q" data-ans="3">
+  <div class="qstem"><span class="tag">W11</span>12. <span class="lang-en">The SIFT vector on the slides has length</span><span class="sep"> — </span><span class="lang-zh zh">投影片上的 SIFT 向量長度是</span></div>
+  <div class="opt">A. 8</div>
+  <div class="opt">B. 16</div>
+  <div class="opt">C. 64</div>
+  <div class="opt">D. 128</div>
+  <div class="exp"><span class="lang-en"><strong>D.</strong> Lowe 1999/2004. Gradients are sampled on a 16×16 grid. Each of 4×4 subregions has an 8-bin orientation histogram. 4×4×8 = 128. Samples are weighted by gradient magnitude and a window. Scale comes from the detector; rotation from the dominant orientation peak.</span><span class="sep"> </span><span class="lang-zh zh"><strong>D。</strong>Lowe 1999/2004。梯度取在 16×16 的格子上。4×4 個小塊各有一個 8 方向的直方圖。4×4×8 = 128。樣本用梯度幅度和一個窗加權。尺度來自偵測器；旋轉來自主方向的峰。</span></div>
+</div>
+
+<div class="q" data-ans="1">
+  <div class="qstem"><span class="tag">L11.2</span>13. <span class="lang-en">Variable-length codes give Lavg = 1.81 bits against a fixed length of 8. Then</span><span class="sep"> — </span><span class="lang-zh zh">可變長度碼的 Lavg = 1.81 bit，固定長度是 8。於是</span></div>
+  <div class="opt">A. <span class="lang-en">C = 1.81 and R = 8</span><span class="sep"> — </span><span class="lang-zh zh">C = 1.81 且 R = 8</span></div>
+  <div class="opt">B. <span class="lang-en">C ≈ 4.42 and R ≈ 0.77</span><span class="sep"> — </span><span class="lang-zh zh">C ≈ 4.42 且 R ≈ 0.77</span></div>
+  <div class="opt">C. <span class="lang-en">C ≈ 0.77 and R ≈ 4.42</span><span class="sep"> — </span><span class="lang-zh zh">C ≈ 0.77 且 R ≈ 4.42</span></div>
+  <div class="opt">D. <span class="lang-en">C = 8 and R = 1</span><span class="sep"> — </span><span class="lang-zh zh">C = 8 且 R = 1</span></div>
+  <div class="exp"><span class="lang-en"><strong>B.</strong> C = b/b′ = 8/1.81 ≈ 4.42. R = 1 − 1/C ≈ 0.77. The probabilities on that slide are 0.25, 0.47, 0.25, 0.03 with variable lengths 2, 1, 3, 3. This material is lecture 11 part 2, not week 8.</span><span class="sep"> </span><span class="lang-zh zh"><strong>B。</strong>C = b/b′ = 8/1.81 ≈ 4.42。R = 1 − 1/C ≈ 0.77。那頁的機率是 0.25、0.47、0.25、0.03，可變長度是 2、1、3、3。這是 lecture 11 part 2，不是第 8 週。</span></div>
+</div>
+
+<div class="q" data-ans="1">
+  <div class="qstem"><span class="tag">L11.2</span>14. <span class="lang-en">The longer Huffman example has Lavg = 2.2 and H = 2.14. This shows</span><span class="sep"> — </span><span class="lang-zh zh">較長的 Huffman 例子是 Lavg = 2.2、H = 2.14。這表示</span></div>
+  <div class="opt">A. <span class="lang-en">a lossless code may have Lavg below H</span><span class="sep"> — </span><span class="lang-zh zh">無損碼的 Lavg 可以低於 H</span></div>
+  <div class="opt">B. <span class="lang-en">Shannon’s bound Lavg ≥ H, with Huffman just above it</span><span class="sep"> — </span><span class="lang-zh zh">Shannon 的界 Lavg ≥ H，Huffman 就停在它上面一點</span></div>
+  <div class="opt">C. <span class="lang-en">run-length encoding always beats Huffman</span><span class="sep"> — </span><span class="lang-zh zh">行程編碼一定贏過 Huffman</span></div>
+  <div class="opt">D. <span class="lang-en">entropy is the file size in bytes</span><span class="sep"> — </span><span class="lang-zh zh">熵就是以 byte 計的檔案大小</span></div>
+  <div class="exp"><span class="lang-en"><strong>B.</strong> I(E) = −log2 P(E) and H = −Σ p log2 p. The noiseless coding theorem says Lavg ≥ H and that H is approachable. The same slide calls Huffman a block code, instantaneous, and uniquely decodable left to right.</span><span class="sep"> </span><span class="lang-zh zh"><strong>B。</strong>I(E) = −log2 P(E)，H = −Σ p log2 p。無噪編碼定理說 Lavg ≥ H，而且 H 是達得到的。同一頁把 Huffman 稱為 block code、instantaneous、而且可以由左到右唯一解碼。</span></div>
+</div>
+
+<div class="q" data-ans="1">
+  <div class="qstem"><span class="tag">W13</span>15. <span class="lang-en">On the multi-channel slide, how many parameters does each 3×3 filter have when the input has 3 channels?</span><span class="sep"> — </span><span class="lang-zh zh">多通道那頁，輸入有 3 個通道時，每一個 3×3 濾波器有幾個參數？</span></div>
+  <div class="opt">A. 9</div>
+  <div class="opt">B. 27</div>
+  <div class="opt">C. 96</div>
+  <div class="opt">D. 2592</div>
+  <div class="exp"><span class="lang-en"><strong>B.</strong> 3×3×3 = 27. The drawing is 128×128×3 in and 96 output channels. 9 forgets the input channels. 96 counts filters, not weights inside one filter. 2592 = 96×27 is the whole bank. This page is in the restoration lecture, not a separate week-14 deck.</span><span class="sep"> </span><span class="lang-zh zh"><strong>B。</strong>3×3×3 = 27。圖是 128×128×3 進去、96 個輸出通道。9 忘了輸入通道。96 是濾波器的個數，不是一個濾波器裡的權重。2592 = 96×27 是整組。這一頁在修復講義裡，不是單獨的第 14 週。</span></div>
+</div>
+
+<div class="q" data-ans="1">
+  <div class="qstem"><span class="tag">W13</span>16. <span class="lang-en">A contraharmonic mean with positive Q</span><span class="sep"> — </span><span class="lang-zh zh">Q 為正的反調和平均</span></div>
+  <div class="opt">A. <span class="lang-en">removes salt noise</span><span class="sep"> — </span><span class="lang-zh zh">去掉鹽雜訊</span></div>
+  <div class="opt">B. <span class="lang-en">removes pepper noise</span><span class="sep"> — </span><span class="lang-zh zh">去掉胡椒雜訊</span></div>
+  <div class="opt">C. <span class="lang-en">is the median filter</span><span class="sep"> — </span><span class="lang-zh zh">就是中位數濾波</span></div>
+  <div class="opt">D. <span class="lang-en">removes periodic noise in the spectrum</span><span class="sep"> — </span><span class="lang-zh zh">去掉頻譜裡的週期雜訊</span></div>
+  <div class="exp"><span class="lang-en"><strong>B.</strong> The summary slide: positive Q removes pepper, negative Q removes salt. The example uses Q = +1.5 on pepper and Q = −1.5 on salt. Q = 0 reduces to the arithmetic mean and Q = −1 to the harmonic mean. Geometric and harmonic means themselves remove salt and fail on pepper.</span><span class="sep"> </span><span class="lang-zh zh"><strong>B。</strong>總結那頁：Q 為正去胡椒，Q 為負去鹽。例子用 Q = +1.5 處理胡椒、Q = −1.5 處理鹽。Q = 0 化成算術平均，Q = −1 化成調和平均。幾何平均和調和平均本身是去鹽、對胡椒失敗。</span></div>
+</div>
+
+<div class="q" data-ans="1">
+  <div class="qstem"><span class="tag">W12</span>17. <span class="lang-en">Which pair matches the “see best / see worst” slide?</span><span class="sep"> — </span><span class="lang-zh zh">哪一組符合「看得最好／最差」那頁？</span></div>
+  <div class="opt">A. <span class="lang-en">Best blue at 440 nm, worst yellow-green at 550 nm</span><span class="sep"> — </span><span class="lang-zh zh">最好是 440 nm 的藍，最差是 550 nm 的黃綠</span></div>
+  <div class="opt">B. <span class="lang-en">Best yellow-green at 550 nm, worst blue at 440 nm</span><span class="sep"> — </span><span class="lang-zh zh">最好是 550 nm 的黃綠，最差是 440 nm 的藍</span></div>
+  <div class="opt">C. <span class="lang-en">Best red at 610 nm, worst green at 560 nm</span><span class="sep"> — </span><span class="lang-zh zh">最好是 610 nm 的紅，最差是 560 nm 的綠</span></div>
+  <div class="opt">D. <span class="lang-en">Rods see color best at 720 nm</span><span class="sep"> — </span><span class="lang-zh zh">桿細胞在 720 nm 對顏色最靈</span></div>
+  <div class="exp"><span class="lang-en"><strong>B.</strong> That is the sensitivity sentence. A different slide gives cone peaks: L/red 610 nm, M/green 560 nm, S/blue 430 nm. Those peaks are not the best/worst pair. Rods are the dim-light cells and are relatively insensitive to color.</span><span class="sep"> </span><span class="lang-zh zh"><strong>B。</strong>那是敏感度那一句。另一頁給的是錐細胞的峰：L／紅 610 nm、M／綠 560 nm、S／藍 430 nm。那些峰不是最好／最差這一對。桿細胞是暗視覺細胞，對顏色相對不靈。</span></div>
+</div>
+
+<div class="q" data-ans="2">
+  <div class="qstem"><span class="tag">W12</span>18. <span class="lang-en">The ITU weights for digital color encoding are</span><span class="sep"> — </span><span class="lang-zh zh">數位色彩編碼的 ITU 權重是</span></div>
+  <div class="opt">A. <span class="lang-en">1/3, 1/3, 1/3</span></div>
+  <div class="opt">B. <span class="lang-en">0.299, 0.587, 0.114</span></div>
+  <div class="opt">C. <span class="lang-en">0.2125, 0.7154, 0.072</span></div>
+  <div class="opt">D. <span class="lang-en">0.5, 0.5, 0</span></div>
+  <div class="exp"><span class="lang-en"><strong>C.</strong> The simple average is said to be too dark in red and green. 0.299, 0.587, 0.114 is the original analog-TV triple on the same slide. Green carries the largest weight in both, which matches luminance peaking near 550 nm.</span><span class="sep"> </span><span class="lang-zh zh"><strong>C。</strong>直接平均被說成在紅和綠太暗。0.299、0.587、0.114 是同一頁上原本的類比電視三個數。兩組裡綠色的權重都最大，這和輝度在 550 nm 附近最高是一致的。</span></div>
+</div>
+
+<div class="q" data-ans="1">
+  <div class="qstem"><span class="tag">W13</span>19. <span class="lang-en">Periodic noise in the spectrum</span><span class="sep"> — </span><span class="lang-zh zh">頻譜裡的週期雜訊</span></div>
+  <div class="opt">A. <span class="lang-en">is a filled disk sitting on DC</span><span class="sep"> — </span><span class="lang-zh zh">是蓋在 DC 上的一塊實心圓</span></div>
+  <div class="opt">B. <span class="lang-en">appears as bright spikes away from the origin, perpendicular to the stripe direction</span><span class="sep"> — </span><span class="lang-zh zh">是離開原點的亮點，而且和條紋方向垂直</span></div>
+  <div class="opt">C. <span class="lang-en">cannot be removed by a notch</span><span class="sep"> — </span><span class="lang-zh zh">不能用 notch 去掉</span></div>
+  <div class="opt">D. <span class="lang-en">is the job of a median filter only</span><span class="sep"> — </span><span class="lang-zh zh">只能用中位數濾波處理</span></div>
+  <div class="exp"><span class="lang-en"><strong>B.</strong> Both the spectral lecture and the restoration lecture say this. Higher frequency sits farther from the origin. A notch zeros the noisy rows and columns. A band-reject zeros the ring at that radius. The restoration example of a sampled newspaper is moiré, cleaned with a Butterworth notch-reject filter. Median is the spatial tool for impulses.</span><span class="sep"> </span><span class="lang-zh zh"><strong>B。</strong>頻譜那一講和修復那一講都這樣說。頻率愈高，離原點愈遠。Notch 把那些列和行設成 0。Band-reject 把那個半徑的環設成 0。修復講義裡報紙取樣的例子是摩爾紋，用 Butterworth notch-reject 清掉。中位數是空間域裡對付脈衝的工具。</span></div>
+</div>
+
+<div class="q" data-ans="0">
+  <div class="qstem"><span class="tag">W11</span>20. <span class="lang-en">The affine mapping on the matching slides</span><span class="sep"> — </span><span class="lang-zh zh">匹配講義上的仿射映射</span></div>
+  <div class="opt">A. <span class="lang-en">has 6 degrees of freedom and preserves parallel lines</span><span class="sep"> — </span><span class="lang-zh zh">有 6 個自由度，而且保留平行線</span></div>
+  <div class="opt">B. <span class="lang-en">is translation only, so 2 degrees of freedom</span><span class="sep"> — </span><span class="lang-zh zh">只有平移，所以 2 個自由度</span></div>
+  <div class="opt">C. <span class="lang-en">includes rotation and scale but not shear</span><span class="sep"> — </span><span class="lang-zh zh">有旋轉和縮放，但沒有剪切</span></div>
+  <div class="opt">D. <span class="lang-en">is estimated from a single correspondence</span><span class="sep"> — </span><span class="lang-zh zh">用一對對應就估得出來</span></div>
+  <div class="exp"><span class="lang-en"><strong>A.</strong> The slide lists translation + rotation + scale + aspect ratio + shear, and says parallel lines are preserved (planar motion under orthographic projection). RANSAC samples k correspondences, not one. The affine figure goes from 40 pairs before RANSAC to 11 after. Typical inlier tolerance is 1–3 pixels.</span><span class="sep"> </span><span class="lang-zh zh"><strong>A。</strong>投影片列的是平移 + 旋轉 + 縮放 + 長寬比 + 剪切，並說平行線仍然平行（正投影下的平面運動）。RANSAC 抽的是 k 個對應，不是一個。仿射那張圖在 RANSAC 之前 40 對、之後 11 對。典型的內點容許是 1–3 像素。</span></div>
+</div>
+
+<div class="score" id="score"></div>
+<p class="foot"><a href="final_mock_test_2.html">模擬測驗（二）</a> · <a href="dip_final_notes.html">回到筆記</a></p>
+<script src="final.js"></script>
+</body>
+</html>

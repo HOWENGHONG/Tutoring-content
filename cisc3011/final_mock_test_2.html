@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CISC3011 — 期末模擬測驗（二）</title>
+<link rel="stylesheet" href="final.css">
+</head>
+<body class="mode-both">
+<h1>CISC3011 — 期末模擬測驗（二）</h1>
+<div class="subtitle"><span class="lang-en">20 more single-best-answer questions. Same weeks, different facts.</span><span class="lang-zh zh"><br>另外 20 題單選。同樣的週次，不同的事實。</span></div>
+<p class="hint"><a href="index.html">← 這一科</a> · <a href="dip_final_hour.html">1 小時考試速記</a> · <a href="dip_final_notes.html">筆記</a> · <a href="final_mock_test_1.html">模擬（一）</a></p>
+<div class="toggle-bar">
+  <span class="toggle-label">Display 顯示：</span>
+  <button id="btn-both" class="active" type="button" onclick="setMode('both')">中英對照 Both</button>
+  <button id="btn-en" type="button" onclick="setMode('en')">English Only</button>
+  <button id="btn-zh" type="button" onclick="setMode('zh')">中文 Only</button>
+</div>
+<div class="note-box">
+  <span class="lang-en">Click one choice. Week 14 still has no questions of its own. Question 20 uses only the network pages inside the restoration lecture.</span>
+  <span class="sep"> </span>
+  <span class="lang-zh zh">點一個選項。第 14 週仍然沒有自己的題。第 20 題只用修復講義裡面的網路頁。</span>
+</div>
+
+<div class="q" data-ans="1">
+  <div class="qstem"><span class="tag">W7</span>1. <span class="lang-en">For one edge point, the accumulator</span><span class="sep"> — </span><span class="lang-zh zh">對一個邊緣點，累加器</span></div>
+  <div class="opt">A. <span class="lang-en">increments a single cell</span><span class="sep"> — </span><span class="lang-zh zh">只把一格加一</span></div>
+  <div class="opt">B. <span class="lang-en">increments every cell on that point’s line in parameter space</span><span class="sep"> — </span><span class="lang-zh zh">把該點在參數空間那條線上的每一格都加一</span></div>
+  <div class="opt">C. <span class="lang-en">sets the image pixel to zero</span><span class="sep"> — </span><span class="lang-zh zh">把影像像素設成 0</span></div>
+  <div class="opt">D. <span class="lang-en">computes the Harris response R</span><span class="sep"> — </span><span class="lang-zh zh">計算 Harris 反應 R</span></div>
+  <div class="exp"><span class="lang-en"><strong>B.</strong> The accumulator is the discrete parameter space. A real image line becomes the place where many such voted lines cross. After that, the lecture thresholds at 50% of the maximum and applies non-maximum suppression.</span><span class="sep"> </span><span class="lang-zh zh"><strong>B。</strong>累加器就是離散的參數空間。真正的影像線是很多條這樣的投票線交會的地方。之後講義用最大值的 50% 當門檻，並做非極大值抑制。</span></div>
+</div>
+
+<div class="q" data-ans="0">
+  <div class="qstem"><span class="tag">W7</span>2. <span class="lang-en">Circle Hough for a known radius r is described as</span><span class="sep"> — </span><span class="lang-zh zh">已知半徑 r 的圓霍夫被描述成</span></div>
+  <div class="opt">A. <span class="lang-en">equivalent to convolution (template matching) with a circle</span><span class="sep"> — </span><span class="lang-zh zh">等價於用一個圓做卷積（模板匹配）</span></div>
+  <div class="opt">B. <span class="lang-en">always a 3D accumulator, even when r is known</span><span class="sep"> — </span><span class="lang-zh zh">即使 r 已知，也一定是三維累加器</span></div>
+  <div class="opt">C. <span class="lang-en">Huffman coding of the edge map</span><span class="sep"> — </span><span class="lang-zh zh">對邊緣圖做 Huffman 編碼</span></div>
+  <div class="opt">D. <span class="lang-en">a high-pass Butterworth filter</span><span class="sep"> — </span><span class="lang-zh zh">高通 Butterworth 濾波器</span></div>
+  <div class="exp"><span class="lang-en"><strong>A.</strong> Each edge pixel votes for centers on a circle of radius r. Unknown radius is the other case: a 3D space (x0, y0, r), or a 2D Hough that uses edge orientation and is drawn as spokes.</span><span class="sep"> </span><span class="lang-zh zh"><strong>A。</strong>每個邊緣像素為半徑 r 上的圓心投票。半徑未知是另一種情況：三維空間 (x0, y0, r)，或用邊緣方向的二維霍夫，畫成 spokes。</span></div>
+</div>
+
+<div class="q" data-ans="0">
+  <div class="qstem"><span class="tag">W7</span>3. <span class="lang-en">The Harris response example thresholds mean</span><span class="sep"> — </span><span class="lang-zh zh">Harris 反應例圖的門檻是</span></div>
+  <div class="opt">A. <span class="lang-en">R &lt; −10000 marks edges, R &gt; 10000 marks corners</span><span class="sep"> — </span><span class="lang-zh zh">R &lt; −10000 標成邊緣，R &gt; 10000 標成角點</span></div>
+  <div class="opt">B. <span class="lang-en">any R &gt; 0 is an edge</span><span class="sep"> — </span><span class="lang-zh zh">只要 R &gt; 0 就是邊緣</span></div>
+  <div class="opt">C. <span class="lang-en">a large |R| is a flat region</span><span class="sep"> — </span><span class="lang-zh zh">|R| 大就是平坦區</span></div>
+  <div class="opt">D. <span class="lang-en">α itself is set to 10,000</span><span class="sep"> — </span><span class="lang-zh zh">α 本身設成 10,000</span></div>
+  <div class="exp"><span class="lang-en"><strong>A.</strong> The response plot: R large and positive is a corner, R negative with large magnitude is an edge, and |R| small is flat. The band −10000 &lt; R &lt; 10000 is labeled neither. α is 0.04–0.06, not 10,000. A separate slide says the candidate threshold t_H is often between 10,000 and 1,000,000.</span><span class="sep"> </span><span class="lang-zh zh"><strong>A。</strong>反應圖：R 大正是角點，R 負且絕對值大是邊緣，|R| 小是平坦。−10000 &lt; R &lt; 10000 那一段標成兩者都不是。α 是 0.04–0.06，不是 10,000。另一頁說候選門檻 t_H 常常在 10,000 到 1,000,000。</span></div>
+</div>
+
+<div class="q" data-ans="1">
+  <div class="qstem"><span class="tag">W8</span>4. <span class="lang-en">Laplacian of Gaussian on the scale-space slides</span><span class="sep"> — </span><span class="lang-zh zh">尺度空間投影片上的 LoG</span></div>
+  <div class="opt">A. <span class="lang-en">applies the Laplacian first and never smooths</span><span class="sep"> — </span><span class="lang-zh zh">先做拉普拉斯，而且不平滑</span></div>
+  <div class="opt">B. <span class="lang-en">smooths with a Gaussian first, and ∇²(G ⊗ f) = (∇²G) ⊗ f</span><span class="sep"> — </span><span class="lang-zh zh">先用高斯平滑，而且 ∇²(G ⊗ f) = (∇²G) ⊗ f</span></div>
+  <div class="opt">C. <span class="lang-en">is identical to the arithmetic mean filter</span><span class="sep"> — </span><span class="lang-zh zh">和算術平均濾波器相同</span></div>
+  <div class="opt">D. <span class="lang-en">is defined only for color images</span><span class="sep"> — </span><span class="lang-zh zh">只對彩色影像定義</span></div>
+  <div class="exp"><span class="lang-en"><strong>B.</strong> DoG approximates LoG so that one filter per scale is not required. The figure compares the negative LoG and the DoG at ratios 1.75:1 and 1.6:1. Zero crossings of the Laplacian are shown at t = 1, 4, 16, 64, and low-gradient ones are then removed.</span><span class="sep"> </span><span class="lang-zh zh"><strong>B。</strong>DoG 用來近似 LoG，這樣就不必每個尺度各做一個濾波器。圖比較了 LoG 的負值和 DoG，比例是 1.75:1 和 1.6:1。拉普拉斯的零交叉畫在 t = 1、4、16、64，然後把梯度太低的去掉。</span></div>
+</div>
+
+<div class="q" data-ans="2">
+  <div class="qstem"><span class="tag">W7</span>5. <span class="lang-en">Which robustness claim does the Harris slide reject?</span><span class="sep"> — </span><span class="lang-zh zh">Harris 那頁否定了哪一項穩健性？</span></div>
+  <div class="opt">A. <span class="lang-en">Invariant to a brightness offset I → I + c</span><span class="sep"> — </span><span class="lang-zh zh">對亮度平移 I → I + c 不變</span></div>
+  <div class="opt">B. <span class="lang-en">Invariant to shift and rotation</span><span class="sep"> — </span><span class="lang-zh zh">對平移和旋轉不變</span></div>
+  <div class="opt">C. <span class="lang-en">Invariant to scaling</span><span class="sep"> — </span><span class="lang-zh zh">對縮放不變</span></div>
+  <div class="opt">D. <span class="lang-en">The response depends on the eigenvalues of M</span><span class="sep"> — </span><span class="lang-zh zh">反應取決於 M 的特徵值</span></div>
+  <div class="exp"><span class="lang-en"><strong>C.</strong> The robustness slide lists the offset, the shift and the rotation as invariant, and marks scale as not invariant. The plot of response against scale factor is why week 8 introduces Harris-Laplacian. Option D is true, but it is not a robustness claim.</span><span class="sep"> </span><span class="lang-zh zh"><strong>C。</strong>穩健性那頁把亮度平移、平移和旋轉列為不變，並把尺度標成不變不成立。反應對尺度因子的圖，就是第 8 週要引入 Harris-Laplacian 的原因。D 是對的，但它不是一項穩健性宣稱。</span></div>
+</div>
+
+<div class="q" data-ans="1">
+  <div class="qstem"><span class="tag">W10</span>6. <span class="lang-en">In this lecture’s 2D formulas, 1/(MN) is placed</span><span class="sep"> — </span><span class="lang-zh zh">在這一講的二維公式裡，1/(MN) 放在</span></div>
+  <div class="opt">A. <span class="lang-en">the forward transform</span><span class="sep"> — </span><span class="lang-zh zh">正向轉換</span></div>
+  <div class="opt">B. <span class="lang-en">the inverse transform; the forward exponent is negative</span><span class="sep"> — </span><span class="lang-zh zh">反向轉換；正向的指數是負的</span></div>
+  <div class="opt">C. <span class="lang-en">neither transform</span><span class="sep"> — </span><span class="lang-zh zh">正向和反向都沒有</span></div>
+  <div class="opt">D. <span class="lang-en">only the DC term F(0,0)</span><span class="sep"> — </span><span class="lang-zh zh">只有 DC 項 F(0,0)</span></div>
+  <div class="exp"><span class="lang-en"><strong>B.</strong> Forward: sum of f(x,y) exp(−2πi(xu/M + yv/N)). Inverse: that sum of F times the positive exponential, divided by MN. This is the opposite of where the lecture puts 1/N in 1D. x runs 0…M−1 and counts cycles over distance M.</span><span class="sep"> </span><span class="lang-zh zh"><strong>B。</strong>正向：f(x,y) exp(−2πi(xu/M + yv/N)) 的和。反向：F 乘上正指數的那個和，再除以 MN。這和講義把一維的 1/N 放在哪一邊正好相反。x 從 0 到 M−1，計算的是距離 M 裡的週期數。</span></div>
+</div>
+
+<div class="q" data-ans="1">
+  <div class="qstem"><span class="tag">W10</span>7. <span class="lang-en">F(0,0)</span></div>
+  <div class="opt">A. <span class="lang-en">is always 1</span><span class="sep"> — </span><span class="lang-zh zh">永遠是 1</span></div>
+  <div class="opt">B. <span class="lang-en">is the sum of every sample</span><span class="sep"> — </span><span class="lang-zh zh">是每一個取樣的和</span></div>
+  <div class="opt">C. <span class="lang-en">is the highest frequency in the image</span><span class="sep"> — </span><span class="lang-zh zh">是影像裡的最高頻率</span></div>
+  <div class="opt">D. <span class="lang-en">can be displayed only after a Hanning window</span><span class="sep"> — </span><span class="lang-zh zh">只有先加 Hanning 窗才能顯示</span></div>
+  <div class="exp"><span class="lang-en"><strong>B.</strong> Set u = v = 0 and the exponential is 1, so the DC coefficient adds the image up. An 8×8 image of all ones therefore has 64 at DC and 0 elsewhere. For display, swap the four quadrants and show log(1+|F|), because the raw DC is a white dot on black. Windowing is a separate optional step that fades the borders.</span><span class="sep"> </span><span class="lang-zh zh"><strong>B。</strong>代入 u = v = 0，指數是 1，所以 DC 把影像加總。一張全是 1 的 8×8 因此 DC 是 64、其他是 0。顯示時對調四個象限，並顯示 log(1+|F|)，因為原始 DC 會是黑底上的一個白點。加窗是另一步可選的處理，用來讓邊界淡掉。</span></div>
+</div>
+
+<div class="q" data-ans="0">
+  <div class="qstem"><span class="tag">W10</span>8. <span class="lang-en">The lecture’s cure for a spectrum that shows only a white dot is</span><span class="sep"> — </span><span class="lang-zh zh">講義用來處理「頻譜只剩一個白點」的方法是</span></div>
+  <div class="opt">A. <span class="lang-en">display log(1 + |F(u, v)|)</span><span class="sep"> — </span><span class="lang-zh zh">顯示 log(1 + |F(u, v)|)</span></div>
+  <div class="opt">B. <span class="lang-en">display the raw DC and nothing else</span><span class="sep"> — </span><span class="lang-zh zh">只顯示原始 DC</span></div>
+  <div class="opt">C. <span class="lang-en">histogram-equalize the image before the DFT</span><span class="sep"> — </span><span class="lang-zh zh">DFT 之前先做直方圖均衡</span></div>
+  <div class="opt">D. <span class="lang-en">display the phase and discard the magnitude</span><span class="sep"> — </span><span class="lang-zh zh">顯示相位、丟掉幅度</span></div>
+  <div class="exp"><span class="lang-en"><strong>A.</strong> Magnitudes are the spectrum, but DC is much larger than the rest. The log stretch is the display step. Centering (swap four quadrants) is the other display step and does not by itself fix the dynamic range.</span><span class="sep"> </span><span class="lang-zh zh"><strong>A。</strong>幅度就是頻譜，但 DC 比其他值大很多。對數拉伸是顯示那一步。置中（對調四個象限）是另一個顯示步驟，它本身不解決動態範圍。</span></div>
+</div>
+
+<div class="q" data-ans="1">
+  <div class="qstem"><span class="tag">W11</span>9. <span class="lang-en">Non-maximum suppression for template scores</span><span class="sep"> — </span><span class="lang-zh zh">對模板分數做的非極大值抑制</span></div>
+  <div class="opt">A. <span class="lang-en">keeps every local peak, including overlaps</span><span class="sep"> — </span><span class="lang-zh zh">保留每一個局部峰，包括重疊的</span></div>
+  <div class="opt">B. <span class="lang-en">takes the highest score, zeros overlapping responses, and repeats until the best remaining score is below a threshold</span><span class="sep"> — </span><span class="lang-zh zh">取最高分，把重疊的反應清成 0，重複到剩下的最高分低於門檻</span></div>
+  <div class="opt">C. <span class="lang-en">is the same operation as an ideal low-pass filter</span><span class="sep"> — </span><span class="lang-zh zh">和理想低通是同一個運算</span></div>
+  <div class="opt">D. <span class="lang-en">sorts Huffman symbols by probability</span><span class="sep"> — </span><span class="lang-zh zh">把 Huffman 的符號按機率排序</span></div>
+  <div class="exp"><span class="lang-en"><strong>B.</strong> The three steps are written on the template-matching slides and repeated on the pedestrian slides. Hough NMS is the related but different rule: a cell survives only if it beats its neighbors. Many object sizes are handled by an image pyramid, not by NMS.</span><span class="sep"> </span><span class="lang-zh zh"><strong>B。</strong>這三步寫在模板匹配的投影片上，行人那幾頁又說了一次。霍夫的 NMS 相關但不同：一格必須贏過鄰居才留下。很多物體尺寸是用影像金字塔處理，不是用 NMS。</span></div>
+</div>
+
+<div class="q" data-ans="1">
+  <div class="qstem"><span class="tag">W11</span>10. <span class="lang-en">RANSAC, as written on the slides,</span><span class="sep"> — </span><span class="lang-zh zh">投影片上的 RANSAC</span></div>
+  <div class="opt">A. <span class="lang-en">fits one least-squares model to every correspondence</span><span class="sep"> — </span><span class="lang-zh zh">用所有對應做一次最小平方</span></div>
+  <div class="opt">B. <span class="lang-en">samples k pairs, fits, counts inliers closer than ε, and keeps the best of S trials</span><span class="sep"> — </span><span class="lang-zh zh">抽 k 對、擬合、數距離小於 ε 的內點，並留下 S 次裡最好的</span></div>
+  <div class="opt">C. <span class="lang-en">works only for translation</span><span class="sep"> — </span><span class="lang-zh zh">只能用於平移</span></div>
+  <div class="opt">D. <span class="lang-en">uses S = log(1 − g^k) / log(1 − P)</span><span class="sep"> — </span><span class="lang-zh zh">使用 S = log(1 − g^k) / log(1 − P)</span></div>
+  <div class="exp"><span class="lang-en"><strong>B.</strong> Fischler and Bolles, 1981. The printed trial count is S = log(1−P) / log(1−g^k). Option D inverts that fraction. P is the desired probability of success and g is the probability a correspondence is valid. Typical ε is 1 to 3 pixels. The affine example keeps 11 of 40 pairs.</span><span class="sep"> </span><span class="lang-zh zh"><strong>B。</strong>Fischler 與 Bolles，1981。印出來的次數是 S = log(1−P) / log(1−g^k)。D 把這個分數上下顛倒了。P 是希望成功的機率，g 是一對對應有效的機率。典型的 ε 是 1 到 3 像素。仿射例子從 40 對留下 11 對。</span></div>
+</div>
+
+<div class="q" data-ans="0">
+  <div class="qstem"><span class="tag">L11.2</span>11. <span class="lang-en">Run-length encoding</span><span class="sep"> — </span><span class="lang-zh zh">行程編碼</span></div>
+  <div class="opt">A. <span class="lang-en">helps binary images and can make a natural image larger when runs are rare</span><span class="sep"> — </span><span class="lang-zh zh">對二值圖有幫助；連續段很少時，自然影像可能變大</span></div>
+  <div class="opt">B. <span class="lang-en">always produces C &gt; 100</span><span class="sep"> — </span><span class="lang-zh zh">一定得到 C &gt; 100</span></div>
+  <div class="opt">C. <span class="lang-en">throws away chrominance</span><span class="sep"> — </span><span class="lang-zh zh">把色度丟掉</span></div>
+  <div class="opt">D. <span class="lang-en">is the same algorithm as Huffman</span><span class="sep"> — </span><span class="lang-zh zh">和 Huffman 是同一個演算法</span></div>
+  <div class="exp"><span class="lang-en"><strong>A.</strong> The worked row is 17, 23, then 54 seven times, then 22, 11, stored as 17, 23, (54, 7), 22, 11. The figure marks both C = 0.98 and C = 1.28. BMP’s absolute mode uses a leading 0: second byte 0 ends a line, 1 ends the image, 2 moves, 3–255 lists pixels. The lecture says to combine RLE with another variable-length code.</span><span class="sep"> </span><span class="lang-zh zh"><strong>A。</strong>例題那一列是 17、23、然後 54 連續七次、然後 22、11，存成 17、23、(54, 7)、22、11。圖上同時標了 C = 0.98 和 C = 1.28。BMP 的 absolute mode 以 0 開頭：第二個 byte 是 0 表示行結束、1 表示圖結束、2 表示移動、3–255 就把像素列出來。講義說要把 RLE 和另一種可變長度碼一起用。</span></div>
+</div>
+
+<div class="q" data-ans="1">
+  <div class="qstem"><span class="tag">L11.2</span>12. <span class="lang-en">The 4×4 chroma-subsampling block reduces storage by</span><span class="sep"> — </span><span class="lang-zh zh">4×4 的色度次取樣區塊把儲存量減少</span></div>
+  <div class="opt">A. 10%</div>
+  <div class="opt">B. 62.5%</div>
+  <div class="opt">C. <span class="lang-en">50%, because U is deleted and V is kept full size</span><span class="sep"> — </span><span class="lang-zh zh">50%，因為 U 被刪掉而 V 保持原解析度</span></div>
+  <div class="opt">D. <span class="lang-en">nothing, because Y, U and V all stay full resolution</span><span class="sep"> — </span><span class="lang-zh zh">沒有減少，因為 Y、U、V 都保持原解析度</span></div>
+  <div class="exp"><span class="lang-en"><strong>B.</strong> Humans have lower chrominance acuity, so U and V are subsampled by 4 in each direction. Inside one 4×4 block the slide counts 16 luminance samples and 2 chrominance samples: (8×16 + 8×2) / (16×8×3) = 0.375, which is a 62.5% reduction. Reconstruction uses bilinear interpolation. The reason is the CSF: chrominance sensitivity is below luminance sensitivity.</span><span class="sep"> </span><span class="lang-zh zh"><strong>B。</strong>人對色度比較不敏銳，所以 U 和 V 在每個方向以 4 倍次取樣。一個 4×4 區塊，投影片算 16 個亮度樣本和 2 個色度樣本：(8×16 + 8×2) / (16×8×3) = 0.375，也就是少 62.5%。重建用雙線性插值。理由是 CSF：對色度的敏感度低於對亮度。</span></div>
+</div>
+
+<div class="q" data-ans="1">
+  <div class="qstem"><span class="tag">W12</span>13. <span class="lang-en">With [C, M, Y] = 1 − [R, G, B], cyan on the cube is</span><span class="sep"> — </span><span class="lang-zh zh">在 [C, M, Y] = 1 − [R, G, B] 之下，立方體上的青色是</span></div>
+  <div class="opt">A. (1, 0, 0)</div>
+  <div class="opt">B. (0, 1, 1)</div>
+  <div class="opt">C. (1, 1, 0)</div>
+  <div class="opt">D. (0.5, 0.5, 0.5)</div>
+  <div class="exp"><span class="lang-en"><strong>B.</strong> The vertex table: cyan (0,1,1), yellow (1,1,0), magenta (1,0,1), 50% gray (0.5,0.5,0.5), pink (1, 0.5, 0.5). RGB is additive and CMY is subtractive, for printing. CMYK adds a black ink. Equal RGB is gray and lies on the cube’s black–white diagonal.</span><span class="sep"> </span><span class="lang-zh zh"><strong>B。</strong>頂點表：青色 (0,1,1)、黃色 (1,1,0)、洋紅 (1,0,1)、50% 灰 (0.5,0.5,0.5)、粉紅 (1, 0.5, 0.5)。RGB 是加色，CMY 是減色，用於印刷。CMYK 再加一支黑墨。RGB 相等就是灰，落在立方體的黑白對角線上。</span></div>
+</div>
+
+<div class="q" data-ans="1">
+  <div class="qstem"><span class="tag">W12</span>14. <span class="lang-en">Metamerism, as the chromaticity slide uses the word, means</span><span class="sep"> — </span><span class="lang-zh zh">色度那頁說的同色異譜是指</span></div>
+  <div class="opt">A. <span class="lang-en">a color that lies outside the gamut triangle</span><span class="sep"> — </span><span class="lang-zh zh">落在色域三角形外面的顏色</span></div>
+  <div class="opt">B. <span class="lang-en">different spectra that share tristimulus values and therefore look the same</span><span class="sep"> — </span><span class="lang-zh zh">光譜不同、三刺激值相同，所以看起來一樣</span></div>
+  <div class="opt">C. <span class="lang-en">white and black having different chromaticity</span><span class="sep"> — </span><span class="lang-zh zh">白色和黑色的色度不同</span></div>
+  <div class="opt">D. <span class="lang-en">hue being the same quantity as intensity</span><span class="sep"> — </span><span class="lang-zh zh">色相和強度是同一個量</span></div>
+  <div class="exp"><span class="lang-en"><strong>B.</strong> Color mixing is the other sentence on that slide: a color on the segment between two chromaticity points is a mixture of the endpoints. The gamut slide is separate: three primaries only fill their triangle, so some visible colors are missing. White and gray have the same chromaticity and differ in brightness. Chromaticity is x = X/(X+Y+Z), y = Y/(X+Y+Z), and Y is luminance.</span><span class="sep"> </span><span class="lang-zh zh"><strong>B。</strong>同一頁的另一句是混色：色度圖上兩點連線段上的顏色，是兩端混合的結果。色域是另外一頁：三個原色只填滿它們的三角形，所以有些可見色做不出來。白色和灰色色度相同，亮度不同。色度是 x = X/(X+Y+Z)、y = Y/(X+Y+Z)，Y 是輝度。</span></div>
+</div>
+
+<div class="q" data-ans="1">
+  <div class="qstem"><span class="tag">W12</span>15. <span class="lang-en">The colorization drawings</span><span class="sep"> — </span><span class="lang-zh zh">上色那些圖</span></div>
+  <div class="opt">A. <span class="lang-en">predict an RGB image from a depth map</span><span class="sep"> — </span><span class="lang-zh zh">由深度圖預測一張 RGB 影像</span></div>
+  <div class="opt">B. <span class="lang-en">take grayscale L, predict ab, and concatenate (L, ab); the mapping is ambiguous</span><span class="sep"> — </span><span class="lang-zh zh">拿灰階 L、預測 ab、再接成 (L, ab)；這個對應是有歧義的</span></div>
+  <div class="opt">C. <span class="lang-en">replace HSI intensity with hue</span><span class="sep"> — </span><span class="lang-zh zh">用色相取代 HSI 的強度</span></div>
+  <div class="opt">D. <span class="lang-en">convert RGB into CMYK</span><span class="sep"> — </span><span class="lang-zh zh">把 RGB 轉成 CMYK</span></div>
+  <div class="exp"><span class="lang-en"><strong>B.</strong> One grayscale can take many colors, so the slide calls the problem inherently ambiguous. The image’s own ab is described as a free supervisory signal, and semantics are the higher-level cue. Intrinsic decomposition is the later section: reflectance (albedo) plus shading, and also depth and surface normal.</span><span class="sep"> </span><span class="lang-zh zh"><strong>B。</strong>一張灰階可以配很多種顏色，所以投影片說這個問題先天就有歧義。影像自己的 ab 被說成免費的監督訊號，語意是更高層的線索。本質分解是後面那一節：反射率（反照率）加上陰影，還有深度和表面法線。</span></div>
+</div>
+
+<div class="q" data-ans="1">
+  <div class="qstem"><span class="tag">W13</span>16. <span class="lang-en">The geometric mean filter</span><span class="sep"> — </span><span class="lang-zh zh">幾何平均濾波器</span></div>
+  <div class="opt">A. <span class="lang-en">removes pepper and fails on salt</span><span class="sep"> — </span><span class="lang-zh zh">去掉胡椒，對鹽失敗</span></div>
+  <div class="opt">B. <span class="lang-en">removes salt and fails on pepper; the 3×3 example equals 8.77</span><span class="sep"> — </span><span class="lang-zh zh">去掉鹽，對胡椒失敗；3×3 例子等於 8.77</span></div>
+  <div class="opt">C. <span class="lang-en">is a linear filter</span><span class="sep"> — </span><span class="lang-zh zh">是線性濾波器</span></div>
+  <div class="opt">D. <span class="lang-en">is the contraharmonic filter with Q = +1.5</span><span class="sep"> — </span><span class="lang-zh zh">是 Q = +1.5 的反調和濾波器</span></div>
+  <div class="exp"><span class="lang-en"><strong>B.</strong> The product of the window, raised to 1/mn. A pepper zero kills the product, which is why pepper fails. The printed window is 5, 16, 22 / 6, 3, 18 / 12, 3, 15, and the slide states the ninth root equals 8.77. The arithmetic mean is the linear one. Q = +1.5 is the contraharmonic example for pepper.</span><span class="sep"> </span><span class="lang-zh zh"><strong>B。</strong>窗子裡的乘積，再取 1/mn 次方。胡椒的 0 會把乘積殺掉，所以對胡椒失敗。印出來的窗子是 5、16、22／6、3、18／12、3、15，投影片寫九次方根等於 8.77。算術平均才是線性的那個。Q = +1.5 是反調和用來處理胡椒的例子。</span></div>
+</div>
+
+<div class="q" data-ans="0">
+  <div class="qstem"><span class="tag">W13</span>17. <span class="lang-en">An alpha-trimmed mean</span><span class="sep"> — </span><span class="lang-zh zh">截尾平均</span></div>
+  <div class="opt">A. <span class="lang-en">drops the d/2 lowest and d/2 highest values, then averages the rest; it targets salt-and-pepper mixed with Gaussian</span><span class="sep"> — </span><span class="lang-zh zh">丟掉最低的 d/2 個和最高的 d/2 個再平均；目標是椒鹽加上高斯</span></div>
+  <div class="opt">B. <span class="lang-en">is (max + min) / 2</span><span class="sep"> — </span><span class="lang-zh zh">是 (max + min) / 2</span></div>
+  <div class="opt">C. <span class="lang-en">removes only periodic noise</span><span class="sep"> — </span><span class="lang-zh zh">只去掉週期雜訊</span></div>
+  <div class="opt">D. <span class="lang-en">is the contraharmonic filter at Q = +1.5</span><span class="sep"> — </span><span class="lang-zh zh">是 Q = +1.5 的反調和濾波器</span></div>
+  <div class="exp"><span class="lang-en"><strong>A.</strong> What remains is mn − d pixels. The comparison figure uses a 5×5 window and d = 5, beside arithmetic, geometric and median. Option B is the midpoint filter, which the slide recommends for Gaussian or uniform noise and not for impulses. It also blurs boundaries.</span><span class="sep"> </span><span class="lang-zh zh"><strong>A。</strong>剩下 mn − d 個像素。比較圖用 5×5 和 d = 5，旁邊有算術平均、幾何平均和中位數。B 是中點濾波器，投影片建議用在高斯或均勻雜訊，不用在脈衝。它也會把邊界弄糊。</span></div>
+</div>
+
+<div class="q" data-ans="0">
+  <div class="qstem"><span class="tag">W13</span>18. <span class="lang-en">Repeating a 3×3 median on salt-and-pepper with Pa = Pb = 0.1</span><span class="sep"> — </span><span class="lang-zh zh">對 Pa = Pb = 0.1 的椒鹽重複做 3×3 中位數</span></div>
+  <div class="opt">A. <span class="lang-en">removes most of the impulses and also increases blur</span><span class="sep"> — </span><span class="lang-zh zh">去掉大部分脈衝，同時增加模糊</span></div>
+  <div class="opt">B. <span class="lang-en">is the best filter for Gaussian noise and never blurs</span><span class="sep"> — </span><span class="lang-zh zh">是高斯雜訊的最佳濾波器，而且不會模糊</span></div>
+  <div class="opt">C. <span class="lang-en">removes pepper only</span><span class="sep"> — </span><span class="lang-zh zh">只去掉胡椒</span></div>
+  <div class="opt">D. <span class="lang-en">is a frequency-domain notch</span><span class="sep"> — </span><span class="lang-zh zh">是頻域的 notch</span></div>
+  <div class="exp"><span class="lang-en"><strong>A.</strong> The figure shows one pass, a second pass, and a third. Max is the pepper filter and min is the salt filter when you want only one polarity. Gaussian or uniform noise is where the slide points to the arithmetic, geometric, or midpoint filters.</span><span class="sep"> </span><span class="lang-zh zh"><strong>A。</strong>圖上有做一次、第二次、第三次。若只要處理一種極性，最大值對胡椒、最小值對鹽。高斯或均勻雜訊，投影片指向算術平均、幾何平均或中點濾波器。</span></div>
+</div>
+
+<div class="q" data-ans="0">
+  <div class="qstem"><span class="tag">W13</span>19. <span class="lang-en">The constant-velocity motion-blur model on the slide is</span><span class="sep"> — </span><span class="lang-zh zh">投影片上的等速運動模糊模型是</span></div>
+  <div class="opt">A. <span class="lang-en">x0(t) = at/T, y0(t) = bt/T, with the figure using a = b = 0.1 and T = 1</span><span class="sep"> — </span><span class="lang-zh zh">x0(t) = at/T、y0(t) = bt/T，圖上 a = b = 0.1、T = 1</span></div>
+  <div class="opt">B. <span class="lang-en">x0 = aT and y0 = bT with a = 10</span><span class="sep"> — </span><span class="lang-zh zh">x0 = aT、y0 = bT，而且 a = 10</span></div>
+  <div class="opt">C. <span class="lang-en">degradation as a product in the spatial domain, not a convolution</span><span class="sep"> — </span><span class="lang-zh zh">退化是空間域的乘積，不是卷積</span></div>
+  <div class="opt">D. <span class="lang-en">H(u, v) always equal to 1</span><span class="sep"> — </span><span class="lang-zh zh">H(u, v) 永遠等於 1</span></div>
+  <div class="exp"><span class="lang-en"><strong>A.</strong> The general model is g = h ⊗ f + η and G = HF + N, for a linear shift-invariant blur plus additive noise. H = 1 is the special case where only additive noise remains. The other two estimators of H are observation (a strong sub-image, used for old pictures) and experimentation (H = G/A for an impulse A).</span><span class="sep"> </span><span class="lang-zh zh"><strong>A。</strong>一般模型是 g = h ⊗ f + η 以及 G = HF + N，也就是線性位移不變的模糊加上加性雜訊。H = 1 是只剩加性雜訊的特例。另外兩種估計 H 的方法是觀察（裁一塊訊號強的子圖，用來修舊照片）和實驗（對脈衝 A，H = G/A）。</span></div>
+</div>
+
+<div class="q" data-ans="1">
+  <div class="qstem"><span class="tag">W13</span>20. <span class="lang-en">Which statement is actually on the restoration lecture’s network pages?</span><span class="sep"> — </span><span class="lang-zh zh">哪一句確實在修復講義的網路頁上？</span></div>
+  <div class="opt">A. <span class="lang-en">A vision transformer with 12 heads is required for every restoration task</span><span class="sep"> — </span><span class="lang-zh zh">每一種修復都必須用 12 個注意力頭的 vision transformer</span></div>
+  <div class="opt">B. <span class="lang-en">ReLU is max(0, F); max pooling stays stable under a small shift; a U-Net concatenates early and late maps of the same shape</span><span class="sep"> — </span><span class="lang-zh zh">ReLU 是 max(0, F)；max pooling 對小平移穩定；U-Net 把形狀相同的前後特徵圖接起來</span></div>
+  <div class="opt">C. <span class="lang-en">The week-14 slides specify the loss and the dataset</span><span class="sep"> — </span><span class="lang-zh zh">第 14 週投影片指定了損失和資料集</span></div>
+  <div class="opt">D. <span class="lang-en">A fully convolutional network is a network with no convolution</span><span class="sep"> — </span><span class="lang-zh zh">全卷積網路是一個沒有卷積的網路</span></div>
+  <div class="exp"><span class="lang-en"><strong>B.</strong> ReLU, pooling, and the U-Net skip (channel-wise concatenation of same-shaped maps) are drawn in lecture 13. Fully convolutional networks, Shelhamer, Long and Darrell, CVPR 2015, replace fully connected layers with convolution; upsampling there is often nearest-neighbor or interpolation to avoid checkerboard artifacts. Week-14 slides were not available, so C cannot be answered from this course pack. A is not on these slides.</span><span class="sep"> </span><span class="lang-zh zh"><strong>B。</strong>ReLU、pooling，以及 U-Net 的跳躍連接（把形狀相同的圖沿通道接起來）都畫在 lecture 13。全卷積網路，Shelhamer、Long、Darrell，CVPR 2015，是用卷積換掉全連接層；那裡的上採樣常常是最近鄰或插值，用來減少棋盤紋。第 14 週投影片沒有，所以 C 不能用這份材料回答。A 不在這些投影片上。</span></div>
+</div>
+
+<div class="score" id="score"></div>
+<p class="foot"><a href="final_mock_test_1.html">模擬測驗（一）</a> · <a href="dip_final_cheatsheet.html">回到重點</a></p>
+<script src="final.js"></script>
+</body>
+</html>
