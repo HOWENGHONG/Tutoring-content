@@ -24,7 +24,7 @@
 | [物理（中二、中三）](#物理) | 學習套裝、波動與電磁波、聲現象 | [開啟溫習](https://howenghong.github.io/Tutoring-content/physics/) |
 | [化學（結構與鍵合）](#化學) | 中英摘要、鍵合比較、MCQ 與練習 | [開啟溫習](https://howenghong.github.io/Tutoring-content/chemistry/) |
 | [英文（中一）](#英文) | 模擬試卷三卷，新版與初版 | [開啟溫習](https://howenghong.github.io/Tutoring-content/english/) |
-| [CISC3011 數位影像處理](#cisc3011) | 期中 Lecture 1–6，期末 Week 7–14 | [開啟溫習](https://howenghong.github.io/Tutoring-content/cisc3011/) |
+| [CISC3011 數位影像處理](#cisc3011) | 期中 Lecture 1–6；期末是 10 題不定項 + 4 題筆試 | [開啟溫習](https://howenghong.github.io/Tutoring-content/cisc3011/) |
 | [CISC3012 人工智能](#cisc3012) | 期中與期末筆記、1 小時速記、模擬測驗 | [開啟溫習](https://howenghong.github.io/Tutoring-content/cisc3012/) |
 | [CISC3028 創業學](#cisc3028) | Ch1–9 筆記、1 小時速記、模擬卷 | [開啟溫習](https://howenghong.github.io/Tutoring-content/cisc3028/) |
 | [CampusLoop 示範](#campusloop) | 校園物品租借平台的互動原型 | [開啟示範](https://howenghong.github.io/Tutoring-content/campusloop/) |
@@ -99,20 +99,22 @@
 
 [開啟溫習站](https://howenghong.github.io/Tutoring-content/cisc3011/)
 
-期中是 Lecture 1–6，那些頁面都還在。期末是第 7–14 週，題型以選擇題練習。時間有限的話：先看期末重點或 1 小時速記，再做兩份模擬測驗。另有一份五題練習卷的中英詳解，不是真題：Q1–Q3 是 Lecture 1–6，Q4–Q5 是第 6 週之後；Eigenfaces 不在已公布的第 7–13 週投影片裡。
+期中是 Lecture 1–6，那些頁面都還在。期末範圍是第 6 週之後已公布的講義。回報的卷面是 Part A 十題不定項（每題 5 分；可以一個、多個、全部正確或全部不正確）加上 Part B 四題筆試（12、12、13、13 分）。時間有限的話：先看期末重點或 1 小時速記，再做兩份考試形式的模擬卷。兩份 20 題單選是補充，不是這個卷面。另有一份五題、每題 20 分的舊練習卷詳解：Q1–Q3 是期中，Q4 和 Q5(a) 有用，Q5(b) 只有 128 維描述子和主方向對得上講義，Q5(c) Eigenfaces 沒有教。
 
 第 8 週只有 scale space part 1。壓縮在 lecture 11 part 2。第 14 週深度學習投影片沒有，頁面上只標缺口，沒有另寫一份深度學習講義。
 
 | 頁面 | 打開 |
 | --- | --- |
 | 首頁（期中地圖、期末路徑） | [開啟](https://howenghong.github.io/Tutoring-content/cisc3011/) |
-| 練習卷詳解（5 題，不是真題） | [開啟](https://howenghong.github.io/Tutoring-content/cisc3011/dip_practice_answers.html) |
-| 期末中英雙語筆記（Week 7–14） | [開啟](https://howenghong.github.io/Tutoring-content/cisc3011/dip_final_notes.html) |
+| 期末模擬卷（一）：10 不定項 + 4 筆試 | [開啟](https://howenghong.github.io/Tutoring-content/cisc3011/final_exam_practice_1.html) |
+| 期末模擬卷（二）：同一卷面 | [開啟](https://howenghong.github.io/Tutoring-content/cisc3011/final_exam_practice_2.html) |
+| 練習卷詳解（舊的 5×20，不是這個卷面） | [開啟](https://howenghong.github.io/Tutoring-content/cisc3011/dip_practice_answers.html) |
+| 期末中英雙語筆記（已公布的第 7–13 週） | [開啟](https://howenghong.github.io/Tutoring-content/cisc3011/dip_final_notes.html) |
 | 期末生字表 | [開啟](https://howenghong.github.io/Tutoring-content/cisc3011/dip_final_vocabulary.html) |
 | 1 小時考試速記 | [開啟](https://howenghong.github.io/Tutoring-content/cisc3011/dip_final_hour.html) |
 | 期末重點 | [開啟](https://howenghong.github.io/Tutoring-content/cisc3011/dip_final_cheatsheet.html) |
-| 期末模擬測驗（一） | [開啟](https://howenghong.github.io/Tutoring-content/cisc3011/final_mock_test_1.html) |
-| 期末模擬測驗（二） | [開啟](https://howenghong.github.io/Tutoring-content/cisc3011/final_mock_test_2.html) |
+| 補充單選練習（一），不是正式卷面 | [開啟](https://howenghong.github.io/Tutoring-content/cisc3011/final_mock_test_1.html) |
+| 補充單選練習（二），不是正式卷面 | [開啟](https://howenghong.github.io/Tutoring-content/cisc3011/final_mock_test_2.html) |
 | Ch1 數位影像基礎 | [開啟](https://howenghong.github.io/Tutoring-content/cisc3011/ch1.html) |
 | Ch2 點運算與影像合成 | [開啟](https://howenghong.github.io/Tutoring-content/cisc3011/ch2.html) |
 | Ch3 直方圖 | [開啟](https://howenghong.github.io/Tutoring-content/cisc3011/ch3.html) |
@@ -186,7 +188,7 @@ math/               數學
 physics/            物理
 chemistry/          化學（archive/ 是備份）
 english/            英文
-cisc3011/           數位影像處理（期中 Lecture 1–6，期末 Week 7–14）
+cisc3011/           數位影像處理（期中 Lecture 1–6；期末為不定項 + 筆試）
 cisc3012/           人工智能
 cisc3028/           創業學
 campusloop/         CampusLoop 示範
@@ -210,6 +212,7 @@ campusloop/         CampusLoop 示範
 
 | 日期 | 更新內容 |
 | --- | --- |
+| 2026 年 12 月 | CISC3011 期末改成回報的卷面：Part A 十題不定項（每題 5 分）＋ Part B 四題筆試（12、12、13、13）。新增兩份模擬卷。舊的 20 題單選改標成補充練習。第 14 週仍不編造 |
 | 2026 年 12 月 | 新增 CISC3011 練習卷詳解（5 題、100 分，中英對照）。Q1–Q3 為 Lecture 1–6，Q4–Q5 為第 6 週之後。不是真題。Eigenfaces 標明不在已公布的第 7–13 週投影片 |
 | 2026 年 12 月 | 新增 CISC3011 期末（Week 7–14）：雙語筆記、生字表、1 小時速記、重點、兩份選擇題模擬。第 8 週只含 scale space part 1，壓縮用 lecture 11 part 2，第 14 週深度學習投影片未附。期中 Lecture 1–6 頁面保留 |
 | 2026 年 12 月 | 新增 CISC3012 Ch4–Ch6 考前精讀與雙語選擇題（18 題），並從 README 與該科目錄連過去 |
