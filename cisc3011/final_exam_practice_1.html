@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CISC3011 — 期末模擬卷（一）不定項 + 筆試</title>
+<link rel="stylesheet" href="final.css">
+</head>
+<body class="mode-both">
+<h1>CISC3011 — 期末模擬卷（一）</h1>
+<div class="subtitle"><span class="lang-en">Exam-format practice. Part A: 10 indefinite-choice questions. Part B: four written questions.</span><span class="lang-zh zh"><br>對照回報的卷面。Part A：10 題不定項。Part B：四題筆試。</span></div>
+<p class="hint"><a href="index.html">← 這一科</a> · <a href="final_exam_practice_2.html">模擬卷（二）</a> · <a href="dip_final_hour.html">1 小時考試速記</a> · <a href="dip_final_notes.html">筆記</a> · <a href="dip_final_cheatsheet.html">重點</a> · <a href="final_mock_test_1.html">補充單選（一）</a></p>
+<div class="toggle-bar">
+  <span class="toggle-label">Display 顯示：</span>
+  <button id="btn-both" class="active" type="button" onclick="setMode('both')">中英對照 Both</button>
+  <button id="btn-en" type="button" onclick="setMode('en')">English Only</button>
+  <button id="btn-zh" type="button" onclick="setMode('zh')">中文 Only</button>
+</div>
+
+<div class="note-box">
+  <span class="lang-en"><strong>Reported paper, 7 Dec 2026, 19:00, 3 hours,</strong> rooms E22-4012 and E22-4015. Scope is lecture content <strong>after week 6 that was actually posted</strong>. This page copies the reported shape: <strong>Part A, 10 不定項選擇題, 5 points each (50)</strong>, then <strong>Part B, four written questions worth 12, 12, 13, 13 (50)</strong>. It is not the real paper.</span>
+  <span class="sep"> </span>
+  <span class="lang-zh zh"><strong>回報的卷面：2026 年 12 月 7 日 19:00、3 小時</strong>，課室 E22-4012 與 E22-4015。範圍是<strong>第 6 週之後、而且已經公布的講義</strong>。這一頁照那個形狀：<strong>Part A 十題不定項，每題 5 分（50）</strong>，然後 <strong>Part B 四題筆試，12、12、13、13 分（50）</strong>。這不是真題。</span>
+</div>
+<div class="gap">
+  <b><span class="lang-en">Assumed Part A rule.</span><span class="sep"> </span><span class="lang-zh zh">Part A 的計分假設。</span></b>
+  <span class="lang-en">The lectures do not state how an indefinite-choice item is marked. This page assumes <strong>all-or-nothing</strong>: the set of ticked options must be exact. One extra tick, one missing tick, or a tick when the answer is “none” scores 0 for that item. Full credit only for the exact set. A question may have one correct option, several, all four, or none.</span>
+  <span class="sep"> </span>
+  <span class="lang-zh zh">講義沒有寫不定項怎麼給分。本頁假設<strong>全對才給分</strong>：勾選的集合必須完全一致。多勾、少勾，或正確答案是「都不選」卻有勾，該題 0 分。只有集合完全一樣才得滿分。一題可以只有一個正確、多個正確、四個都對，或四個都不對。</span>
+</div>
+<div class="gap">
+  <b><span class="lang-en">Out of this paper.</span><span class="sep"> </span><span class="lang-zh zh">這份卷不考。</span></b>
+  <span class="lang-en">Weeks 1–6 (sampling, connectivity, histogram equalization, a 3×3 Gaussian, Sobel versus Laplacian, Canny, dilation, erosion, opening, closing). Eigenfaces. A week-14 deep-learning lecture: those slides were never posted. Week 8 is part 1 only. Compression is lecture 11 part 2.</span>
+  <span class="sep"> </span>
+  <span class="lang-zh zh">第 1–6 週（取樣、連通、直方圖均衡化、3×3 高斯、Sobel 對 Laplacian、Canny、膨脹、腐蝕、開運算、閉運算）。Eigenfaces。第 14 週深度學習：投影片沒有公布。第 8 週只有 part 1。壓縮是 lecture 11 part 2。</span>
+</div>
+<p class="hint"><span class="lang-en">Suggested sitting: 3 hours. Tick every option that the posted slides support, then press 對答案. Part B: write the working before opening the solution.</span><span class="sep"> — </span><span class="lang-zh zh">建議坐滿 3 小時。Part A 把講義支持的選項都勾上，再按對答案。Part B 先寫過程，再打開解答。</span></p>
+
+<h2 id="parta"><span class="lang-en">Part A — indefinite choice</span><span class="sep"> · </span><span class="lang-zh zh">Part A — 不定項選擇題</span> <span class="lang-en">(10 × 5 = 50)</span></h2>
+<p class="hint"><span class="lang-en">Select every correct option. If none apply, leave them all clear and press 對答案.</span><span class="sep"> — </span><span class="lang-zh zh">每個正確的都要選。若都不對，一個都不要勾，再按對答案。</span></p>
+
+<div class="q" data-multi="0,2">
+  <div class="qstem"><span class="tag">L9</span>1. <span class="lang-en">In the spectral lecture’s 2D DFT pair, which statements are true?</span><span class="sep"> — </span><span class="lang-zh zh">頻譜這一講的二維 DFT，哪些成立？</span></div>
+  <label class="opt"><input type="checkbox"> A. <span class="lang-en">The factor 1/(MN) sits on the inverse transform.</span><span class="sep"> — </span><span class="lang-zh zh">係數 1/(MN) 放在反變換。</span></label>
+  <label class="opt"><input type="checkbox"> B. <span class="lang-en">The 2D forward transform carries 1/(MN), in the same place as the 1D factor 1/N.</span><span class="sep"> — </span><span class="lang-zh zh">二維正向轉換帶著 1/(MN)，和一維的 1/N 放在同一側。</span></label>
+  <label class="opt"><input type="checkbox"> C. <span class="lang-en">The forward exponent has a negative sign.</span><span class="sep"> — </span><span class="lang-zh zh">正向指數的符號是負的。</span></label>
+  <label class="opt"><input type="checkbox"> D. <span class="lang-en">F(0,0) is the average of the samples, not their sum.</span><span class="sep"> — </span><span class="lang-zh zh">F(0,0) 是取樣的平均，不是總和。</span></label>
+  <button type="button" class="check">對答案 Check</button>
+  <div class="exp"><span class="lang-en"><strong>A, C.</strong> The slide lists two differences from the inverse: the scale 1/(MN) is on the inverse, and the forward exponent is negative. The 1D DFT in the same lecture puts 1/N on the forward sum instead. Putting u = v = 0 makes the exponential 1, so F(0,0) is the sum of every sample. An 8×8 image of all ones has DC = 64.</span><span class="sep"> </span><span class="lang-zh zh"><strong>A、C。</strong>投影片寫反向和正向差兩點：1/(MN) 在反向，正向指數是負的。同一講的一維 DFT 把 1/N 放在正向。代入 u = v = 0，指數是 1，所以 F(0,0) 是所有取樣的和。全是 1 的 8×8，DC = 64。</span></div>
+</div>
+
+<div class="q" data-multi="0,1,2,3">
+  <div class="qstem"><span class="tag">L9</span>2. <span class="lang-en">Ideal low-pass, ideal high-pass, and ringing. Which are true on the slides?</span><span class="sep"> — </span><span class="lang-zh zh">理想低通、理想高通和 ringing。哪些是投影片上的事實？</span></div>
+  <label class="opt"><input type="checkbox"> A. <span class="lang-en">Low-pass filtering blurs.</span><span class="sep"> — </span><span class="lang-zh zh">低通會模糊。</span></label>
+  <label class="opt"><input type="checkbox"> B. <span class="lang-en">A sharp cutoff causes ringing.</span><span class="sep"> — </span><span class="lang-zh zh">銳利的截止會造成 ringing。</span></label>
+  <label class="opt"><input type="checkbox"> C. <span class="lang-en">A Butterworth filter uses a gentler cutoff slope so that ringing is avoided.</span><span class="sep"> — </span><span class="lang-zh zh">Butterworth 用較緩的截止斜率，用來避開 ringing。</span></label>
+  <label class="opt"><input type="checkbox"> D. <span class="lang-en">Ideal high-pass removes the center (low frequencies). A larger cutoff removes more and can leave only edges.</span><span class="sep"> — </span><span class="lang-zh zh">理想高通拿掉中心（低頻）。截止越大，拿掉越多，可以只留下邊緣。</span></label>
+  <button type="button" class="check">對答案 Check</button>
+  <div class="exp"><span class="lang-en"><strong>A, B, C, D.</strong> All four are on the filtering slides. Ideal low-pass is 1 inside the cutoff circle and 0 outside. Ideal high-pass is the opposite. The ideal-filter figure uses D = 15, 5 and 30, and the caption ties the sharp cutoff to ringing. Butterworth low-pass is 1 / (1 + (x/D)^{2n}); the order n sets how sharp the cutoff is. The lecture’s word is ringing. It does not name Gibbs.</span><span class="sep"> </span><span class="lang-zh zh"><strong>A、B、C、D。</strong>四句都在濾波那幾頁。理想低通在截止圓內是 1、圓外是 0。理想高通相反。理想濾波器的圖用了 D = 15、5、30，並把銳利截止和 ringing 連在一起。Butterworth 低通是 1 / (1 + (x/D)^{2n})，階數 n 控制截止有多陡。講義用的詞是 ringing，沒有寫 Gibbs。</span></div>
+</div>
+
+<div class="q" data-multi="0,1,3">
+  <div class="qstem"><span class="tag">L10</span>3. <span class="lang-en">The SIFT descriptor slide. Which statements match it?</span><span class="sep"> — </span><span class="lang-zh zh">SIFT 描述子那一頁。哪些和它一致？</span></div>
+  <label class="opt"><input type="checkbox"> A. <span class="lang-en">4×4 subregions, each with an 8-bin orientation histogram, give 128 dimensions.</span><span class="sep"> — </span><span class="lang-zh zh">4×4 個子區域，每個一個 8 方向的直方圖，得到 128 維。</span></label>
+  <label class="opt"><input type="checkbox"> B. <span class="lang-en">Thresholded gradients are sampled at 16×16 locations in scale space, in a local coordinate system.</span><span class="sep"> — </span><span class="lang-zh zh">在尺度空間的局部座標裡，對 16×16 個位置取門檻後的梯度。</span></label>
+  <label class="opt"><input type="checkbox"> C. <span class="lang-en">Rotation is ignored. A larger Gaussian is the only invariance on that slide.</span><span class="sep"> — </span><span class="lang-zh zh">旋轉被忽略。那一頁唯一的不變性是用更大的高斯。</span></label>
+  <label class="opt"><input type="checkbox"> D. <span class="lang-en">Each sample is weighted by the gradient magnitude and by a window.</span><span class="sep"> — </span><span class="lang-zh zh">每個樣本用梯度幅度和一個窗加權。</span></label>
+  <button type="button" class="check">對答案 Check</button>
+  <div class="exp"><span class="lang-en"><strong>A, B, D.</strong> The slide says the local coordinate system is there for rotation and scale invariance. Rotation is handled on the previous slide, not by dropping orientation. 4 × 4 × 8 = 128.</span><span class="sep"> </span><span class="lang-zh zh"><strong>A、B、D。</strong>投影片寫局部座標是為了旋轉和尺度不變。旋轉在前一頁處理，不是把方向丟掉。4 × 4 × 8 = 128。</span></div>
+</div>
+
+<div class="q" data-multi="0,1,2">
+  <div class="qstem"><span class="tag">L10</span>4. <span class="lang-en">Dominant orientation, as the matching lecture states it.</span><span class="sep"> — </span><span class="lang-zh zh">匹配講義寫的主方向（dominant orientation）。</span></div>
+  <label class="opt"><input type="checkbox"> A. <span class="lang-en">Detect the dominant orientation by the peak of an orientation histogram.</span><span class="sep"> — </span><span class="lang-zh zh">用方向直方圖的峰找出主方向。</span></label>
+  <label class="opt"><input type="checkbox"> B. <span class="lang-en">Rotate the coordinate system to that dominant orientation.</span><span class="sep"> — </span><span class="lang-zh zh">把座標系統轉到那個主方向。</span></label>
+  <label class="opt"><input type="checkbox"> C. <span class="lang-en">Scale invariance, on the same slide, uses the scale already returned by keypoint detection.</span><span class="sep"> — </span><span class="lang-zh zh">同一頁的尺度不變，用的是關鍵點偵測已經給出的尺度。</span></label>
+  <label class="opt"><input type="checkbox"> D. <span class="lang-en">After the rotation the descriptor is shortened from 128 to 64.</span><span class="sep"> — </span><span class="lang-zh zh">轉完之後，描述子從 128 維縮成 64 維。</span></label>
+  <button type="button" class="check">對答案 Check</button>
+  <div class="exp"><span class="lang-en"><strong>A, B, C.</strong> Those three bullets are the slide. A second peak that is also strong produces a second feature point. The length stays 128. “Principal orientation” is the same peak; the slide’s words are “dominant orientation”.</span><span class="sep"> </span><span class="lang-zh zh"><strong>A、B、C。</strong>這三句就是那一頁。第二個也很強的峰會再產生一個特徵點。長度仍是 128。Principal orientation 指的是同一個峰；投影片的用詞是 dominant orientation。</span></div>
+</div>
+
+<div class="q" data-multi="0,1,2">
+  <div class="qstem"><span class="tag">L12</span>5. <span class="lang-en">Choosing a color model, from the color lecture.</span><span class="sep"> — </span><span class="lang-zh zh">色彩講義裡，怎麼選色彩模型。</span></div>
+  <label class="opt"><input type="checkbox"> A. <span class="lang-en">RGB is the model named for monitors and cameras.</span><span class="sep"> — </span><span class="lang-zh zh">RGB 被點名用於螢幕和相機。</span></label>
+  <label class="opt"><input type="checkbox"> B. <span class="lang-en">HSI is named for separating color from gray-level information.</span><span class="sep"> — </span><span class="lang-zh zh">HSI 被點名用來把顏色和灰階資訊分開。</span></label>
+  <label class="opt"><input type="checkbox"> C. <span class="lang-en">On the “which model” slide, histogram processing is listed with the HSI model.</span><span class="sep"> — </span><span class="lang-zh zh">「用哪一個模型」那一頁把 histogram processing 列在 HSI。</span></label>
+  <label class="opt"><input type="checkbox"> D. <span class="lang-en">On that same slide, color complement is listed with the HSI model.</span><span class="sep"> — </span><span class="lang-zh zh">同一頁把 color complement 列在 HSI。</span></label>
+  <button type="button" class="check">對答案 Check</button>
+  <div class="exp"><span class="lang-en"><strong>A, B, C.</strong> CMY is the printing model on that list. Color complement is listed with the RGB model. Tonal correction is listed with HSI. The slide’s question is which model is most effective for a given transformation.</span><span class="sep"> </span><span class="lang-zh zh"><strong>A、B、C。</strong>那一列裡，印刷用的是 CMY。Color complement 列在 RGB。Tonal correction 列在 HSI。那一頁問的是：某一種變換用哪一個模型最有效。</span></div>
+</div>
+
+<div class="q" data-multi="0,1,2">
+  <div class="qstem"><span class="tag">L12</span>6. <span class="lang-en">Formulas and cube facts the color lecture prints.</span><span class="sep"> — </span><span class="lang-zh zh">色彩講義印出的公式和色立方。</span></div>
+  <label class="opt"><input type="checkbox"> A. <span class="lang-en">I = (R + G + B) / 3, with RGB already in [0, 1].</span><span class="sep"> — </span><span class="lang-zh zh">RGB 已在 [0, 1] 時，I = (R + G + B) / 3。</span></label>
+  <label class="opt"><input type="checkbox"> B. <span class="lang-en">S = 1 − 3 min(R, G, B) / (R + G + B).</span><span class="sep"> — </span><span class="lang-zh zh">S = 1 − 3 min(R, G, B) / (R + G + B)。</span></label>
+  <label class="opt"><input type="checkbox"> C. <span class="lang-en">Equal R, G and B is gray, on the black–white diagonal of the RGB cube.</span><span class="sep"> — </span><span class="lang-zh zh">R、G、B 相等是灰色，落在 RGB 立方體的黑白對角線上。</span></label>
+  <label class="opt"><input type="checkbox"> D. <span class="lang-en">CMY is additive, in the same sense as RGB.</span><span class="sep"> — </span><span class="lang-zh zh">CMY 和 RGB 一樣是加色。</span></label>
+  <button type="button" class="check">對答案 Check</button>
+  <div class="exp"><span class="lang-en"><strong>A, B, C.</strong> CMY is subtractive: [C, M, Y] = [1, 1, 1] − [R, G, B]. HSI values land in [0, 1]. Hue is the dominant color; saturation is purity, described as how much white pollutes the color.</span><span class="sep"> </span><span class="lang-zh zh"><strong>A、B、C。</strong>CMY 是減色：[C, M, Y] = [1, 1, 1] − [R, G, B]。HSI 落在 [0, 1]。色相是觀察到的主色；飽和度是純度，講義說成被白色污染了多少。</span></div>
+</div>
+
+<div class="q" data-multi="0,2,3">
+  <div class="qstem"><span class="tag">L7</span>7. <span class="lang-en">Harris, from the lines-and-corners lecture.</span><span class="sep"> — </span><span class="lang-zh zh">線與角點這一講的 Harris。</span></div>
+  <label class="opt"><input type="checkbox"> A. <span class="lang-en">Both eigenvalues large and similar means a corner.</span><span class="sep"> — </span><span class="lang-zh zh">兩個特徵值都大而且接近，是角點。</span></label>
+  <label class="opt"><input type="checkbox"> B. <span class="lang-en">The robustness slide says Harris is invariant to scale.</span><span class="sep"> — </span><span class="lang-zh zh">穩健性那一頁說 Harris 對尺度不變。</span></label>
+  <label class="opt"><input type="checkbox"> C. <span class="lang-en">It is invariant to a brightness offset I → I + c, and to shift and rotation.</span><span class="sep"> — </span><span class="lang-zh zh">它對亮度平移 I → I + c、以及平移和旋轉不變。</span></label>
+  <label class="opt"><input type="checkbox"> D. <span class="lang-en">α is fixed around 0.04–0.06. A larger α makes the detector less sensitive.</span><span class="sep"> — </span><span class="lang-zh zh">α 大約固定在 0.04–0.06。α 越大，偵測器越不敏感。</span></label>
+  <button type="button" class="check">對答案 Check</button>
+  <div class="exp"><span class="lang-en"><strong>A, C, D.</strong> The same slide says Harris is <em>not</em> invariant to scaling. One eigenvalue much larger than the other is an edge. Both small is flat. The quoted maximum for α is 0.25. A desired keypoint, earlier on the lecture, is asked to survive scale; Harris itself does not.</span><span class="sep"> </span><span class="lang-zh zh"><strong>A、C、D。</strong>同一頁說 Harris <em>不</em>對縮放不變。一個特徵值遠大於另一個是邊緣。兩個都小是平坦。α 寫到的最大值是 0.25。講義前面希望一個好的 keypoint 扛得住尺度；Harris 本身做不到。</span></div>
+</div>
+
+<div class="q" data-multi="">
+  <div class="qstem"><span class="tag">範圍</span>8. <span class="lang-en">Which of these were posted and are in the final scope?</span><span class="sep"> — </span><span class="lang-zh zh">下面哪些已經公布、而且在期末範圍裡？</span></div>
+  <label class="opt"><input type="checkbox"> A. <span class="lang-en">A week-14 slide deck, “deep learning for digital image processing.”</span><span class="sep"> — </span><span class="lang-zh zh">第 14 週投影片 “deep learning for digital image processing”。</span></label>
+  <label class="opt"><input type="checkbox"> B. <span class="lang-en">Eigenfaces / PCA face recognition, derived in the week 7–13 files.</span><span class="sep"> — </span><span class="lang-zh zh">第 7–13 週檔案裡推導過的 Eigenfaces／PCA 人臉辨識。</span></label>
+  <label class="opt"><input type="checkbox"> C. <span class="lang-en">Compression, inside the posted week-8 part 1 scale-space file.</span><span class="sep"> — </span><span class="lang-zh zh">壓縮，寫在已公布的第 8 週 part 1 scale-space 檔裡。</span></label>
+  <label class="opt"><input type="checkbox"> D. <span class="lang-en">Week 8 part 2, posted with the part 1 file.</span><span class="sep"> — </span><span class="lang-zh zh">和第 8 週 part 1 一起公布的 part 2。</span></label>
+  <button type="button" class="check">對答案 Check</button>
+  <div class="exp"><span class="lang-en"><strong>None.</strong> Leave every box clear. Week 14 was not posted. Eigenfaces are not in the posted week 7–13 slides (Harris eigenvalues are not Eigenfaces). Week 8 part 1 is scale space only. Compression is lecture 11 part 2. Network pages that do exist sit inside lecture 13.</span><span class="sep"> </span><span class="lang-zh zh"><strong>都不選。</strong>四格都留空。第 14 週沒有公布。Eigenfaces 不在已公布的第 7–13 週投影片裡（Harris 的特徵值不是 Eigenfaces）。第 8 週 part 1 只有尺度空間。壓縮是 lecture 11 part 2。真正有的網路頁在 lecture 13。</span></div>
+</div>
+
+<div class="q" data-multi="0,1,3">
+  <div class="qstem"><span class="tag">L13</span>9. <span class="lang-en">Salt, pepper, and the order-Q filter in the restoration lecture.</span><span class="sep"> — </span><span class="lang-zh zh">修復講義裡的鹽、胡椒，和帶 Q 的濾波器。</span></div>
+  <label class="opt"><input type="checkbox"> A. <span class="lang-en">A positive Q on the contraharmonic mean removes pepper.</span><span class="sep"> — </span><span class="lang-zh zh">反調和平均的 Q 為正，去掉胡椒。</span></label>
+  <label class="opt"><input type="checkbox"> B. <span class="lang-en">A negative Q removes salt.</span><span class="sep"> — </span><span class="lang-zh zh">Q 為負，去掉鹽。</span></label>
+  <label class="opt"><input type="checkbox"> C. <span class="lang-en">The geometric mean removes pepper and fails on salt.</span><span class="sep"> — </span><span class="lang-zh zh">幾何平均去掉胡椒，對鹽失敗。</span></label>
+  <label class="opt"><input type="checkbox"> D. <span class="lang-en">The geometric mean and the harmonic mean remove salt and fail on pepper.</span><span class="sep"> — </span><span class="lang-zh zh">幾何平均和調和平均去掉鹽，對胡椒失敗。</span></label>
+  <button type="button" class="check">對答案 Check</button>
+  <div class="exp"><span class="lang-en"><strong>A, B, D.</strong> A zero (pepper) kills the geometric-mean product, and 1/0 blows up the harmonic mean. The slide’s worked window is (5·16·22·6·3·18·12·3·15)^(1/9) = 8.77. Q = 0 reduces to the arithmetic mean and Q = −1 to the harmonic mean. The example orders are Q = +1.5 on pepper and Q = −1.5 on salt.</span><span class="sep"> </span><span class="lang-zh zh"><strong>A、B、D。</strong>一個 0（胡椒）會讓幾何平均的乘積變成 0，1/0 會讓調和平均爆掉。投影片算過的窗子是 (5·16·22·6·3·18·12·3·15)^(1/9) = 8.77。Q = 0 退回算術平均，Q = −1 退回調和平均。例子用 Q = +1.5 對胡椒、Q = −1.5 對鹽。</span></div>
+</div>
+
+<div class="q" data-multi="0,1,2">
+  <div class="qstem"><span class="tag">L9</span>10. <span class="lang-en">Padding and the geometry of the spectrum.</span><span class="sep"> — </span><span class="lang-zh zh">補齊濾波器，以及頻譜的幾何。</span></div>
+  <label class="opt"><input type="checkbox"> A. <span class="lang-en">To convolve by multiplying DFTs, pad the filter S up to the size of the image M, call it S′, then multiply F(M) by F(S′).</span><span class="sep"> — </span><span class="lang-zh zh">用 DFT 相乘做卷積時，先把濾波器 S 補到和影像 M 一樣大，稱為 S′，再把 F(M) 和 F(S′) 相乘。</span></label>
+  <label class="opt"><input type="checkbox"> B. <span class="lang-en">Stretch the image and the spectrum shrinks. The other way around as well.</span><span class="sep"> — </span><span class="lang-zh zh">把影像拉長，頻譜就縮小。反過來也是。</span></label>
+  <label class="opt"><input type="checkbox"> C. <span class="lang-en">Rotate the image and the spectrum rotates by the same angle.</span><span class="sep"> — </span><span class="lang-zh zh">旋轉影像，頻譜轉同樣的角度。</span></label>
+  <label class="opt"><input type="checkbox"> D. <span class="lang-en">The raw DC is already in the center, so the four quadrants are not swapped for display.</span><span class="sep"> — </span><span class="lang-zh zh">原始 DC 已經在中心，顯示時不必對調四個象限。</span></label>
+  <button type="button" class="check">對答案 Check</button>
+  <div class="exp"><span class="lang-en"><strong>A, B, C.</strong> The convolution slide’s first step is “Pad S to make it same size as M, yielding S′.” The raw DC sits at the top-left. Display swaps the four quadrants, then shows log(1 + |F|) because DC dwarfs the rest. The 512×512 image with a 32×32 filter is the speed example: 268,435,456 direct multiplies versus 14,417,920 with the fast DFT.</span><span class="sep"> </span><span class="lang-zh zh"><strong>A、B、C。</strong>卷積那一頁的第一步就是 “Pad S to make it same size as M, yielding S′.” 原始 DC 在左上角。顯示時對調四個象限，再取 log(1 + |F|)，因為 DC 比其他值大太多。512×512 配 32×32 是速度例：直接 268,435,456 次乘法，快速 DFT 是 14,417,920 次。</span></div>
+</div>
+
+<p><button type="button" class="check-all" id="check-all"><span class="lang-en">Check every Part A item</span><span class="sep"> · </span><span class="lang-zh zh">Part A 全部對答案</span></button></p>
+<div class="score" id="score">Part A 已作答 0 / 10 · 全對 0 · 假設全對才給分</div>
+
+<h2 id="partb"><span class="lang-en">Part B — written</span><span class="sep"> · </span><span class="lang-zh zh">Part B — 筆試</span> <span class="lang-en">(12 + 12 + 13 + 13 = 50)</span></h2>
+<p class="hint"><span class="lang-en">Write the formula and the steps. Open a solution only after you have a page of working.</span><span class="sep"> — </span><span class="lang-zh zh">公式和步驟都要寫。先寫完一頁，再打開解答。</span></p>
+
+<h3><span class="lang-en">B1 — 2D DFT, then ideal filters</span><span class="sep"> · </span><span class="lang-zh zh">B1 — 二維 DFT，然後理想濾波器</span> <span class="lang-en">(12)</span></h3>
+<div class="ask"><span class="lang-en">(a) Write the lecture’s 2D forward and inverse transforms for an M×N image. Say where 1/(MN) sits, and how that differs from the 1D DFT in the same lecture. (4)</span><span class="sep"> — </span><span class="lang-zh zh">(a) 寫出這一講的 M×N 二維正向和反向轉換。說明 1/(MN) 放在哪，以及和同一講的一維 DFT 有什麼不同。(4)</span></div>
+<div class="ask"><span class="lang-en">(b) The image is 2×2, f = [[1, 0], [0, 0]], with x down the rows and y across the columns, both indexed from 0. Compute F(u, v) for u, v ∈ {0, 1}. Check one inverse pixel so the 1/4 is doing real work. (5)</span><span class="sep"> — </span><span class="lang-zh zh">(b) 影像是 2×2，f = [[1, 0], [0, 0]]，x 沿列向下、y 沿行向右，都從 0 起算。計算 u, v ∈ {0, 1} 的 F(u, v)。用一個反向像素檢查，讓 1/4 真正參與運算。(5)</span></div>
+<div class="ask"><span class="lang-en">(c) State the ideal low-pass and the ideal high-pass, and why the lecture replaces a sharp cutoff with a Butterworth slope. (3)</span><span class="sep"> — </span><span class="lang-zh zh">(c) 寫出理想低通和理想高通，以及講義為什麼用 Butterworth 的斜率換掉銳利截止。(3)</span></div>
+<details class="sq"><summary><span class="lang-en">Worked solution</span><span class="sep"> · </span><span class="lang-zh zh">逐步解答</span></summary>
+<div>
+<p><b>(a)</b></p>
+<pre>F(u,v) = Σ_{x=0}^{M−1} Σ_{y=0}^{N−1} f(x,y) exp( −2πi (x u/M + y v/N) )
+f(x,y) = (1/(M N)) Σ_{u=0}^{M−1} Σ_{v=0}^{N−1} F(u,v) exp( +2πi (x u/M + y v/N) )</pre>
+<p><span class="lang-en">1/(MN) is on the inverse. The forward sign is negative. In the 1D formulas of this same lecture, 1/N is on the forward sum and the inverse has no 1/N. Do not move the 2D factor to match the 1D factor.</span><span class="sep"> — </span><span class="lang-zh zh">1/(MN) 在反向。正向的符號是負的。同一講的一維公式把 1/N 放在正向，反向沒有 1/N。不要為了和一維一致就把二維的係數搬走。</span></p>
+<p><b>(b)</b> <span class="lang-en">Only f(0,0) = 1. Every other pixel is 0, and exp(0) = 1, so each of the four frequencies is 1:</span><span class="sep"> — </span><span class="lang-zh zh">只有 f(0,0) = 1。其他像素是 0，而且 exp(0) = 1，所以四個頻率都是 1：</span></p>
+<pre>F = [ 1  1 ]
+    [ 1  1 ]</pre>
+<p><span class="lang-en">Check f(0,1), which must come back as 0. The inverse multiplies by 1/4 and uses the positive exponent exp(2πi · y v / 2) = exp(πi v) at x = 0, y = 1:</span><span class="sep"> — </span><span class="lang-zh zh">檢查 f(0,1)，它必須回到 0。反向先乘 1/4，在 x = 0、y = 1 用正指數 exp(2πi · y v / 2) = exp(πi v)：</span></p>
+<pre>(u,v) = (0,0): exp(0) = 1
+(u,v) = (1,0): exp(0) = 1
+(u,v) = (0,1): exp(πi) = −1
+(u,v) = (1,1): exp(πi) = −1
+sum = 1 + 1 − 1 − 1 = 0
+f(0,1) = (1/4) · 0 = 0</pre>
+<p><span class="lang-en">The same 1/4 turns the four 1s at (x, y) = (0, 0) into f(0,0) = 1. Without 1/(MN) the inverse would not recover the image.</span><span class="sep"> — </span><span class="lang-zh zh">同樣的 1/4 把 (0,0) 的四個 1 變回 f(0,0) = 1。沒有 1/(MN)，反向就不會回到原圖。</span></p>
+<p><b>(c)</b> <span class="lang-en">Ideal low-pass: 1 when the frequency is closer to the center than the cutoff D, else 0. It blurs. Ideal high-pass is the opposite: it removes the center and keeps edges; a larger D removes more. A sharp cutoff rings. Butterworth low-pass, 1 / (1 + (x/D)^{2n}), has a gentler slope. The order n controls that sharpness. A gentler slope is what the lecture uses to eliminate the ringing.</span><span class="sep"> — </span><span class="lang-zh zh">理想低通：頻率比截止 D 更靠近中心就是 1，否則 0。它會模糊。理想高通相反：拿掉中心、留下邊緣；D 越大拿掉越多。銳利截止會 ringing。Butterworth 低通 1 / (1 + (x/D)^{2n}) 的斜率較緩。階數 n 控制陡峭程度。講義用這個較緩的斜率來去掉 ringing。</span></p>
+</div>
+</details>
+
+<h3><span class="lang-en">B2 — one HSI pixel, and which model to edit</span><span class="sep"> · </span><span class="lang-zh zh">B2 — 一個 HSI 像素，以及該改哪一個模型</span> <span class="lang-en">(12)</span></h3>
+<div class="ask"><span class="lang-en">(a) RGB is already normalized: R = 0.6, G = 0.2, B = 0.2. Compute I, S, and H with the lecture’s formulas. Take arccos in degrees, because H divides by 360. (6)</span><span class="sep"> — </span><span class="lang-zh zh">(a) RGB 已經正規化：R = 0.6、G = 0.2、B = 0.2。用講義的公式算 I、S、H。arccos 取度數，因為 H 要除以 360。(6)</span></div>
+<div class="ask"><span class="lang-en">(b) When does the lecture choose RGB, and when HSI? For a tonal correction, what is applied to which component in each model? (6)</span><span class="sep"> — </span><span class="lang-zh zh">(b) 講義什麼時候選 RGB，什麼時候選 HSI？做 tonal correction 時，兩個模型各把變換用在哪個分量？(6)</span></div>
+<details class="sq"><summary><span class="lang-en">Worked solution</span><span class="sep"> · </span><span class="lang-zh zh">逐步解答</span></summary>
+<div>
+<pre>I = (0.6 + 0.2 + 0.2) / 3 = 1/3 ≈ 0.333
+S = 1 − 3 · min(0.6, 0.2, 0.2) / (0.6+0.2+0.2)
+  = 1 − 3 · 0.2 / 1 = 1 − 0.6 = 0.4
+
+θ = arccos( 0.5 [(R−G)+(R−B)] / sqrt( (R−G)² + (R−B)(G−B) ) )
+  numerator = 0.5 [(0.4)+(0.4)] = 0.4
+  denominator = sqrt(0.4² + (0.4)(0)) = 0.4
+  ratio = 1, so θ = arccos(1) = 0°
+B = 0.2 ≤ G = 0.2, so H = θ/360 = 0</pre>
+<p><span class="lang-en">I = 1/3, S = 0.4, H = 0. Hue 0 is the red side of the model, which matches a pixel whose red channel is the large one. If the arccos is left in radians, dividing by 360 is meaningless; the slide’s 360 means degrees.</span><span class="sep"> — </span><span class="lang-zh zh">I = 1/3，S = 0.4，H = 0。色相 0 在模型的紅這一側，和「紅色通道最大」一致。若 arccos 留在弧度，再除以 360 就沒有意義；投影片的 360 表示度數。</span></p>
+<p><span class="lang-en"><strong>(b)</strong> RGB is named for monitors and cameras. CMY is named for printing. HSI is named when color and gray level should be split. Hue is the dominant color, saturation is purity (how much white pollutes it), intensity is the gray level. On the choice slide, color complement is under the RGB model; tonal correction and histogram processing are under the HSI model. Tonal correction: in RGB the same intensity transform is applied to each component; in HSI the transform is applied to the intensity component only. The figure caption adds a caution: adjusting R, G and B equally does not always alter the hues significantly. The HSI route still edits intensity and leaves hue as its own component.</span><span class="sep"> — </span><span class="lang-zh zh"><strong>(b)</strong> RGB 被點名用於螢幕和相機。CMY 用於印刷。要把顏色和灰階拆開就用 HSI。色相是主色，飽和度是純度（被白色污染多少），強度是灰階。選擇那一頁把 color complement 放在 RGB，把 tonal correction 和 histogram processing 放在 HSI。Tonal correction：RGB 把同一個強度變換用在每一個分量；HSI 只把變換用在強度分量。圖說補了一句：把 R、G、B 做同樣的調整，色相不一定會明顯改變。HSI 的做法仍然是改強度，色相留在自己的分量裡。</span></p>
+</div>
+</details>
+
+<h3><span class="lang-en">B3 — the 128-d descriptor and the dominant orientation</span><span class="sep"> · </span><span class="lang-zh zh">B3 — 128 維描述子和主方向</span> <span class="lang-en">(13)</span></h3>
+<div class="ask"><span class="lang-en">(a) Build the SIFT vector the slide describes: grid, bins, weights, and the product that equals 128. (5)</span><span class="sep"> — </span><span class="lang-zh zh">(a) 照投影片把 SIFT 向量組出來：格子、方向箱、權重，以及乘起來等於 128 的那一步。(5)</span></div>
+<div class="ask"><span class="lang-en">(b) How does that lecture get rotation invariance, and what happens when a second orientation peak is also strong? Where does the scale come from? (5)</span><span class="sep"> — </span><span class="lang-zh zh">(b) 這一講怎麼得到旋轉不變？第二個方向峰也很強時怎麼辦？尺度從哪裡來？(5)</span></div>
+<div class="ask"><span class="lang-en">(c) Once two images have descriptors, how are correspondences made? One contrast with a rigid template is enough. (3)</span><span class="sep"> — </span><span class="lang-zh zh">(c) 兩張圖都有描述子之後，對應怎麼建立？和一個僵硬模板對比一句就夠。(3)</span></div>
+<details class="sq"><summary><span class="lang-en">Worked solution</span><span class="sep"> · </span><span class="lang-zh zh">逐步解答</span></summary>
+<div>
+<p><span class="lang-en"><strong>(a)</strong> Sample thresholded image gradients at 16×16 locations in scale space, in the local coordinate system. Split that patch into 4×4 subregions. Each subregion gets an orientation histogram with 8 directions. Each observation is weighted by the gradient magnitude and by a window. 4 × 4 × 8 = 128.</span><span class="sep"> — </span><span class="lang-zh zh"><strong>(a)</strong> 在尺度空間的局部座標裡，對 16×16 個位置取門檻後的影像梯度。這塊再分成 4×4 個子區域。每個子區域一個 8 個方向的直方圖。每個觀測用梯度幅度和一個窗加權。4 × 4 × 8 = 128。</span></p>
+<p><span class="lang-en"><strong>(b)</strong> The previous slide: detect the dominant orientation as the peak of an orientation histogram, then rotate the coordinate system onto that peak. That is the rotation invariance. If a second peak is also strong, generate a second feature point. Scale invariance uses the scale that keypoint detection already returned. The descriptor’s local frame is there for both rotation and scale.</span><span class="sep"> — </span><span class="lang-zh zh"><strong>(b)</strong> 前一頁：用方向直方圖的峰當作主方向，再把座標系統轉到那個峰。這就是旋轉不變。若第二個峰也很強，就再產生一個特徵點。尺度不變用關鍵點偵測已經給的尺度。描述子的局部座標同時服務旋轉和尺度。</span></p>
+<p><span class="lang-en"><strong>(c)</strong> A descriptor is a vector for the local pattern. Correspondences are nearest neighbors in that vector space. A single rigid template has one size, and the lecture’s person example does not survive a change of pose. Many sizes are handled with an image pyramid, which is a different mechanism from the 128-d vector.</span><span class="sep"> — </span><span class="lang-zh zh"><strong>(c)</strong> 描述子是局部圖案的一個向量。對應是這個向量空間裡的最近鄰。一個僵硬模板只有一個尺寸，講義裡的人形例子換個姿勢就不行。很多尺寸用影像金字塔處理，那是和 128 維向量不同的機制。</span></p>
+</div>
+</details>
+
+<h3><span class="lang-en">B4 — a small Huffman code</span><span class="sep"> · </span><span class="lang-zh zh">B4 — 一個小的 Huffman 碼</span> <span class="lang-en">(13)</span></h3>
+<div class="ask"><span class="lang-en">Four symbols have probabilities 0.5, 0.25, 0.125, 0.125. A fixed-length code uses 8 bits. This is not the slide’s 0.25 / 0.47 / 0.25 / 0.03 example; compute this one.</span><span class="sep"> — </span><span class="lang-zh zh">四個符號的機率是 0.5、0.25、0.125、0.125。固定長度碼用 8 bit。這不是投影片上 0.25 / 0.47 / 0.25 / 0.03 那一題；算這一組。</span></div>
+<div class="ask"><span class="lang-en">(a) Entropy H = − Σ p log₂ p. (4)</span><span class="sep"> — </span><span class="lang-zh zh">(a) 熵 H = − Σ p log₂ p。(4)</span></div>
+<div class="ask"><span class="lang-en">(b) Build one Huffman tree by merging the two least likely symbols, and give Lavg. (5)</span><span class="sep"> — </span><span class="lang-zh zh">(b) 反覆合併機率最小的兩個，做一棵 Huffman 樹，並給出 Lavg。(5)</span></div>
+<div class="ask"><span class="lang-en">(c) Compression ratio C = b / b′ and relative redundancy R = 1 − 1/C, taking b = 8 and b′ = Lavg. What does Shannon’s noiseless coding theorem say about Lavg and H here? (4)</span><span class="sep"> — </span><span class="lang-zh zh">(c) 壓縮比 C = b / b′，相對冗餘 R = 1 − 1/C，取 b = 8、b′ = Lavg。Shannon 的無雜訊編碼定理對這裡的 Lavg 和 H 說了什麼？(4)</span></div>
+<details class="sq"><summary><span class="lang-en">Worked solution</span><span class="sep"> · </span><span class="lang-zh zh">逐步解答</span></summary>
+<div>
+<p><b>(a)</b> <span class="lang-en">log₂(0.5) = −1, log₂(0.25) = −2, log₂(0.125) = −3.</span></p>
+<pre>H = − [ 0.5(−1) + 0.25(−2) + 0.125(−3) + 0.125(−3) ]
+  = 0.5 + 0.5 + 0.375 + 0.375
+  = 1.75 bits</pre>
+<p><b>(b)</b> <span class="lang-en">Call them A 0.5, B 0.25, C 0.125, D 0.125.</span><span class="sep"> — </span><span class="lang-zh zh">稱為 A 0.5、B 0.25、C 0.125、D 0.125。</span></p>
+<pre>Merge C and D → node CD = 0.25
+Merge CD and B → node BCD = 0.50
+Merge BCD and A → root = 1
+
+One assignment of bits:
+A = 0
+B = 10
+C = 110
+D = 111
+
+Lavg = 1(0.5) + 2(0.25) + 3(0.125) + 3(0.125) = 1.75 bits</pre>
+<p><span class="lang-en">Any other prefix code with the same lengths is acceptable. The two symbols of probability 0.125 may swap the last bit.</span><span class="sep"> — </span><span class="lang-zh zh">同樣長度的其他前綴碼也可以。兩個機率 0.125 的符號可以把最後一個 bit 對調。</span></p>
+<p><b>(c)</b></p>
+<pre>C = 8 / 1.75 = 32/7 ≈ 4.57
+R = 1 − 1.75/8 = 1 − 0.21875 = 0.78125</pre>
+<p><span class="lang-en">Shannon: Lavg ≥ H, and some code can get down to H. Here Lavg = H = 1.75, which is allowed. These probabilities are powers of 1/2, so a binary tree meets the bound. The slide’s longer example sits just above H (Lavg = 2.2, H = 2.14) for the same reason: it cannot go under H.</span><span class="sep"> — </span><span class="lang-zh zh">Shannon：Lavg ≥ H，而且有的碼可以到達 H。這裡 Lavg = H = 1.75，允許。這些機率是 1/2 的冪，二元樹可以碰到下界。投影片較長的例子停在 H 的上面一點（Lavg = 2.2，H = 2.14），理由相同：不能低於 H。</span></p>
+</div>
+</details>
+
+<p class="foot"><span class="lang-en">Practice only, grounded in lecture 7, lecture 8 part 1, lecture 9 (spectral; syllabus week 10), lecture 10 (matching; syllabus week 11), lecture 11 part 2, lecture 12, and lecture 13. Week 14 slides were not posted. If a formula here disagrees with the slide, follow the slide.</span><span class="sep"> </span><span class="lang-zh zh">只是練習，依據 lecture 7、lecture 8 part 1、lecture 9（頻譜；大綱第 10 週）、lecture 10（匹配；大綱第 11 週）、lecture 11 part 2、lecture 12、lecture 13。第 14 週投影片沒有公布。若和投影片不一致，以投影片為準。</span><br><a href="final_exam_practice_2.html">模擬卷（二）</a> · <a href="index.html">回到這一科</a></p>
+<script src="final.js"></script>
+</body>
+</html>

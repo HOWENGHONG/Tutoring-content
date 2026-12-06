@@ -8,8 +8,8 @@
 </head>
 <body class="mode-both has-clock">
 <h1>CISC3011 — 1 小時考試速記</h1>
-<div class="subtitle"><span class="lang-en">Weeks 7–13, read against the clock. Week 14 has no slides.</span><span class="sep"> · </span><span class="lang-zh zh">第 7–13 週，對著鐘讀。第 14 週沒有投影片。</span></div>
-<p class="hint"><a href="index.html">← 這一科</a> · <a href="dip_final_notes.html">完整筆記</a> · <a href="dip_final_cheatsheet.html">重點</a> · <a href="dip_final_vocabulary.html">生字</a> · <a href="final_mock_test_1.html">模擬（一）</a> · <a href="final_mock_test_2.html">模擬（二）</a> · <a href="dip_practice_answers.html">練習卷詳解</a></p>
+<div class="subtitle"><span class="lang-en">One hour, aimed at a 3-hour paper that is half indefinite-choice and half written.</span><span class="sep"> · </span><span class="lang-zh zh">一小時，對準 3 小時、一半不定項、一半筆試的卷。</span></div>
+<p class="hint"><a href="index.html">← 這一科</a> · <a href="final_exam_practice_1.html">模擬卷（一）</a> · <a href="final_exam_practice_2.html">模擬卷（二）</a> · <a href="dip_final_notes.html">完整筆記</a> · <a href="dip_final_cheatsheet.html">重點</a> · <a href="dip_final_vocabulary.html">生字</a> · <a href="final_mock_test_1.html">補充單選</a></p>
 <div class="toggle-bar">
   <span class="toggle-label">Display 顯示：</span>
   <button id="btn-both" class="active" type="button" onclick="setMode('both')">中英對照 Both</button>
@@ -17,9 +17,9 @@
   <button id="btn-zh" type="button" onclick="setMode('zh')">中文 Only</button>
 </div>
 <div class="note-box">
-  <span class="lang-en">Press start and follow the minute marks. If a block runs long, keep the bold formula and move on. The last five minutes are eight checks. Final logistics on the matching lecture: 7 Dec 2026, 19:00, 3 hours, topics after week 6 that were lectured. These checks are practice, not the paper.</span>
+  <span class="lang-en">Press start and follow the minute marks. If a block runs long, keep the bold formula and move on. The real sitting is 3 hours: Part A is 10 indefinite-choice items, 5 points each, and Part B is four written questions worth 12, 12, 13, 13. Spend the extra time on lecture 9 (DFT, ILPF, IHPF, ringing), lecture 10 (the 128-d descriptor and the dominant orientation), and week 12 (RGB versus HSI). Weeks 1–6 and Eigenfaces are not this paper. Week 14 has no slides. These checks are practice.</span>
   <span class="sep"> </span>
-  <span class="lang-zh zh">按開始，對著分鐘讀。某一節超時，就只留粗體公式，跳去下一節。最後五分鐘是八題。Matching 講義上的期末：2026 年 12 月 7 日 19:00、3 小時，範圍是第 6 週之後講義有講的內容。這八題是練習，不是真題。</span>
+  <span class="lang-zh zh">按開始，對著分鐘讀。某一節超時，就只留粗體公式，跳去下一節。真正坐下是 3 小時：Part A 十題不定項、每題 5 分，Part B 四題筆試、12、12、13、13 分。多出來的時間放在 lecture 9（DFT、ILPF、IHPF、ringing）、lecture 10（128 維描述子和主方向），以及第 12 週（RGB 對 HSI）。第 1–6 週和 Eigenfaces 不是這份卷。第 14 週沒有投影片。這八題是練習。</span>
 </div>
 <div class="clock" id="clock">
   <div>
@@ -33,65 +33,68 @@
   </div>
 </div>
 
-<h2 id="plan"><span class="lang-en">How to spend the hour</span><span class="sep"> · </span><span class="lang-zh zh">這一小時怎麼排</span><span class="timebox">0–2′</span></h2>
+<h2 id="plan"><span class="lang-en">How to spend the hour</span><span class="sep"> · </span><span class="lang-zh zh">這一小時怎麼排</span><span class="timebox">0–3′</span></h2>
 <div class="plan">
-  <a href="#traps"><b>2–8′</b><span class="lang-en">Traps</span><span class="sep"> · </span><span class="lang-zh zh">易混</span></a>
-  <a href="#w7"><b>8–16′</b><span class="lang-en">Lines, Harris</span><span class="sep"> · </span><span class="lang-zh zh">線與 Harris</span></a>
-  <a href="#w8"><b>16–22′</b><span class="lang-en">Scale space</span><span class="sep"> · </span><span class="lang-zh zh">尺度空間</span></a>
-  <a href="#w10"><b>22–32′</b><span class="lang-en">DFT</span><span class="sep"> · </span><span class="lang-zh zh">頻譜</span></a>
-  <a href="#w11"><b>32–40′</b><span class="lang-en">Matching</span><span class="sep"> · </span><span class="lang-zh zh">匹配</span></a>
-  <a href="#comp"><b>40–46′</b><span class="lang-en">Compression</span><span class="sep"> · </span><span class="lang-zh zh">壓縮</span></a>
-  <a href="#w12"><b>46–52′</b><span class="lang-en">Color</span><span class="sep"> · </span><span class="lang-zh zh">色彩</span></a>
+  <a href="#traps"><b>3–8′</b><span class="lang-en">Traps</span><span class="sep"> · </span><span class="lang-zh zh">易混</span></a>
+  <a href="#w7"><b>8–13′</b><span class="lang-en">Lines, Harris</span><span class="sep"> · </span><span class="lang-zh zh">線與 Harris</span></a>
+  <a href="#w8"><b>13–17′</b><span class="lang-en">Scale space</span><span class="sep"> · </span><span class="lang-zh zh">尺度空間</span></a>
+  <a href="#w10"><b>17–29′</b><span class="lang-en">Lecture 9 DFT</span><span class="sep"> · </span><span class="lang-zh zh">頻譜</span></a>
+  <a href="#w11"><b>29–39′</b><span class="lang-en">SIFT 128</span><span class="sep"> · </span><span class="lang-zh zh">匹配</span></a>
+  <a href="#comp"><b>39–43′</b><span class="lang-en">Compression</span><span class="sep"> · </span><span class="lang-zh zh">壓縮</span></a>
+  <a href="#w12"><b>43–52′</b><span class="lang-en">RGB vs HSI</span><span class="sep"> · </span><span class="lang-zh zh">色彩</span></a>
   <a href="#w13"><b>52–57′</b><span class="lang-en">Restoration</span><span class="sep"> · </span><span class="lang-zh zh">修復</span></a>
   <a href="#quiz"><b>57–60′</b><span class="lang-en">8 checks</span><span class="sep"> · </span><span class="lang-zh zh">8 題</span></a>
 </div>
 
-<h2 id="traps"><span class="lang-en">Split these first</span><span class="sep"> · </span><span class="lang-zh zh">先把這幾組分開</span><span class="timebox">2–8′</span></h2>
+<h2 id="traps"><span class="lang-en">Split these first</span><span class="sep"> · </span><span class="lang-zh zh">先把這幾組分開</span><span class="timebox">3–8′</span></h2>
 <div class="trap"><b>Slope line vs vertical line.</b> <span class="lang-en">y = kx + d dies when the line is vertical. ρ = x cos θ + y sin θ does not.</span><span class="sep"> — </span><span class="lang-zh zh">y = kx + d 遇到垂直線就失效。ρ = x cos θ + y sin θ 不會。</span></div>
-<div class="trap"><b>1D DFT vs 2D DFT.</b> <span class="lang-en">This lecture puts 1/N on the forward 1D transform and 1/(MN) on the inverse 2D transform. The forward exponent is negative in both.</span><span class="sep"> — </span><span class="lang-zh zh">這一講把 1/N 放在一維的正向，把 1/(MN) 放在二維的反向。兩邊的正向指數都是負的。</span></div>
+<div class="trap"><b>1D DFT vs 2D DFT.</b> <span class="lang-en">This lecture puts 1/N on the forward 1D transform and 1/(MN) on the inverse 2D transform. The forward exponent is negative in both. F(0,0) is the sum, not the average.</span><span class="sep"> — </span><span class="lang-zh zh">這一講把 1/N 放在一維的正向，把 1/(MN) 放在二維的反向。兩邊的正向指數都是負的。F(0,0) 是總和，不是平均。</span></div>
+<div class="trap"><b>ILPF vs IHPF.</b> <span class="lang-en">Ideal low-pass blurs and rings. Ideal high-pass removes the center and keeps edges. A larger high-pass cutoff removes more. Butterworth’s gentler slope is there to avoid ringing. The slide does not say Gibbs.</span><span class="sep"> — </span><span class="lang-zh zh">理想低通又糊又 ringing。理想高通拿掉中心、留下邊緣。高通的截止越大，拿掉越多。Butterworth 較緩的斜率是用來避開 ringing。投影片沒有寫 Gibbs。</span></div>
 <div class="trap"><b>Harris vs scale.</b> <span class="lang-en">Harris survives a brightness offset, a shift and a rotation. It does not survive scaling. Harris-Laplacian is the fix, and it is week 8 part 1 only.</span><span class="sep"> — </span><span class="lang-zh zh">Harris 扛得住亮度平移、平移和旋轉。扛不住縮放。Harris-Laplacian 是補法，而且只在第 8 週 part 1。</span></div>
 <div class="trap"><b>Salt vs pepper.</b> <span class="lang-en">Geometric and harmonic means remove salt and fail on pepper. Positive Q removes pepper. Negative Q removes salt. Max is for pepper, min is for salt.</span><span class="sep"> — </span><span class="lang-zh zh">幾何平均和調和平均去鹽、對胡椒失敗。Q 為正去胡椒。Q 為負去鹽。最大值對胡椒，最小值對鹽。</span></div>
 <div class="trap"><b>Stretch vs rotate.</b> <span class="lang-en">Stretch the image and the spectrum shrinks. Rotate the image and the spectrum rotates by the same angle.</span><span class="sep"> — </span><span class="lang-zh zh">拉長影像，頻譜縮小。旋轉影像，頻譜轉同樣的角度。</span></div>
 <div class="trap"><b>C vs R, and Lavg vs H.</b> <span class="lang-en">C = b/b′ is bigger when the file shrinks. R = 1 − 1/C. Shannon says Lavg cannot go below H.</span><span class="sep"> — </span><span class="lang-zh zh">檔案愈小，C = b/b′ 愈大。R = 1 − 1/C。Shannon 說 Lavg 不能低於 H。</span></div>
+<div class="trap"><b>RGB vs HSI.</b> <span class="lang-en">RGB is monitors and cameras. HSI separates color from gray. Tonal correction and histogram processing are listed under HSI and edit intensity. Color complement is listed under RGB. Equal RGB adjustment does not always change hue, but the HSI route still edits intensity only.</span><span class="sep"> — </span><span class="lang-zh zh">RGB 是螢幕和相機。HSI 把顏色和灰階拆開。Tonal correction 和 histogram processing 列在 HSI，改的是強度。Color complement 列在 RGB。RGB 三通道做同樣的調整不一定會改色相，但 HSI 的做法仍然只改強度。</span></div>
+<div class="trap"><b>SIFT 128 vs “scale only”.</b> <span class="lang-en">4×4×8 = 128, on a 16×16 gradient patch, weighted by magnitude and a window. Rotation invariance is the dominant-orientation peak, then a rotated coordinate system. A second strong peak makes a second feature. Scale comes from the detector.</span><span class="sep"> — </span><span class="lang-zh zh">4×4×8 = 128，取自 16×16 的梯度塊，用幅度和窗加權。旋轉不變是主方向的峰，再把座標轉過去。第二個強峰再產生一個特徵。尺度來自偵測器。</span></div>
 <div class="trap"><b>Analog TV vs ITU.</b> <span class="lang-en">0.299, 0.587, 0.114 is analog television. 0.2125, 0.7154, 0.072 is the ITU digital triple. Equal weights are the average that looks too dark in red and green.</span><span class="sep"> — </span><span class="lang-zh zh">0.299、0.587、0.114 是類比電視。0.2125、0.7154、0.072 是 ITU 數位的三個數。三等分是那個在紅和綠太暗的平均。</span></div>
 <div class="trap"><b>Week 14.</b> <span class="lang-en">No slides. Network facts you can use are the ones inside lecture 13: 27 weights, ReLU, max pooling, FCN, U-Net.</span><span class="sep"> — </span><span class="lang-zh zh">沒有投影片。可以用的網路事實是 lecture 13 裡的：27 個權重、ReLU、max pooling、FCN、U-Net。</span></div>
 
-<h2 id="w7"><span class="lang-en">Week 7</span><span class="sep"> · </span><span class="lang-zh zh">第 7 週</span><span class="timebox">8–16′</span></h2>
+<h2 id="w7"><span class="lang-en">Week 7</span><span class="sep"> · </span><span class="lang-zh zh">第 7 週</span><span class="timebox">8–13′</span></h2>
 <ul class="kp">
   <li><b>Hough duality.</b> <span class="lang-en">Image point ↔ parameter line. Image line ↔ parameter point. Accumulator: increment the whole parameter line. Peak = many points on one image line.</span><span class="sep"> — </span><span class="lang-zh zh">影像點 ↔ 參數線。影像線 ↔ 參數點。累加器：整條參數線都加一。高峰 = 很多點在同一條影像線上。</span></li>
   <li><b>(0,1) and (1,−1).</b> <span class="lang-en">From the five-point example, three lines each. They are y = 1 and y = x − 1.</span><span class="sep"> — </span><span class="lang-zh zh">五點例題，各三條線。它們是 y = 1 和 y = x − 1。</span></li>
   <li><b>Q = det − α trace².</b> <span class="lang-en">α 0.04–0.06. Corner: both eigenvalues large and similar, R large positive. Edge: one eigenvalue dominates, R largely negative. Flat: both small.</span><span class="sep"> — </span><span class="lang-zh zh">α 0.04–0.06。角點：兩個特徵值又大又接近，R 大正。邊緣：一個特徵值獨大，R 大負。平坦：兩個都小。</span></li>
 </ul>
 
-<h2 id="w8"><span class="lang-en">Week 8 part 1</span><span class="sep"> · </span><span class="lang-zh zh">第 8 週 part 1</span><span class="timebox">16–22′</span></h2>
+<h2 id="w8"><span class="lang-en">Week 8 part 1</span><span class="sep"> · </span><span class="lang-zh zh">第 8 週 part 1</span><span class="timebox">13–17′</span></h2>
 <ul class="kp">
   <li><b>Pyramid.</b> <span class="lang-en">G(σ = 1), drop every other pixel, repeat. Laplacian band = Gaussian level minus the blurred or expanded next level. DoG stands in for LoG.</span><span class="sep"> — </span><span class="lang-zh zh">G(σ = 1)，隔點取樣，重複。拉普拉斯頻帶 = 高斯層減去模糊後或放大後的下一層。DoG 用來代替 LoG。</span></li>
   <li><b>t_h = argmax |t ∇² f^t|.</b> <span class="lang-en">That is the characteristic scale. Re-run Harris there until the location stops moving.</span><span class="sep"> — </span><span class="lang-zh zh">那就是特徵尺度。在那裡重跑 Harris，直到位置不再動。</span></li>
 </ul>
 
-<h2 id="w10"><span class="lang-en">Week 10</span><span class="sep"> · </span><span class="lang-zh zh">第 10 週</span><span class="timebox">22–32′</span></h2>
+<h2 id="w10"><span class="lang-en">Lecture 9 spectral</span><span class="sep"> · </span><span class="lang-zh zh">Lecture 9 頻譜</span><span class="timebox">17–29′</span></h2>
 <ul class="kp">
   <li><b>DC and display.</b> <span class="lang-en">F(0,0) = sum of pixels. Center by swapping quadrants. Show log(1+|F|). Half the transform is the conjugate mirror.</span><span class="sep"> — </span><span class="lang-zh zh">F(0,0) = 像素總和。對調象限來置中。顯示 log(1+|F|)。一半是另一半的共軛鏡像。</span></li>
-  <li><b>Filters.</b> <span class="lang-en">Ideal low-pass blurs and rings. Butterworth 1/(1+(x/D)^{2n}) softens it. High-pass keeps edges. Periodic spikes: notch or band-reject.</span><span class="sep"> — </span><span class="lang-zh zh">理想低通又糊又 ringing。Butterworth 1/(1+(x/D)^{2n}) 把截止變緩。高通留邊緣。週期尖峰：notch 或 band-reject。</span></li>
+  <li><b>ILPF / IHPF.</b> <span class="lang-en">ILPF is 1 inside D and 0 outside: blur plus ringing. IHPF is the opposite. The figure’s larger cutoff (D = 30 against D = 5) removes more and can leave only edges. Butterworth, order n, is the gentler slope. Pad filter S to the image size before the DFT product. Syllabus week 10 is this lecture-9 file; there is no week-9 row on the syllabus table.</span><span class="sep"> — </span><span class="lang-zh zh">ILPF 在 D 以內是 1、以外是 0：又糊又 ringing。IHPF 相反。圖上較大的截止（D = 30 對上 D = 5）拿掉更多，可以只留邊緣。Butterworth 的階數 n 是較緩的斜率。DFT 相乘之前先把濾波器 S 補到和影像一樣大。大綱第 10 週就是這份 lecture 9；大綱表沒有第 9 週那一列。</span></li>
   <li><b>Geometry.</b> <span class="lang-en">Spatial stretch ↔ spectral shrink. Spatial rotation ↔ the same spectral rotation.</span><span class="sep"> — </span><span class="lang-zh zh">空間拉長 ↔ 頻譜縮小。空間旋轉 ↔ 頻譜轉同樣的角度。</span></li>
 </ul>
 
-<h2 id="w11"><span class="lang-en">Week 11</span><span class="sep"> · </span><span class="lang-zh zh">第 11 週</span><span class="timebox">32–40′</span></h2>
+<h2 id="w11"><span class="lang-en">Lecture 10 matching</span><span class="sep"> · </span><span class="lang-zh zh">Lecture 10 匹配</span><span class="timebox">29–39′</span></h2>
 <ul class="kp">
   <li><b>Template.</b> <span class="lang-en">Correlation with the flipped template. Subtract the mean. NMS keeps the best non-overlapping peaks. Pyramid for size.</span><span class="sep"> — </span><span class="lang-zh zh">和翻轉的模板做相關。先扣平均。NMS 留下不重疊的高峰。尺寸用金字塔。</span></li>
-  <li><b>SIFT 128. Affine 6. RANSAC.</b> <span class="lang-en">4×4×8 = 128. Affine keeps parallel lines. S = log(1−P)/log(1−g^k). Inliers inside 1–3 pixels. 40 pairs became 11.</span><span class="sep"> — </span><span class="lang-zh zh">4×4×8 = 128。仿射保留平行線。S = log(1−P)/log(1−g^k)。內點在 1–3 像素內。40 對變成 11 對。</span></li>
+  <li><b>SIFT 128 and the dominant orientation.</b> <span class="lang-en">16×16 gradients, local frame, 4×4×8 = 128, weighted by magnitude and a window. Dominant orientation = histogram peak; rotate the axes onto it. A second strong peak emits another feature. Scale comes from detection. Then nearest neighbor. Affine keeps parallel lines (6 DoF). RANSAC: S = log(1−P)/log(1−g^k), inliers inside 1–3 pixels, and the affine figure goes from 40 pairs to 11.</span><span class="sep"> — </span><span class="lang-zh zh">16×16 梯度、局部座標、4×4×8 = 128，用幅度和窗加權。主方向 = 直方圖的峰；把座標轉到它。第二個強峰再產生一個特徵。尺度來自偵測。然後最近鄰。仿射保留平行線（6 個自由度）。RANSAC：S = log(1−P)/log(1−g^k)，內點在 1–3 像素內，仿射那張圖從 40 對變成 11 對。</span></li>
 </ul>
 
-<h2 id="comp"><span class="lang-en">Compression, lecture 11 part 2</span><span class="sep"> · </span><span class="lang-zh zh">壓縮</span><span class="timebox">40–46′</span></h2>
+<h2 id="comp"><span class="lang-en">Compression, lecture 11 part 2</span><span class="sep"> · </span><span class="lang-zh zh">壓縮</span><span class="timebox">39–43′</span></h2>
 <ul class="kp">
   <li><b>1.81 → C ≈ 4.42, R ≈ 0.77.</b> <span class="lang-en">That is the variable-length gray-level example against 8-bit codes. Huffman’s longer example is Lavg 2.2 against H 2.14.</span><span class="sep"> — </span><span class="lang-zh zh">那是可變長度灰階對上 8 bit 碼的例子。Huffman 較長的例子是 Lavg 2.2 對上 H 2.14。</span></li>
   <li><b>62.5% and RLE.</b> <span class="lang-en">Chroma at 1/4 resolution in a 4×4 block. RLE helps binary runs and can hurt a natural photo. rms and the 1–6 viewer scale can disagree.</span><span class="sep"> — </span><span class="lang-zh zh">4×4 區塊裡色度以 1/4 解析度取樣。RLE 幫助二值的連續段，可能傷害自然照片。rms 和 1–6 的觀看分數可能不一致。</span></li>
 </ul>
 
-<h2 id="w12"><span class="lang-en">Week 12</span><span class="sep"> · </span><span class="lang-zh zh">第 12 週</span><span class="timebox">46–52′</span></h2>
+<h2 id="w12"><span class="lang-en">Week 12 — RGB or HSI</span><span class="sep"> · </span><span class="lang-zh zh">第 12 週 — RGB 或 HSI</span><span class="timebox">43–52′</span></h2>
 <ul class="kp">
   <li><b>550 vs 440. CMY = 1 − RGB.</b> <span class="lang-en">Yellow-green is seen best, blue worst. Cone peaks are 610, 560, 430. Cyan is (0,1,1). Chromaticity drops brightness; white equals gray.</span><span class="sep"> — </span><span class="lang-zh zh">黃綠看得最好，藍最差。錐細胞的峰是 610、560、430。青色是 (0,1,1)。色度拿掉亮度；白色等於灰色。</span></li>
-  <li><b>Weights and HSI.</b> <span class="lang-en">ITU 0.2125 / 0.7154 / 0.072. I is the average, S falls as the minimum channel grows. Colorization is L → ab. Albedo is the lighting-free color.</span><span class="sep"> — </span><span class="lang-zh zh">ITU 是 0.2125 / 0.7154 / 0.072。I 是平均，最小通道變大時 S 下降。上色是 L → ab。反照率是不隨光改變的顏色。</span></li>
+  <li><b>Which model to edit.</b> <span class="lang-en">I = (R+G+B)/3 and S = 1 − 3 min/(R+G+B), with H from the degree-valued arccos divided by 360. Tonal correction and histogram processing are the HSI jobs and touch intensity. Color complement is the RGB job. ITU weights are 0.2125 / 0.7154 / 0.072. Colorization is L → ab. Albedo is the lighting-free color.</span><span class="sep"> — </span><span class="lang-zh zh">I = (R+G+B)/3，S = 1 − 3 min/(R+G+B)，H 用度數的 arccos 再除以 360。Tonal correction 和 histogram processing 是 HSI 的工作，動的是強度。Color complement 是 RGB 的工作。ITU 權重是 0.2125 / 0.7154 / 0.072。上色是 L → ab。反照率是不隨光改變的顏色。</span></li>
 </ul>
 
 <h2 id="w13"><span class="lang-en">Week 13</span><span class="sep"> · </span><span class="lang-zh zh">第 13 週</span><span class="timebox">52–57′</span></h2>
@@ -103,15 +106,15 @@
 <h2 id="quiz"><span class="lang-en">Eight checks</span><span class="sep"> · </span><span class="lang-zh zh">八題</span><span class="timebox">57–60′</span></h2>
 <p class="hint"><span class="lang-en">Open only after you answer.</span><span class="sep"> — </span><span class="lang-zh zh">先答再打開。</span></p>
 <details class="sq"><summary>1. <span class="lang-en">Which model represents a vertical line?</span><span class="sep"> — </span><span class="lang-zh zh">哪一個表示得了垂直線？</span></summary><div><span class="lang-en">ρ = x cos θ + y sin θ. Slope-intercept cannot, because k is infinite.</span><span class="sep"> — </span><span class="lang-zh zh">ρ = x cos θ + y sin θ。斜截式不行，因為 k 是無限大。</span></div></details>
-<details class="sq"><summary>2. <span class="lang-en">Where does this lecture put 1/(MN)?</span><span class="sep"> — </span><span class="lang-zh zh">這一講把 1/(MN) 放在哪？</span></summary><div><span class="lang-en">On the inverse 2D transform. The 1D factor 1/N is on the forward transform instead.</span><span class="sep"> — </span><span class="lang-zh zh">放在二維的反向轉換。一維的 1/N 則放在正向。</span></div></details>
+<details class="sq"><summary>2. <span class="lang-en">Where is 1/(MN), and what does a sharp ILPF cutoff do?</span><span class="sep"> — </span><span class="lang-zh zh">1/(MN) 在哪，銳利的 ILPF 截止會怎樣？</span></summary><div><span class="lang-en">1/(MN) is on the inverse 2D transform. The 1D factor 1/N is on the forward transform. A sharp ideal low-pass rings. Butterworth softens that cutoff. F(0,0) is the sum of the samples.</span><span class="sep"> — </span><span class="lang-zh zh">1/(MN) 在二維的反向。一維的 1/N 在正向。銳利的理想低通會 ringing。Butterworth 把截止變緩。F(0,0) 是取樣的和。</span></div></details>
 <details class="sq"><summary>3. <span class="lang-en">Harris and a scaled copy of the same corner.</span><span class="sep"> — </span><span class="lang-zh zh">Harris 和同一個角點的放大版。</span></summary><div><span class="lang-en">Not invariant. Use the Harris-Laplacian characteristic scale.</span><span class="sep"> — </span><span class="lang-zh zh">不變性不成立。用 Harris-Laplacian 的特徵尺度。</span></div></details>
-<details class="sq"><summary>4. <span class="lang-en">SIFT length?</span><span class="sep"> — </span><span class="lang-zh zh">SIFT 多長？</span></summary><div><span class="lang-en">128 = 4×4 cells × 8 orientation bins, on a 16×16 gradient patch.</span><span class="sep"> — </span><span class="lang-zh zh">128 = 4×4 塊 × 8 個方向，取自 16×16 的梯度塊。</span></div></details>
+<details class="sq"><summary>4. <span class="lang-en">SIFT length, and where rotation invariance comes from.</span><span class="sep"> — </span><span class="lang-zh zh">SIFT 多長，旋轉不變從哪來？</span></summary><div><span class="lang-en">128 = 4×4 × 8, on a 16×16 gradient patch in the local frame, weighted by magnitude and a window. Rotation: the dominant-orientation peak, then rotate the coordinate system. A second strong peak makes a second feature.</span><span class="sep"> — </span><span class="lang-zh zh">128 = 4×4 × 8，局部座標裡的 16×16 梯度塊，用幅度和窗加權。旋轉：主方向的峰，再把座標轉過去。第二個強峰再產生一個特徵。</span></div></details>
 <details class="sq"><summary>5. <span class="lang-en">Lavg = 1.81 against 8-bit codes. C and R?</span><span class="sep"> — </span><span class="lang-zh zh">Lavg = 1.81 對上 8 bit。C 和 R？</span></summary><div><span class="lang-en">C = 8/1.81 ≈ 4.42. R = 1 − 1/C ≈ 0.77.</span><span class="sep"> — </span><span class="lang-zh zh">C = 8/1.81 ≈ 4.42。R = 1 − 1/C ≈ 0.77。</span></div></details>
 <details class="sq"><summary>6. <span class="lang-en">Positive Q removes which impulse?</span><span class="sep"> — </span><span class="lang-zh zh">正的 Q 去掉哪一種脈衝？</span></summary><div><span class="lang-en">Pepper. Negative Q removes salt. Geometric and harmonic means do the opposite: salt yes, pepper no.</span><span class="sep"> — </span><span class="lang-zh zh">胡椒。負的 Q 去鹽。幾何平均和調和平均相反：鹽可以，胡椒不行。</span></div></details>
-<details class="sq"><summary>7. <span class="lang-en">ITU grayscale weights?</span><span class="sep"> — </span><span class="lang-zh zh">ITU 的灰階權重？</span></summary><div><span class="lang-en">0.2125, 0.7154, 0.072. The 0.299 / 0.587 / 0.114 triple is analog TV.</span><span class="sep"> — </span><span class="lang-zh zh">0.2125、0.7154、0.072。0.299 / 0.587 / 0.114 是類比電視。</span></div></details>
+<details class="sq"><summary>7. <span class="lang-en">ITU weights, and which model gets a tonal correction?</span><span class="sep"> — </span><span class="lang-zh zh">ITU 權重，以及 tonal correction 用哪一個模型？</span></summary><div><span class="lang-en">ITU is 0.2125, 0.7154, 0.072. Analog TV is 0.299 / 0.587 / 0.114. Tonal correction and histogram processing are listed under HSI and edit intensity. Color complement is listed under RGB.</span><span class="sep"> — </span><span class="lang-zh zh">ITU 是 0.2125、0.7154、0.072。類比電視是 0.299 / 0.587 / 0.114。Tonal correction 和 histogram processing 列在 HSI，改的是強度。Color complement 列在 RGB。</span></div></details>
 <details class="sq"><summary>8. <span class="lang-en">Parameters in one 3×3 filter on RGB?</span><span class="sep"> — </span><span class="lang-zh zh">RGB 上一個 3×3 濾波器有幾個參數？</span></summary><div><span class="lang-en">27 = 3×3×3. That question is on the restoration lecture, not on a missing week-14 deck.</span><span class="sep"> — </span><span class="lang-zh zh">27 = 3×3×3。這題在修復那一講，不在缺席的第 14 週。</span></div></details>
 
-<p class="foot"><span class="lang-en">Then open a mock test.</span><span class="sep"> — </span><span class="lang-zh zh">接著做一份模擬測驗。</span> <a href="final_mock_test_1.html">（一）</a> · <a href="final_mock_test_2.html">（二）</a></p>
+<p class="foot"><span class="lang-en">Then sit one exam-format paper. The 20-question pages are single-best-answer drill, not the reported format.</span><span class="sep"> — </span><span class="lang-zh zh">接著做一份考試形式的模擬卷。那兩份 20 題是單選補充，不是回報的卷面。</span> <a href="final_exam_practice_1.html">卷（一）</a> · <a href="final_exam_practice_2.html">卷（二）</a></p>
 <script src="final.js"></script>
 <script>
 (function(){
