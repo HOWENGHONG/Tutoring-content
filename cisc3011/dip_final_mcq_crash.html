@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>期末不定項選擇｜完整快速拿分複習</title>
+<link rel="stylesheet" href="final.css">
+</head>
+<body class="mode-both">
+<h1>期末不定項選擇｜完整快速拿分複習</h1>
+<div class="subtitle"><span class="lang-en">CISC3011 Digital Image Processing. Part A is the score: 10 indefinite-choice questions.</span><span class="sep"> · </span><span class="lang-zh zh">CISC3011 數位影像處理。分數先放在 Part A：10 題不定項選擇。</span></div>
+<p class="hint"><a href="index.html">← 這一科</a> · <a href="final_exam_practice_1.html">模擬卷（一）</a> · <a href="final_exam_practice_2.html">模擬卷（二）</a> · <a href="dip_final_cheatsheet.html">期末重點／公式總表</a> · <a href="dip_final_hour.html">1 小時考試速記</a> · <a href="dip_final_notes.html">完整筆記</a> · <a href="#quiz">八題自測</a></p>
+<div class="toggle-bar">
+  <span class="toggle-label">Display 顯示：</span>
+  <button id="btn-both" class="active" type="button" onclick="setMode('both')">中英對照 Both</button>
+  <button id="btn-en" type="button" onclick="setMode('en')">English Only</button>
+  <button id="btn-zh" type="button" onclick="setMode('zh')">中文 Only</button>
+</div>
+
+<div class="note-box">
+  <span class="lang-en"><strong>Exam.</strong> 7 December 2026, 19:00 Hong Kong time, 3 hours. Part A: 10 indefinite-choice questions, 5 points each, 50 points. A question may have one answer, several, all of them, or none. Practice as all-or-nothing: a missing choice or an extra choice scores 0. The lectures do not state the official marking rule; in the room, follow the paper. Part B: four written questions, 12, 12, 13 and 13 points, 50 points. This page is for the choice-question score. The formulas are the same ones the written questions use.</span>
+  <span class="sep"> </span>
+  <span class="lang-zh zh"><strong>考試。</strong>2026 年 12 月 7 日 19:00（香港時間），3 小時。Part A：10 題不定項選擇，每題 5 分，共 50 分。可能單選、多選、全選，也可能全不選。練習時按「全對才給分」來練：少選或多選都是 0。官方給分規則講義未寫明，進場以卷面說明為準。Part B：4 題筆試，12、12、13、13 分，共 50 分。本頁以選擇題拿分為主。公式與筆試相同。</span>
+</div>
+<div class="gap">
+  <span class="lang-en"><strong>Study.</strong> Week 7, lines and corners. Week 8, scale space, part 1 only. Lecture 9, the spectrum (syllabus week 10). Lecture 10, matching (syllabus week 11). Lecture 11 part 2, compression — that is not week 8. Week 12, color. Week 13, image restoration, including the network facts that appear in that lecture. <strong>Do not study and do not guess:</strong> weeks 1–6 (midterm scope); Eigenfaces (not taught); week 14, deep learning for digital image processing (slides not posted). <strong>Gaps.</strong> Week 8 is only scale space part 1. Compression is lecture 11 part 2. The syllabus table has no “week 9” row: the spectrum is lecture 9, which is syllabus week 10.</span>
+  <span class="sep"> </span>
+  <span class="lang-zh zh"><strong>要唸。</strong>第 7 週直線與角點。第 8 週尺度空間（僅 part 1）。Lecture 9 頻譜（大綱第 10 週）。Lecture 10 匹配（大綱第 11 週）。Lecture 11 part 2 壓縮（不是第 8 週）。第 12 週色彩。第 13 週影像復原（含該講出現的網路事實）。<strong>不要唸、不要猜：</strong>第 1–6 週（期中範圍）；Eigenfaces（課堂未教）；第 14 週 deep learning for digital image processing（投影片未公布）。<strong>講義缺口。</strong>第 8 週只有 scale space part 1。壓縮在 lecture 11 part 2。大綱表沒有「第 9 週」那一列：頻譜就是 lecture 9，對應大綱第 10 週。</span>
+</div>
+
+<h2 id="four"><span class="lang-en">Write these four before you open the paper</span><span class="sep"> · </span><span class="lang-zh zh">進場先默寫這四組</span></h2>
+<p class="hint"><span class="lang-en">Highest frequency. Do not swap the pairs.</span><span class="sep"> — </span><span class="lang-zh zh">最高頻。不要把兩組對調。</span></p>
+<ul class="kp">
+  <li><b>1.</b> <span class="lang-en">In the 2D DFT, 1/(MN) is on the inverse. In 1D, 1/N is on the forward transform; the inverse has no 1/N, and the exponent sign changes from − to +. Do not swap them.</span><span class="sep"> — </span><span class="lang-zh zh">二維 DFT 的 1/(MN) 在反向。一維的 1/N 在正向，反向沒有 1/N，指數符號由 − 改成 +。不要對調。</span></li>
+  <li><b>2.</b> <span class="lang-en">ILPF blurs and rings. The lecture writes ringing, not Gibbs. IHPF keeps edges; a larger D removes more. The Butterworth low-pass 1/(1+(x/D)<sup>2n</sup>) softens the cutoff.</span><span class="sep"> — </span><span class="lang-zh zh">ILPF 會模糊而且 ringing（講義寫 ringing，不是 Gibbs）。IHPF 留邊緣；D 越大拿掉越多。Butterworth 低通 1/(1+(x/D)<sup>2n</sup>) 把截止變緩。</span></li>
+  <li><b>3.</b> <span class="lang-en">SIFT is 4×4×8 = 128: a 16×16 gradient patch in the local frame, weighted by magnitude and a window. Rotation invariance comes from the dominant-orientation peak, then the coordinates are rotated to it. Scale comes from the detector.</span><span class="sep"> — </span><span class="lang-zh zh">SIFT 是 4×4×8 = 128（局部座標裡 16×16 的梯度塊，用幅度和窗加權）。旋轉不變來自主方向的峰，再把座標轉過去。尺度來自偵測器。</span></li>
+  <li><b>4.</b> <span class="lang-en">RGB is screens and cameras. HSI separates color from gray. Tonal correction and histogram processing are listed under HSI; they edit intensity. Color complement is listed under RGB.</span><span class="sep"> — </span><span class="lang-zh zh">RGB 是螢幕和相機。HSI 把顏色和灰階拆開。Tonal correction 與 histogram processing 列在 HSI，改的是強度。Color complement 列在 RGB。</span></li>
+</ul>
+<div class="plan">
+  <a href="#w7"><b>7</b><span class="lang-en">Lines, Harris</span><span class="sep"> · </span><span class="lang-zh zh">直線與角點</span></a>
+  <a href="#w8"><b>8</b><span class="lang-en">Scale space</span><span class="sep"> · </span><span class="lang-zh zh">尺度空間</span></a>
+  <a href="#w9"><b>L9</b><span class="lang-en">Spectrum</span><span class="sep"> · </span><span class="lang-zh zh">頻譜</span></a>
+  <a href="#w10"><b>L10</b><span class="lang-en">SIFT</span><span class="sep"> · </span><span class="lang-zh zh">匹配</span></a>
+  <a href="#comp"><b>L11</b><span class="lang-en">Compression</span><span class="sep"> · </span><span class="lang-zh zh">壓縮</span></a>
+  <a href="#w12"><b>12</b><span class="lang-en">Color</span><span class="sep"> · </span><span class="lang-zh zh">色彩</span></a>
+  <a href="#w13"><b>13</b><span class="lang-en">Restoration</span><span class="sep"> · </span><span class="lang-zh zh">影像復原</span></a>
+  <a href="#tables"><b>≡</b><span class="lang-en">Three tables</span><span class="sep"> · </span><span class="lang-zh zh">三張對照表</span></a>
+  <a href="#quiz"><b>8</b><span class="lang-en">Self-test</span><span class="sep"> · </span><span class="lang-zh zh">八題自測</span></a>
+</div>
+
+<h2 id="w7"><span class="lang-en">Week 7 — lines and corners</span><span class="sep"> · </span><span class="lang-zh zh">第 7 週　直線與角點</span></h2>
+<ul class="kp">
+  <li><b>Hough.</b> <span class="lang-en">Duality: an image point ↔ a parameter line; an image line ↔ a parameter point. The accumulator adds one along the whole parameter line. A peak means many points lie on the same image line.</span><span class="sep"> — </span><span class="lang-zh zh">Hough 對偶：影像點 ↔ 參數線；影像線 ↔ 參數點。累加器：整條參數線都加一。高峰 = 很多點落在同一條影像線上。</span></li>
+  <li><b>d = −xk + y.</b> <span class="lang-en">The point (x, y) is the parameter line d = −xk + y. If N lines pass through (k′, d′), then N image points lie on y = k′x + d′.</span><span class="sep"> — </span><span class="lang-zh zh">點 (x, y) 對應參數直線 d = −xk + y。有 N 條線經過 (k′, d′)，就表示有 N 個影像點在 y = k′x + d′ 上。</span></li>
+  <li><b>(0, 1), (1, −1).</b> <span class="lang-en">Five-point example: (0, 1) → y = 1, and (1, −1) → y = x − 1. Three votes each.</span><span class="sep"> — </span><span class="lang-zh zh">五點例題：(0, 1) → y = 1，(1, −1) → y = x − 1，各得三票。</span></li>
+  <li><b>Vertical lines.</b> <span class="lang-en">y = kx + d cannot represent a vertical line, because k is infinite. Use ρ = x cos θ + y sin θ. If ρ may be negative, θ is in (−90°, 90°).</span><span class="sep"> — </span><span class="lang-zh zh">y = kx + d 表示不了垂直線（k 為無限大）。改用 ρ = x cos θ + y sin θ。若 ρ 可為負，θ 的範圍是 (−90°, 90°）。</span></li>
+  <li><b>Noise and circles.</b> <span class="lang-en">Noise: threshold at 50% of the maximum, then NMS. A circle of known radius ≡ convolution with a circle. Unknown radius: the 3D parameter (x0, y0, r), or orientation spokes.</span><span class="sep"> — </span><span class="lang-zh zh">雜訊：以最大值的 50% 當門檻，再加上 NMS。已知半徑的圓 ≡ 用圓做卷積。未知半徑：三維參數 (x0, y0, r)，或用方向 spokes。</span></li>
+  <li><b>Harris.</b> <span class="lang-en">Q = det M − α (trace M)². α is from 0.04 to 0.06 (maximum 0.25). A larger α is less sensitive. Two eigenvalues λ that are both large and similar: a corner (the example figure has R &gt; 10000). One large: an edge (the example has R &lt; −10000). Both small: flat.</span><span class="sep"> — </span><span class="lang-zh zh">Harris：Q = det M − α (trace M)²，α 在 0.04 到 0.06（最大 0.25）。α 越大越不敏感。兩個特徵值 λ 又大又接近：角點（例圖 R &gt; 10000）。一個大：邊緣（例圖 R &lt; −10000）。兩個都小：平坦。</span></li>
+  <li><b>What Harris keeps.</b> <span class="lang-en">Harris is invariant to I → I + c, to an image shift, and to rotation. Scale invariance does not hold. Use the Harris-Laplacian characteristic scale.</span><span class="sep"> — </span><span class="lang-zh zh">Harris 對 I → I + c、影像平移和旋轉不變；對尺度不變不成立。要用 Harris-Laplacian 特徵尺度。</span></li>
+</ul>
+<div class="trap"><span class="lang-en"><b>Traps.</b> Slope-intercept cannot represent a vertical line. Harris is not scale-invariant. A larger α is less sensitive. One large λ is an edge, not a corner.</span><span class="sep"> — </span><span class="lang-zh zh"><b>陷阱。</b>斜截式不能表示垂直線。Harris 對尺度不變不成立。α 越大越不敏感。一個 λ 很大是邊緣不是角點。</span></div>
+
+<h2 id="w8"><span class="lang-en">Week 8 — scale space, part 1 only</span><span class="sep"> · </span><span class="lang-zh zh">第 8 週　尺度空間（僅 part 1）</span></h2>
+<ul class="kp">
+  <li><b>Gaussian pyramid.</b> <span class="lang-en">Start from G(σ = 1), subsample every other sample, and repeat. One Laplacian level is one frequency band: G − blur(G), or G<sub>i</sub> − expand(G<sub>i+1</sub>).</span><span class="sep"> — </span><span class="lang-zh zh">高斯金字塔：由 G(σ = 1) 開始，隔點取樣，再重複。拉普拉斯的一層是一個頻帶：G − blur(G)，或 G<sub>i</sub> − expand(G<sub>i+1</sub>)。</span></li>
+  <li><b>LoG and DoG.</b> <span class="lang-en">LoG smooths first, then takes the Laplacian. DoG approximates LoG. The ratios on the lecture figure are 1.75:1 and 1.6:1.</span><span class="sep"> — </span><span class="lang-zh zh">LoG 先平滑再取拉普拉斯。DoG 用來近似 LoG（講義圖上的比是 1.75:1 與 1.6:1）。</span></li>
+  <li><b>Characteristic scale.</b> <span class="lang-en">t<sub>h</sub> = argmax |t · ∇² f<sup>t</sup>(x<sub>h</sub>, y<sub>h</sub>)|. Run Harris again at that scale, until the position stops moving.</span><span class="sep"> — </span><span class="lang-zh zh">特徵尺度：t<sub>h</sub> = argmax |t · ∇² f<sup>t</sup>(x<sub>h</sub>, y<sub>h</sub>)|。再到那個尺度重跑 Harris，直到位置不再移動。</span></li>
+</ul>
+<div class="trap"><span class="lang-en"><b>Traps.</b> Week 8 does not contain compression. LoG smooths first. After the same corner is enlarged, ordinary Harris has no scale invariance.</span><span class="sep"> — </span><span class="lang-zh zh"><b>陷阱。</b>第 8 週不含壓縮。LoG 要先平滑。同一角點放大後，普通 Harris 沒有尺度不變性。</span></div>
+
+<h2 id="w9"><span class="lang-en">Lecture 9 — spectrum and filters (syllabus week 10)</span><span class="sep"> · </span><span class="lang-zh zh">Lecture 9　頻譜與濾波器（大綱第 10 週）</span></h2>
+<ul class="kp">
+  <li><b>Where 1/N sits.</b> <span class="lang-en">1D DFT: 1/N is on the forward sum, and the exponent is −2πi. The inverse has no 1/N, and the sign changes to +. 2D DFT: 1/(MN) is on the inverse. Do not swap these.</span><span class="sep"> — </span><span class="lang-zh zh">一維 DFT：1/N 在正向的和上，指數是 −2πi。反向沒有 1/N，符號改成 +。二維 DFT：1/(MN) 在反向。不要對調。</span></li>
+  <li><b>F(0,0) and the display.</b> <span class="lang-en">F(0,0) is the sum of every pixel. An 8×8 image of all ones has DC = 64. To display: swap quadrants to center the origin, then take log(1+|F|). One half of the spectrum is the conjugate mirror of the other half.</span><span class="sep"> — </span><span class="lang-zh zh">F(0,0) 是所有像素的和。全 1 的 8×8，DC = 64。顯示：先對調象限置中，再取 log(1+|F|)。一半頻譜是另一半的共軛鏡像。</span></li>
+  <li><b>Separable DFT, and the product.</b> <span class="lang-en">A 2D DFT is a 1D DFT along the rows, then a 1D DFT along the columns. Convolution in the spatial domain corresponds to multiplying DFTs. Before the product, zero-pad the filter S until it is the same size as the image M.</span><span class="sep"> — </span><span class="lang-zh zh">二維 DFT = 先對列做一維，再對行做一維。空間域卷積對應 DFT 相乘。相乘前必須先把濾波器 S 補零到和影像 M 一樣大。</span></li>
+  <li><b>512×512 and 32×32.</b> <span class="lang-en">Direct multiplication: 268,435,456 products. The fast DFT: 14,417,920.</span><span class="sep"> — </span><span class="lang-zh zh">512×512 配 32×32：直接乘法 268,435,456 次，快速 DFT 是 14,417,920 次。</span></li>
+  <li><b>ILPF, IHPF, Butterworth.</b> <span class="lang-en">ILPF is 1 inside the cutoff D and 0 outside. It blurs and rings. The lecture’s word is ringing, not Gibbs. IHPF is the opposite. On the figure, D = 30 removes more than D = 5, and can leave only edges. Butterworth low-pass: 1/(1+(x/D)<sup>2n</sup>). The order n softens the cutoff.</span><span class="sep"> — </span><span class="lang-zh zh">ILPF：截止 D 以內是 1，以外是 0；會模糊而且 ringing。講義用詞是 ringing，不是 Gibbs。IHPF 相反；圖上 D = 30 比 D = 5 拿掉更多，可以只留邊緣。Butterworth 低通 1/(1+(x/D)<sup>2n</sup>)，階數 n 把截止變緩。</span></li>
+  <li><b>Stretch and rotate.</b> <span class="lang-en">Stretch in space, and the spectrum shrinks. Rotate in space, and the spectrum rotates by the same angle.</span><span class="sep"> — </span><span class="lang-zh zh">空間拉長，頻譜縮小；空間旋轉，頻譜轉同樣的角度。</span></li>
+  <li><b>Periodic noise.</b> <span class="lang-en">Periodic noise is spikes away from the origin. A notch sets the corresponding rows and columns to 0. Band-reject sets one ring to 0.</span><span class="sep"> — </span><span class="lang-zh zh">週期雜訊：離開原點的尖峰。Notch 把對應的列和行清成 0。Band-reject 把一個環清成 0。</span></li>
+</ul>
+<div class="trap"><span class="lang-en"><b>Traps.</b> 1/(MN) is not on the forward 2D transform. Do not write Gibbs. Stretching the image shrinks the spectrum. Zero-pad before the product. Periodic noise is not the DC spike at the origin.</span><span class="sep"> — </span><span class="lang-zh zh"><b>陷阱。</b>1/(MN) 不在二維正向。不要寫成 Gibbs。拉長影像，頻譜會縮小。相乘前要補零。週期雜訊不是原點上的 DC。</span></div>
+
+<h2 id="w10"><span class="lang-en">Lecture 10 — matching and SIFT (syllabus week 11)</span><span class="sep"> · </span><span class="lang-zh zh">Lecture 10　匹配與 SIFT（大綱第 11 週）</span></h2>
+<ul class="kp">
+  <li><b>Squared error.</b> <span class="lang-en">Minimizing squared error = maximizing correlation = convolution with the flipped template t[−x, −y]. Subtract the mean first, or a bright region wins.</span><span class="sep"> — </span><span class="lang-zh zh">最小化平方誤差 = 最大化相關 = 和翻轉後的模板 t[−x, −y] 做卷積。要先扣平均，否則亮的區域會贏。</span></li>
+  <li><b>NMS and size.</b> <span class="lang-en">NMS: keep the highest score, set the overlaps to 0, and repeat until the highest score that remains is below the threshold. Many sizes → an image pyramid.</span><span class="sep"> — </span><span class="lang-zh zh">NMS：留下最高分，把重疊清成 0，重複直到剩下的最高分低於門檻。很多尺寸 → 影像金字塔。</span></li>
+  <li><b>SIFT, 128.</b> <span class="lang-en">In the local frame, 16×16 gradients, 4×4 cells × 8 orientations = 128, weighted by magnitude and a window. Scale comes from the detector. Rotation: the dominant orientation (the peak of the orientation histogram), then rotate the coordinates to it. A second strong peak produces another feature. Matching uses the nearest neighbor. The slides do not teach the detector list that discards low contrast and edge responses. Do not add that list yourself.</span><span class="sep"> — </span><span class="lang-zh zh">SIFT：局部座標裡 16×16 個梯度，4×4 塊 × 8 個方向 = 128，用幅度和窗加權。尺度來自偵測器。旋轉：主方向（方向直方圖的峰），再把座標轉過去。第二個強峰再產生一個特徵。匹配用最近鄰。投影片沒有教「丟掉低對比與邊緣響應」那份偵測器清單，不要自行補進去。</span></li>
+  <li><b>Affine and RANSAC.</b> <span class="lang-en">Affine: 6 degrees of freedom, and parallel lines stay parallel. RANSAC: S = log(1−P) / log(1−g<sup>k</sup>). ε is usually 1–3 pixels. On the lecture’s affine figure, 40 pairs become 11 pairs.</span><span class="sep"> — </span><span class="lang-zh zh">仿射：6 個自由度，平行線仍然平行。RANSAC：S = log(1−P) / log(1−g<sup>k</sup>)，ε 通常 1–3 像素。講義仿射例圖：40 對變成 11 對。</span></li>
+</ul>
+<div class="trap"><span class="lang-en"><b>Traps.</b> It is not 8×8×8 = 512. Rotation invariance is not “a scale means you can skip the dominant orientation.” If you do not subtract the mean, bright regions win. Do not invent a low-contrast rejection list. Affine is not 8 degrees of freedom, and it does not break parallel lines.</span><span class="sep"> — </span><span class="lang-zh zh"><b>陷阱。</b>不是 8×8×8 = 512。旋轉不變不是「有尺度就不用主方向」。不扣平均，亮區會贏。不要捏造低對比拒絕清單。仿射不是 8 自由度，也不會破壞平行線。</span></div>
+
+<h2 id="comp"><span class="lang-en">Compression — lecture 11 part 2</span><span class="sep"> · </span><span class="lang-zh zh">壓縮　Lecture 11 part 2</span></h2>
+<ul class="kp">
+  <li><b>C and R.</b> <span class="lang-en">C = b/b′, R = 1 − 1/C. Variable-length grayscale example: Lavg = 1.81 against 8 bits, so C = 8/1.81 ≈ 4.42 and R ≈ 0.77.</span><span class="sep"> — </span><span class="lang-zh zh">C = b/b′，R = 1 − 1/C。可變長度灰階例子：Lavg = 1.81（對上 8 bit）→ C = 8/1.81 ≈ 4.42，R ≈ 0.77。</span></li>
+  <li><b>I, H, Huffman.</b> <span class="lang-en">I = −log<sub>2</sub> P. H = −Σ p log<sub>2</sub> p. Shannon: Lavg ≥ H. Lavg cannot go below H. The longer Huffman example: Lavg = 2.2, H = 2.14.</span><span class="sep"> — </span><span class="lang-zh zh">I = −log<sub>2</sub> P。H = −Σ p log<sub>2</sub> p。Shannon：Lavg ≥ H，不能低於 H。Huffman 較長例子：Lavg = 2.2，H = 2.14。</span></li>
+  <li><b>Redundancy and the encoder.</b> <span class="lang-en">Three redundancies: coding, spatial/temporal, and irrelevant information. Quantization is irreversible. Encoder: mapper, then quantizer, then symbol coder.</span><span class="sep"> — </span><span class="lang-zh zh">三種冗餘：編碼、空間／時間、無關資訊（irrelevant）。量化不可逆。編碼器：mapper，然後 quantizer，然後 symbol coder。</span></li>
+  <li><b>Chroma, RLE, rms.</b> <span class="lang-en">4×4-block chroma sampled at 1/4 resolution saves 62.5%. RLE suits binary runs; a natural image can instead get larger. rms = 14.17 can look worse than rms = 15.67.</span><span class="sep"> — </span><span class="lang-zh zh">4×4 區塊色度以 1/4 解析度取樣，省 62.5%。RLE 適合二值連續段；自然影像可能反而變大。rms = 14.17 看起來可以比 rms = 15.67 更差。</span></li>
+</ul>
+<div class="trap"><span class="lang-en"><b>Traps.</b> Lavg cannot go below H. Quantization is irreversible. The encoder order cannot be rearranged. RLE is not better for every natural image. A smaller rms is not necessarily better looking. Compression is not week 8.</span><span class="sep"> — </span><span class="lang-zh zh"><b>陷阱。</b>Lavg 不能低於 H。量化不可逆。編碼器順序不能亂。RLE 不是對所有自然影像都更好。rms 較小不一定看起來更好。壓縮不是第 8 週。</span></div>
+
+<h2 id="w12"><span class="lang-en">Week 12 — color</span><span class="sep"> · </span><span class="lang-zh zh">第 12 週　色彩</span></h2>
+<ul class="kp">
+  <li><b>What the eye sees.</b> <span class="lang-en">Seen best: yellow-green, 550 nm. Seen worst: blue, 440 nm. Cone peaks: L 610, M 560, S 430 nm. About 6–7 million cones.</span><span class="sep"> — </span><span class="lang-zh zh">看得最好：黃綠 550 nm。最差：藍 440 nm。錐細胞峰：L 610、M 560、S 430 nm。約 6–7 百萬個錐細胞。</span></li>
+  <li><b>Chromaticity.</b> <span class="lang-en">Chromaticity ignores brightness: x = X/(X+Y+Z), y = Y/(X+Y+Z). White and gray have the same chromaticity. Y is luminance. Metamers share the same tristimulus values. The gamut of three primaries is a triangle, and it cannot make every color.</span><span class="sep"> — </span><span class="lang-zh zh">色度不管亮度：x = X/(X+Y+Z)，y = Y/(X+Y+Z)。白色和灰色色度相同。Y 是輝度。同色異譜（metamers）三刺激值相同。三原色色域是三角形，做不出所有顏色。</span></li>
+  <li><b>CMY and HSI.</b> <span class="lang-en">[C, M, Y] = 1 − [R, G, B]. Cyan is (0, 1, 1). HSI: I = (R+G+B)/3, S = 1 − 3 min(R,G,B)/(R+G+B), and H is arccos in degrees, then divided by 360.</span><span class="sep"> — </span><span class="lang-zh zh">[C, M, Y] = 1 − [R, G, B]。青色是 (0, 1, 1)。HSI：I = (R+G+B)/3，S = 1 − 3 min(R,G,B)/(R+G+B)，H 用度數的 arccos 再除以 360。</span></li>
+  <li><b>Which model does the job.</b> <span class="lang-en">RGB is used for screens and cameras. HSI separates color from gray. Tonal correction and histogram processing are HSI jobs; they edit intensity. Color complement is an RGB job. The same adjustment on all three RGB channels does not necessarily change hue. The HSI method still edits intensity only.</span><span class="sep"> — </span><span class="lang-zh zh">RGB 用於螢幕和相機。HSI 把顏色和灰階拆開。Tonal correction 與 histogram processing 是 HSI 的工作，改強度。Color complement 是 RGB 的工作。對 RGB 三通道做同樣的調整，不一定會改色相；HSI 的做法仍然只改強度。</span></li>
+  <li><b>Grayscale weights.</b> <span class="lang-en">A direct average is too dark in red and in green. Analog television: 0.299, 0.587, 0.114. ITU digital: 0.2125, 0.7154, 0.072.</span><span class="sep"> — </span><span class="lang-zh zh">直接平均灰階在紅和綠會太暗。類比電視：0.299、0.587、0.114。ITU 數位：0.2125、0.7154、0.072。</span></li>
+  <li><b>Colorization and the intrinsic image.</b> <span class="lang-en">Colorization predicts ab from L. An intrinsic image is albedo (reflectance that does not change with the light) plus shading. It can also output depth and normals.</span><span class="sep"> — </span><span class="lang-zh zh">上色 colorization：由 L 預測 ab。本質影像：反照率（albedo，不隨光改變的反射率）加上陰影，也可以再輸出深度和法線。</span></li>
+</ul>
+<div class="trap"><span class="lang-en"><b>Traps.</b> Do not swap the ITU weights with the analog-television weights. Tonal correction is not listed under RGB. Three primaries cannot express every visible color. White and gray have the same chromaticity.</span><span class="sep"> — </span><span class="lang-zh zh"><b>陷阱。</b>不要把 ITU 和類比電視權重對調。Tonal correction 不列在 RGB。三原色不能表達全部可見色。白色與灰色色度相同。</span></div>
+
+<h2 id="w13"><span class="lang-en">Week 13 — restoration, and the network facts from that lecture</span><span class="sep"> · </span><span class="lang-zh zh">第 13 週　影像復原（含該講的網路事實）</span></h2>
+<ul class="kp">
+  <li><b>The model.</b> <span class="lang-en">g = h ⊗ f + η. When H is the identity system, only additive noise remains.</span><span class="sep"> — </span><span class="lang-zh zh">g = h ⊗ f + η。當 H 是單位系統時，只剩加性雜訊。</span></li>
+  <li><b>Means.</b> <span class="lang-en">The geometric mean and the harmonic mean can remove salt, and they fail on pepper. The order-Q mean (反比 Q): positive Q removes pepper, negative Q removes salt. Q = 0 is the arithmetic mean. Q = −1 is the harmonic mean. The maximum is for pepper. The minimum is for salt. A repeated 3×3 median clears salt-and-pepper and adds blur. Alpha-trim drops d/2 from each end. Geometric-mean example: (5·16·22·6·3·18·12·3·15)<sup>1/9</sup> = 8.77.</span><span class="sep"> — </span><span class="lang-zh zh">幾何平均與調和平均可以去鹽，對胡椒失敗。反比 Q 均值：Q 為正去胡椒，Q 為負去鹽；Q = 0 是算術平均，Q = −1 是調和平均。最大值對胡椒，最小值對鹽。重複 3×3 中位數會清椒鹽但增加模糊。Alpha-trim 兩端各丟 d/2。幾何平均例子：(5·16·22·6·3·18·12·3·15)<sup>1/9</sup> = 8.77。</span></li>
+  <li><b>Stripes and motion.</b> <span class="lang-en">The stripe direction is perpendicular to the bright spots in the spectrum. Motion blur: x0 = at/T, y0 = bt/T. On the figure, a = b = 0.1 and T = 1.</span><span class="sep"> — </span><span class="lang-zh zh">條紋方向和頻譜亮點垂直。運動模糊：x0 = at/T，y0 = bt/T，圖上 a = b = 0.1、T = 1。</span></li>
+  <li><b>Network facts, lecture 13.</b> <span class="lang-en">These are from lecture 13, not from week 14. On a 3-channel input, each 3×3 filter has 27 weights. ReLU is max(0, F). Max pooling survives a small shift. FCN and U-Net concatenate maps of the same shape. Week 14 has no slides.</span><span class="sep"> — </span><span class="lang-zh zh">講義裡的網路事實（lecture 13，不是第 14 週）：3 通道輸入上每一個 3×3 濾波器有 27 個權重。ReLU 是 max(0, F)。Max pooling 扛得住小平移。FCN、U-Net 把形狀相同的圖拼接起來。第 14 週沒有投影片。</span></li>
+</ul>
+<div class="trap"><span class="lang-en"><b>Traps.</b> The geometric and harmonic means cannot remove pepper. Positive Q is not “remove salt.” Max is not “remove salt.” The 27 weights, ReLU, pooling and U-Net were not saved for week 14. Stripes and the spectral bright spots are perpendicular, not parallel.</span><span class="sep"> — </span><span class="lang-zh zh"><b>陷阱。</b>幾何／調和平均不能去胡椒。正 Q 不是去鹽。max 不是去鹽。27／ReLU／pooling／U-Net 不是第 14 週才教。條紋與頻譜亮點垂直，不是平行。</span></div>
+<div class="gap">
+  <span class="lang-en"><strong>Week 14.</strong> The syllabus names deep learning for digital image processing. Those slides were not posted. Do not guess, and do not fill the week from a generic deep-learning textbook. The only network facts on this page are the lecture 13 list: 27 weights, ReLU, max pooling, FCN, U-Net.</span>
+  <span class="sep"> </span>
+  <span class="lang-zh zh"><strong>第 14 週。</strong>大綱寫了 deep learning for digital image processing。投影片未公布。不要猜，也不要用通用深度學習教科書填這一週。本頁的網路事實只有 lecture 13 那一列：27 個權重、ReLU、max pooling、FCN、U-Net。</span>
+</div>
+
+<h2 id="tables"><span class="lang-en">Three comparison tables</span><span class="sep"> · </span><span class="lang-zh zh">三張對照表</span></h2>
+
+<h3><span class="lang-en">1D / 2D DFT</span><span class="sep"> · </span><span class="lang-zh zh">一維 / 二維 DFT</span></h3>
+<div class="tw"><table>
+  <tr>
+    <th><span class="lang-en">Transform</span><span class="sep"> · </span><span class="lang-zh zh">變換</span></th>
+    <th><span class="lang-en">Where the factor sits</span><span class="sep"> · </span><span class="lang-zh zh">因子放哪</span></th>
+    <th><span class="lang-en">Remember with it</span><span class="sep"> · </span><span class="lang-zh zh">一起記住</span></th>
+  </tr>
+  <tr>
+    <td><span class="lang-en">1D</span><span class="sep"> · </span><span class="lang-zh zh">一維</span></td>
+    <td><span class="lang-en">1/N is on the forward transform. The inverse has no 1/N. Forward exponent −2πi; the inverse changes it to +.</span><span class="sep"><br></span><span class="lang-zh zh">1/N 在正向；反向沒有 1/N。正向 −2πi，反向改成 +。</span></td>
+    <td><span class="lang-en">F(0,0) is the sum of the samples.</span><span class="sep"><br></span><span class="lang-zh zh">F(0,0) 是取樣總和。</span></td>
+  </tr>
+  <tr>
+    <td><span class="lang-en">2D</span><span class="sep"> · </span><span class="lang-zh zh">二維</span></td>
+    <td><span class="lang-en">1/(MN) is on the inverse.</span><span class="sep"><br></span><span class="lang-zh zh">1/(MN) 在反向。</span></td>
+    <td><span class="lang-en">F(0,0) is the sum of every pixel. All-ones 8×8 → DC = 64. Display: swap quadrants, then log(1+|F|). One half is the conjugate mirror.</span><span class="sep"><br></span><span class="lang-zh zh">F(0,0) 是全部像素的和；全 1 的 8×8 → DC = 64。顯示：對調象限再 log(1+|F|)；一半是共軛鏡像。</span></td>
+  </tr>
+</table></div>
+
+<h3><span class="lang-en">Salt and pepper</span><span class="sep"> · </span><span class="lang-zh zh">鹽與胡椒</span></h3>
+<div class="tw"><table>
+  <tr>
+    <th><span class="lang-en">Filter</span><span class="sep"> · </span><span class="lang-zh zh">方法</span></th>
+    <th><span class="lang-en">What it does</span><span class="sep"> · </span><span class="lang-zh zh">效果</span></th>
+  </tr>
+  <tr>
+    <td><span class="lang-en">Geometric mean, harmonic mean</span><span class="sep"><br></span><span class="lang-zh zh">幾何平均、調和平均</span></td>
+    <td><span class="lang-en">Salt can be removed. Pepper fails.</span><span class="sep"><br></span><span class="lang-zh zh">去鹽可以，去胡椒失敗。</span></td>
+  </tr>
+  <tr>
+    <td><span class="lang-en">Order-Q mean (反比 Q)</span><span class="sep"><br></span><span class="lang-zh zh">反比 Q</span></td>
+    <td><span class="lang-en">Negative Q removes salt. Positive Q removes pepper. Q = 0 is the arithmetic mean. Q = −1 is the harmonic mean.</span><span class="sep"><br></span><span class="lang-zh zh">Q 為負去鹽，Q 為正去胡椒。Q = 0 是算術平均，Q = −1 是調和平均。</span></td>
+  </tr>
+  <tr>
+    <td><span class="lang-en">Maximum / minimum</span><span class="sep"><br></span><span class="lang-zh zh">最大值 / 最小值</span></td>
+    <td><span class="lang-en">Maximum removes pepper. Minimum removes salt.</span><span class="sep"><br></span><span class="lang-zh zh">最大值去胡椒，最小值去鹽。</span></td>
+  </tr>
+  <tr>
+    <td><span class="lang-en">Median</span><span class="sep"><br></span><span class="lang-zh zh">中位數</span></td>
+    <td><span class="lang-en">Clears both. Repeating it adds blur. The lecture’s repeated filter is 3×3.</span><span class="sep"><br></span><span class="lang-zh zh">兩者都能清，重複會變模糊。講義寫的是重複 3×3。</span></td>
+  </tr>
+</table></div>
+
+<h3><span class="lang-en">RGB / HSI / weights</span><span class="sep"> · </span><span class="lang-zh zh">RGB / HSI / 權重</span></h3>
+<div class="tw"><table>
+  <tr>
+    <th><span class="lang-en">Item</span><span class="sep"> · </span><span class="lang-zh zh">項目</span></th>
+    <th><span class="lang-en">Where it belongs</span><span class="sep"> · </span><span class="lang-zh zh">列在哪</span></th>
+  </tr>
+  <tr>
+    <td><span class="lang-en">Screens and cameras</span><span class="sep"><br></span><span class="lang-zh zh">螢幕、相機</span></td>
+    <td>RGB</td>
+  </tr>
+  <tr>
+    <td><span class="lang-en">Separate color from gray</span><span class="sep"><br></span><span class="lang-zh zh">把顏色和灰階拆開</span></td>
+    <td>HSI</td>
+  </tr>
+  <tr>
+    <td><span class="lang-en">Tonal correction, histogram processing</span><span class="sep"><br></span><span class="lang-zh zh">Tonal correction、histogram processing</span></td>
+    <td><span class="lang-en">Listed under HSI. They edit intensity.</span><span class="sep"><br></span><span class="lang-zh zh">列在 HSI，改強度。</span></td>
+  </tr>
+  <tr>
+    <td><span class="lang-en">Color complement</span><span class="sep"><br></span><span class="lang-zh zh">Color complement</span></td>
+    <td><span class="lang-en">Listed under RGB.</span><span class="sep"><br></span><span class="lang-zh zh">列在 RGB。</span></td>
+  </tr>
+  <tr>
+    <td>CMY</td>
+    <td><span class="lang-en">CMY = 1 − RGB. Cyan is (0, 1, 1).</span><span class="sep"><br></span><span class="lang-zh zh">CMY = 1 − RGB；青色 (0, 1, 1)。</span></td>
+  </tr>
+  <tr>
+    <td><span class="lang-en">Analog television</span><span class="sep"><br></span><span class="lang-zh zh">類比電視</span></td>
+    <td>0.299、0.587、0.114</td>
+  </tr>
+  <tr>
+    <td><span class="lang-en">ITU digital</span><span class="sep"><br></span><span class="lang-zh zh">ITU 數位</span></td>
+    <td>0.2125、0.7154、0.072</td>
+  </tr>
+  <tr>
+    <td><span class="lang-en">Direct average</span><span class="sep"><br></span><span class="lang-zh zh">直接平均</span></td>
+    <td><span class="lang-en">Too dark in red and in green.</span><span class="sep"><br></span><span class="lang-zh zh">在紅和綠會太暗。</span></td>
+  </tr>
+  <tr>
+    <td><span class="lang-en">Colorization</span><span class="sep"><br></span><span class="lang-zh zh">上色</span></td>
+    <td><span class="lang-en">L → ab.</span><span class="sep"><br></span><span class="lang-zh zh">L → ab。</span></td>
+  </tr>
+</table></div>
+
+<h2 id="quiz"><span class="lang-en">Eight checks — answer, then open</span><span class="sep"> · </span><span class="lang-zh zh">八題自測　先答再打開</span></h2>
+<p class="hint"><span class="lang-en">Practice the choice section as all-or-nothing. These eight are the pairs that get swapped.</span><span class="sep"> — </span><span class="lang-zh zh">選擇題按全對才給分來練。這八題就是最容易對調的那幾組。</span></p>
+
+<details class="sq">
+  <summary>1. <span class="lang-en">Which model can represent a vertical line?</span><span class="sep"> — </span><span class="lang-zh zh">哪一個模型表示得了垂直線？</span></summary>
+  <div><span class="lang-en">ρ = x cos θ + y sin θ. Slope-intercept cannot, because k is infinite. If ρ may be negative, θ is in (−90°, 90°).</span><span class="sep"> — </span><span class="lang-zh zh">ρ = x cos θ + y sin θ。斜截式不行，因為 k 是無限大。若 ρ 可為負，θ 在 (−90°, 90°）。</span></div>
+</details>
+<details class="sq">
+  <summary>2. <span class="lang-en">Where is 1/(MN)? What does a sharp ILPF cutoff do?</span><span class="sep"> — </span><span class="lang-zh zh">1/(MN) 在哪裡？銳利的 ILPF 截止會怎樣？</span></summary>
+  <div><span class="lang-en">1/(MN) is on the inverse of the 2D DFT. The 1D factor 1/N is on the forward transform. A sharp ideal low-pass rings. That is not what the lecture calls Gibbs. Butterworth softens the cutoff. F(0,0) is the sum of the pixels.</span><span class="sep"> — </span><span class="lang-zh zh">1/(MN) 在二維 DFT 的反向。一維的 1/N 在正向。銳利理想低通會 ringing（不是講義所稱的 Gibbs）。Butterworth 把截止變緩。F(0,0) 是像素的和。</span></div>
+</details>
+<details class="sq">
+  <summary>3. <span class="lang-en">The same corner is enlarged. Does Harris still have that invariance?</span><span class="sep"> — </span><span class="lang-zh zh">同一個角點被放大後，Harris 還有不變性嗎？</span></summary>
+  <div><span class="lang-en">No. It is invariant to a brightness shift, to an image shift, and to rotation. Scale invariance does not hold. Use t<sub>h</sub> = argmax |t · ∇² f<sup>t</sup>|, then run Harris again at that scale.</span><span class="sep"> — </span><span class="lang-zh zh">沒有。對亮度平移、影像平移和旋轉不變，對尺度不變不成立。用 t<sub>h</sub> = argmax |t · ∇² f<sup>t</sup>|，再在該尺度重跑 Harris。</span></div>
+</details>
+<details class="sq">
+  <summary>4. <span class="lang-en">How long is the SIFT descriptor? Where does rotation invariance come from?</span><span class="sep"> — </span><span class="lang-zh zh">SIFT 描述子多長？旋轉不變從哪裡來？</span></summary>
+  <div><span class="lang-en">128 = 4×4×8, a 16×16 gradient patch, weighted by magnitude and a window. Rotation: the dominant-orientation peak, then rotate the coordinates to it. A second strong peak produces another feature. Scale comes from the detector.</span><span class="sep"> — </span><span class="lang-zh zh">128 = 4×4×8，16×16 梯度塊，幅度和窗加權。旋轉：主方向的峰，再把座標轉過去。第二個強峰再產生一個特徵。尺度來自偵測器。</span></div>
+</details>
+<details class="sq">
+  <summary>5. <span class="lang-en">Lavg = 1.81 against 8-bit codes. C and R?</span><span class="sep"> — </span><span class="lang-zh zh">Lavg = 1.81，對上 8 bit，C 和 R？</span></summary>
+  <div><span class="lang-en">C = 8/1.81 ≈ 4.42. R = 1 − 1/C ≈ 0.77. Also the Huffman pair: Lavg = 2.2, H = 2.14. Lavg cannot go below H.</span><span class="sep"> — </span><span class="lang-zh zh">C = 8/1.81 ≈ 4.42。R = 1 − 1/C ≈ 0.77。另記 Huffman：Lavg = 2.2，H = 2.14，Lavg 不能低於 H。</span></div>
+</details>
+<details class="sq">
+  <summary>6. <span class="lang-en">Which impulse does a positive Q remove?</span><span class="sep"> — </span><span class="lang-zh zh">正的 Q 去掉哪一種脈衝？</span></summary>
+  <div><span class="lang-en">Pepper. Negative Q removes salt. The geometric and harmonic means do the opposite: salt yes, pepper no. Q = 0 is the arithmetic mean. Q = −1 is the harmonic mean.</span><span class="sep"> — </span><span class="lang-zh zh">胡椒。負的 Q 去鹽。幾何／調和平均相反：鹽可以，胡椒不行。Q = 0 算術平均，Q = −1 調和平均。</span></div>
+</details>
+<details class="sq">
+  <summary>7. <span class="lang-en">ITU weights? Which model is used for tonal correction?</span><span class="sep"> — </span><span class="lang-zh zh">ITU 權重？Tonal correction 用哪一個模型？</span></summary>
+  <div><span class="lang-en">ITU: 0.2125, 0.7154, 0.072. Analog television: 0.299, 0.587, 0.114. Tonal correction and histogram processing are listed under HSI. Color complement is listed under RGB.</span><span class="sep"> — </span><span class="lang-zh zh">ITU 0.2125、0.7154、0.072。類比電視 0.299、0.587、0.114。Tonal correction 與 histogram processing 列在 HSI。Color complement 列在 RGB。</span></div>
+</details>
+<details class="sq">
+  <summary>8. <span class="lang-en">How many parameters does one 3×3 filter on RGB have? Which lecture?</span><span class="sep"> — </span><span class="lang-zh zh">RGB 上一個 3×3 濾波器有幾個參數？屬於哪一講？</span></summary>
+  <div><span class="lang-en">27 = 3×3×3. This is lecture 13, not the unpublished week 14. The same lecture has ReLU = max(0, F), max pooling stable under a small shift, and U-Net concatenating feature maps of the same shape.</span><span class="sep"> — </span><span class="lang-zh zh">27 = 3×3×3。這是 lecture 13，不是未公布的第 14 週。同講還有 ReLU = max(0, F)，max pooling 對小平移穩定，U-Net 拼接相同形狀特徵圖。</span></div>
+</details>
+
+<h2 id="door"><span class="lang-en">At the door</span><span class="sep"> · </span><span class="lang-zh zh">考場提醒</span></h2>
+<ul>
+  <li><span class="lang-en">On an indefinite-choice item, judge every option true or false. Practice as all-correct-to-score.</span><span class="sep"> — </span><span class="lang-zh zh">不定項把每個選項當對錯判斷。練習按全對才給分。</span></li>
+  <li><span class="lang-en">The highest-frequency pairs are DFT, SIFT, ILPF/ringing, Harris and scale, salt and pepper, RGB/HSI, and the ITU weights.</span><span class="sep"> — </span><span class="lang-zh zh">DFT、SIFT、ILPF/ringing、Harris 尺度、鹽與胡椒、RGB/HSI、ITU 權重是最高頻對照點。</span></li>
+  <li><span class="lang-en">Weeks 1–6 and Eigenfaces are not on this final.</span><span class="sep"> — </span><span class="lang-zh zh">第 1–6 週與 Eigenfaces 不是期末範圍。</span></li>
+  <li><span class="lang-en">Week 14 has no slides. A network question uses only lecture 13: 27 weights, ReLU, max pooling, FCN, U-Net.</span><span class="sep"> — </span><span class="lang-zh zh">第 14 週沒有投影片。網路題只使用 lecture 13：27 個權重、ReLU、max pooling、FCN、U-Net。</span></li>
+  <li><span class="lang-en">Scope used here: lecture 7, 8 part 1, 9, 10, 11 part 2, 12, and 13. If a formula disagrees with the slides, the slides win.</span><span class="sep"> — </span><span class="lang-zh zh">依據 lecture 7、8 part 1、9、10、11 part 2、12、13。若與投影片不一致，以投影片為準。</span></li>
+</ul>
+<div class="plan">
+  <a href="final_exam_practice_1.html"><b>A</b><span class="lang-en">Practice paper (1)</span><span class="sep"> · </span><span class="lang-zh zh">模擬卷（一）</span></a>
+  <a href="final_exam_practice_2.html"><b>B</b><span class="lang-en">Practice paper (2)</span><span class="sep"> · </span><span class="lang-zh zh">模擬卷（二）</span></a>
+  <a href="dip_final_cheatsheet.html"><b>≡</b><span class="lang-en">Key points / formula sheet</span><span class="sep"> · </span><span class="lang-zh zh">期末重點／公式總表</span></a>
+  <a href="dip_final_hour.html"><b>60′</b><span class="lang-en">One-hour sheet</span><span class="sep"> · </span><span class="lang-zh zh">1 小時考試速記</span></a>
+</div>
+<p class="hint"><span class="lang-en">The two 20-question pages are single-choice supplements, not the reported paper format. <a href="final_mock_test_1.html">Supplement (1)</a> · <a href="final_mock_test_2.html">Supplement (2)</a></span><span class="sep"> — </span><span class="lang-zh zh">那兩份 20 題單選是補充，不是回報的卷面格式。<a href="final_mock_test_1.html">補充單選（一）</a> · <a href="final_mock_test_2.html">補充單選（二）</a></span></p>
+<p class="foot"><span class="lang-en">Based on lecture 7, 8 part 1, 9, 10, 11 part 2, 12, and 13. If this page and the slides disagree, the slides win.</span><span class="sep"> — </span><span class="lang-zh zh">依據 lecture 7、8 part 1、9、10、11 part 2、12、13。若與投影片不一致，以投影片為準。</span><br>
+<a href="index.html">回到這一科</a> · <a href="final_exam_practice_1.html">模擬卷（一）</a> · <a href="final_exam_practice_2.html">模擬卷（二）</a> · <a href="dip_final_cheatsheet.html">期末重點／公式總表</a></p>
+<script src="final.js"></script>
+</body>
+</html>

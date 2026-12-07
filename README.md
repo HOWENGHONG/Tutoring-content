@@ -99,13 +99,14 @@
 
 [開啟溫習站](https://howenghong.github.io/Tutoring-content/cisc3011/)
 
-期中是 Lecture 1–6，那些頁面都還在。期末範圍是第 6 週之後已公布的講義。回報的卷面是 Part A 十題不定項（每題 5 分；可以一個、多個、全部正確或全部不正確）加上 Part B 四題筆試（12、12、13、13 分）。時間有限的話：先看期末重點或 1 小時速記，再做兩份考試形式的模擬卷。兩份 20 題單選是補充，不是這個卷面。另有一份五題、每題 20 分的舊練習卷詳解：Q1–Q3 是期中，Q4 和 Q5(a) 有用，Q5(b) 只有 128 維描述子和主方向對得上講義，Q5(c) Eigenfaces 沒有教。
+期中是 Lecture 1–6，那些頁面都還在。期末範圍是第 6 週之後已公布的講義。回報的卷面是 Part A 十題不定項（每題 5 分；可以一個、多個、全部正確或全部不正確）加上 Part B 四題筆試（12、12、13、13 分）。時間有限的話：先讀期末不定項完整快速拿分複習，再看期末重點或 1 小時速記，然後做兩份考試形式的模擬卷。兩份 20 題單選是補充，不是這個卷面。另有一份五題、每題 20 分的舊練習卷詳解：Q1–Q3 是期中，Q4 和 Q5(a) 有用，Q5(b) 只有 128 維描述子和主方向對得上講義，Q5(c) Eigenfaces 沒有教。
 
 第 8 週只有 scale space part 1。壓縮在 lecture 11 part 2。第 14 週深度學習投影片沒有，頁面上只標缺口，沒有另寫一份深度學習講義。
 
 | 頁面 | 打開 |
 | --- | --- |
 | 首頁（期中地圖、期末路徑） | [開啟](https://howenghong.github.io/Tutoring-content/cisc3011/) |
+| 期末不定項選擇｜完整快速拿分複習 | [開啟](https://howenghong.github.io/Tutoring-content/cisc3011/dip_final_mcq_crash.html) |
 | 期末模擬卷（一）：10 不定項 + 4 筆試 | [開啟](https://howenghong.github.io/Tutoring-content/cisc3011/final_exam_practice_1.html) |
 | 期末模擬卷（二）：同一卷面 | [開啟](https://howenghong.github.io/Tutoring-content/cisc3011/final_exam_practice_2.html) |
 | 練習卷詳解（舊的 5×20，不是這個卷面） | [開啟](https://howenghong.github.io/Tutoring-content/cisc3011/dip_practice_answers.html) |
