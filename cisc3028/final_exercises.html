@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CISC3028 Entrepreneurship 期末 Exercises 中英對照</title>
+<style>
+  :root{
+    --bg:#f4f6fb;
+    --card:#ffffff;
+    --primary:#1e3a8a;
+    --primary-light:#3b82f6;
+    --accent:#f59e0b;
+    --green:#059669;
+    --red:#dc2626;
+    --text:#1f2937;
+    --muted:#6b7280;
+    --border:#e5e7eb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.7;
+    padding:20px;
+  }
+  .container{max-width:1000px;margin:0 auto;}
+
+  header{
+    background:linear-gradient(135deg,#1e3a8a,#3b82f6);
+    color:#fff;
+    padding:32px 28px;
+    border-radius:16px;
+    margin-bottom:24px;
+    box-shadow:0 8px 24px rgba(30,58,138,.25);
+  }
+  header h1{font-size:1.7rem;margin-bottom:8px;}
+  header p{opacity:.9;font-size:.95rem;}
+  header .badge{
+    display:inline-block;
+    background:rgba(255,255,255,.2);
+    padding:4px 12px;
+    border-radius:20px;
+    font-size:.8rem;
+    margin-top:10px;
+  }
+
+  .notice{
+    background:#fff7ed;
+    border:1px solid #fdba74;
+    border-left:5px solid var(--accent);
+    border-radius:10px;
+    padding:16px 20px;
+    margin-bottom:24px;
+    font-size:.9rem;
+  }
+  .notice strong{color:#c2410c;}
+
+  .sidebar{
+    position:fixed;top:0;left:0;height:100vh;width:260px;
+    background:var(--card);border-right:1px solid var(--border);
+    padding:72px 18px 24px;overflow-y:auto;
+    z-index:100;transition:transform .25s ease;
+    box-shadow:2px 0 14px rgba(0,0,0,.05);
+  }
+  .sidebar.collapsed{transform:translateX(-100%);}
+  .sidebar h2{font-size:.95rem;color:var(--primary);margin-bottom:12px;line-height:1.4;}
+  .sidebar ul{list-style:none;display:flex;flex-direction:column;gap:3px;}
+  .sidebar a{
+    display:block;
+    color:var(--text);
+    text-decoration:none;
+    padding:8px 12px;
+    border-radius:8px;
+    font-size:.86rem;
+    transition:.15s;
+  }
+  .sidebar a:hover{background:#eff6ff;color:var(--primary);}
+  .sidebar-toggle{
+    position:fixed;top:16px;left:16px;z-index:200;
+    width:42px;height:42px;border-radius:10px;
+    border:1px solid var(--border);background:var(--card);
+    cursor:pointer;font-size:1.2rem;color:var(--primary);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 2px 10px rgba(0,0,0,.12);
+  }
+  .page-wrap{margin-left:260px;transition:margin-left .25s ease;}
+  .page-wrap.full{margin-left:0;}
+
+  .chapter{
+    background:var(--card);
+    border-radius:14px;
+    padding:26px;
+    margin-bottom:28px;
+    box-shadow:0 2px 12px rgba(0,0,0,.06);
+  }
+  .chapter > h2{
+    font-size:1.35rem;
+    color:var(--primary);
+    padding-bottom:12px;
+    border-bottom:3px solid var(--primary-light);
+    margin-bottom:20px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .chapter > h2 .num{
+    background:var(--primary);
+    color:#fff;
+    width:36px;height:36px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1rem;
+    flex-shrink:0;
+  }
+  .chapter > h2 .score{
+    margin-left:auto;
+    background:#f0fdf4;
+    color:var(--green);
+    border:1px solid #bbf7d0;
+    font-size:.8rem;
+    padding:4px 10px;
+    border-radius:20px;
+  }
+
+  .example{
+    border:1px solid var(--border);
+    border-radius:12px;
+    margin-bottom:20px;
+    overflow:hidden;
+  }
+  .example .head{
+    background:#f8fafc;
+    padding:12px 18px;
+    font-weight:600;
+    color:var(--primary);
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:.98rem;
+  }
+  .example .head .tag{
+    background:var(--accent);
+    color:#fff;
+    font-size:.7rem;
+    padding:2px 8px;
+    border-radius:6px;
+    font-weight:500;
+  }
+  .example .head .tag.core{background:var(--red);}
+  .example .head .tag.important{background:var(--green);}
+  .example .body{padding:16px 18px;}
+
+  .q{
+    background:#fffbeb;
+    border-left:4px solid var(--accent);
+    padding:10px 14px;
+    border-radius:0 8px 8px 0;
+    margin-bottom:14px;
+    font-size:.92rem;
+  }
+  .q strong{color:#b45309;}
+
+  .answer{
+    background:#eff6ff;
+    border-left:4px solid var(--primary-light);
+    padding:10px 14px;
+    border-radius:0 8px 8px 0;
+    font-size:.9rem;
+    margin-bottom:10px;
+  }
+  .answer strong{color:var(--primary);}
+  .answer em{color:var(--primary);font-style:normal;font-weight:600;}
+
+  .wrong{
+    background:#fef2f2;
+    border-left:4px solid var(--red);
+    padding:10px 14px;
+    border-radius:0 8px 8px 0;
+    font-size:.88rem;
+    margin-bottom:10px;
+  }
+  .wrong strong{color:var(--red);}
+
+  .qa-list{display:flex;flex-direction:column;}
+  .qa-item{
+    padding-bottom:16px;
+    margin-bottom:16px;
+    border-bottom:1px dashed var(--border);
+  }
+  .qa-item:last-child{padding-bottom:0;margin-bottom:0;border-bottom:none;}
+  .qa-item .q{margin-bottom:8px;}
+  .qa-item .answer{margin-bottom:0;}
+  .qa-item .qnum{
+    display:inline-flex;align-items:center;justify-content:center;
+    background:var(--primary);color:#fff;
+    width:22px;height:22px;border-radius:50%;
+    font-size:.72rem;font-weight:700;margin-right:6px;flex-shrink:0;
+  }
+  .opts{list-style:none;margin:0;padding:0;}
+  .opts li{
+    padding:7px 12px;
+    border-radius:7px;
+    margin-bottom:5px;
+    font-size:.87rem;
+    background:#f8fafc;
+    border:1px solid var(--border);
+  }
+  .opts li.correct{background:#f0fdf4;color:var(--green);font-weight:600;border-color:#bbf7d0;}
+  .opts li.wrongpick{background:#fef2f2;color:var(--red);font-weight:600;border-color:#fecaca;}
+  .opts li .letter{font-weight:700;margin-right:4px;}
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:12px 0;
+    font-size:.85rem;
+  }
+  th,td{
+    border:1px solid var(--border);
+    padding:8px 10px;
+    text-align:left;
+    vertical-align:top;
+  }
+  th{background:#f1f5f9;color:var(--primary);font-weight:600;}
+  tr:nth-child(even){background:#fafbfc;}
+  td.correct{color:var(--green);font-weight:600;white-space:nowrap;}
+
+  .tip{
+    background:#fef2f2;
+    border:1px dashed var(--red);
+    padding:12px 16px;
+    border-radius:8px;
+    font-size:.88rem;
+    margin:14px 0;
+  }
+  .tip strong{color:var(--red);}
+
+  .zh{color:var(--muted);}
+
+  footer{
+    text-align:center;
+    color:var(--muted);
+    font-size:.8rem;
+    padding:20px;
+  }
+
+  @media(max-width:860px){
+    .sidebar{width:82vw;max-width:300px;box-shadow:4px 0 24px rgba(0,0,0,.18);}
+    .page-wrap{margin-left:0 !important;}
+  }
+  @media(max-width:600px){
+    body{padding:10px;}
+    header{padding:22px 18px;}
+    header h1{font-size:1.3rem;}
+    .chapter{padding:18px;}
+    table{font-size:.78rem;}
+  }
+
+  /* ---- additions for the final-exam exercises page ---- */
+  .backlink{display:inline-block;margin-bottom:14px;color:var(--primary);text-decoration:none;font-size:.9rem;font-weight:600;}
+  .backlink:hover{text-decoration:underline;}
+  .notice ul{margin:8px 0 0 20px;}
+  .notice li{margin-bottom:4px;}
+  .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+  .legend span{font-size:.8rem;padding:3px 10px;border-radius:20px;border:1px solid var(--border);background:#fff;}
+  .chapter > h2 .score.inferred-score{background:#eff6ff;color:var(--primary);border-color:#bfdbfe;}
+  .marks{display:inline-block;font-size:.72rem;color:var(--muted);background:#f1f5f9;border:1px solid var(--border);border-radius:12px;padding:1px 8px;margin-left:6px;white-space:nowrap;font-weight:400;}
+  .qa-item .answer{margin-top:8px;}
+  .answer.inferred{background:#eff6ff;border-left-color:var(--primary-light);}
+  .answer.inferred.uncertain{background:#fff7ed;border-left-color:var(--accent);}
+  .answer.inferred.uncertain strong{color:#c2410c;}
+  .answer.official{background:#f0fdf4;border-left-color:var(--green);}
+  .answer.official strong{color:var(--green);}
+  .explain{background:#faf5ff;border-left:4px solid #a855f7;padding:10px 14px;border-radius:0 8px 8px 0;font-size:.88rem;margin-top:8px;}
+  .explain strong{color:#7e22ce;}
+  .feedback,.myanswer{background:#fffbeb;border:1px solid #fde68a;border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0;font-size:.88rem;margin-top:8px;}
+  .feedback strong,.myanswer strong{color:#b45309;}
+  .feedback ul,.myanswer ul{margin:6px 0 6px 20px;}
+  .feedback p,.myanswer p{margin:6px 0;}
+  .myanswer{background:#f8fafc;border-color:var(--border);border-left-color:var(--muted);}
+  .myanswer strong{color:var(--text);}
+  .yourpick{font-size:.78rem;color:var(--muted);font-weight:400;}
+  td.wrongpick-cell{background:#fef2f2;color:var(--red);font-weight:600;}
+  .tablewrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  table.match td{vertical-align:top;}
+  .m-ans{color:var(--green);font-weight:600;}
+  .bank{margin:6px 0 10px;font-size:.86rem;}
+  .chip{display:inline-block;background:#f1f5f9;border:1px solid var(--border);border-radius:6px;padding:2px 8px;margin:3px 3px 3px 0;}
+  .chip .zh{margin-left:4px;font-size:.8rem;}
+  .cloze{background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:.9rem;}
+  .cloze p{margin:6px 0;}
+  .blank{display:inline-block;background:#f0fdf4;color:var(--green);font-weight:600;border:1px dashed var(--green);border-radius:5px;padding:0 8px;margin:0 2px;}
+  .blank .zh{font-weight:400;font-size:.8rem;margin-left:4px;}
+  .case{background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;padding:14px 18px;margin-bottom:18px;font-size:.9rem;}
+  .case h3{color:#0f766e;font-size:1rem;margin-bottom:6px;}
+  .case p{margin:8px 0;}
+  .q{overflow-wrap:anywhere;}
+  .opts li{overflow-wrap:anywhere;}
+
+  @media(max-width:860px){
+    body{padding-top:66px;}
+  }
+  @media(max-width:600px){
+    body{padding-top:62px;}
+    .chapter > h2 .score{margin-left:0;}
+    table.match{font-size:.78rem;}
+    th,td{padding:6px;}
+  }
+  @media print{
+    body{background:#fff;padding:0;font-size:11pt;}
+    .sidebar,.sidebar-toggle,.backlink{display:none !important;}
+    .page-wrap{margin-left:0 !important;}
+    .container{max-width:none;}
+    header{background:#fff !important;color:#000;box-shadow:none;border:2px solid #1e3a8a;padding:16px;}
+    header p{opacity:1;}
+    header .badge{border:1px solid #1e3a8a;}
+    .chapter,.example{box-shadow:none;}
+    .chapter{page-break-before:auto;}
+    .qa-item,.case,.example .head{break-inside:avoid;page-break-inside:avoid;}
+    .opts li.correct,.answer,.explain,.feedback,.case,.blank{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    a{color:inherit;text-decoration:none;}
+  }
+</style>
+</head>
+<body>
+<button class="sidebar-toggle" id="sidebarToggle" aria-label="切換導航 Toggle navigation">☰</button>
+<nav class="sidebar" id="sidebar">
+  <h2>📑 快速導航<br>Quick Navigation</h2>
+  <ul>
+    <li><a href="#ex8">Exercise #08（L10 管理理論）</a></li>
+    <li><a href="#ex9">Exercise #09（L11–L12）</a></li>
+    <li><a href="#ex10">Exercise #10（L13 規劃）</a></li>
+    <li><a href="#ex11">Exercise #11（L14–L16）</a></li>
+    <li><a href="#ne">Case：Not Everything Goes as We Think It Will</a></li>
+    <li><a href="#jb">Case：JetBlue Airways</a></li>
+    <li><a href="cisc3028/index.html">🏠 返回 CISC3028 主頁</a></li>
+  </ul>
+</nav>
+<div class="page-wrap" id="pageWrap">
+<div class="container">
+
+<a class="backlink" href="cisc3028/index.html">← 返回 CISC3028 主頁 Back to CISC3028 index</a>
+
+<header>
+  <h1>📝 CISC3028 Entrepreneurship<br>期末 Exercises 中英對照 Final Exam Exercises (Bilingual)</h1>
+  <p>中英雙語 · Exercise #08–#11 ＋ 兩個個案 Case · 對應 Lecture #10–#16</p>
+  <span class="badge">6 份 Exercise · 共 73 題</span>
+</header>
+
+<div class="notice">
+  <strong>📌 說明 Note：</strong>
+  <ul>
+    <li>期末考試的選擇題會按照 Exercise 出題，所以這裏把考試範圍內的 6 份 Exercise 全部整理成中英對照：每一題、每一個選項和兩個個案的全文都保留英文原文，旁邊附繁體中文翻譯；較易混淆的題目另加簡短解釋。</li>
+    <li><strong>Exercise #08–#11</strong> 的 Attempt review 只顯示題目，沒有顯示正確答案，也沒有顯示對錯。因此這四份的答案是根據 Lecture #10–#16 推斷出來的，標示為「<strong>🔷 講義推斷答案（非 Moodle 官方答案）</strong>」。講義未能確定的題目標示為「<strong>🔶 不確定</strong>」。</li>
+    <li>兩個個案 <strong>Not Everything Goes as We Think It Will</strong>（10/10，100%）和 <strong>JetBlue Airways</strong>（4/5，80%）的 Attempt review 有顯示官方答案和回饋，標示為「<strong>✔ Moodle 官方答案</strong>」，並附上你當時的作答。</li>
+    <li>每題旁邊的「Marked out of …」是 Attempt review 上印出的分數。</li>
+  </ul>
+  <div class="legend">
+    <span>🔷 講義推斷答案（非 Moodle 官方答案）</span>
+    <span>🔶 講義推斷 · 不確定</span>
+    <span>✔ Moodle 官方答案</span>
+    <span>💡 解釋</span>
+  </div>
+</div>
+
+<!-- ============ Exercise 08 ============ -->
+<section class="chapter" id="ex8">
+  <h2><span class="num">8</span>Exercise #08 <span class="zh" style="font-size:.95rem;font-weight:400;">管理理論 Management Theory</span> <span class="score inferred-score">20 題 · 講義推斷答案</span></h2>
+  <div class="example">
+    <div class="head">涵蓋範圍：Lecture #10 Management Theory <span class="tag">Attempt review 冇顯示答案</span></div>
+    <div class="body">
+      <div class="qa-list">
+        <div class="qa-item" id="ex8-q1">
+          <div class="q"><strong><span class="qnum">1</span>Q1：</strong> A manager at a Pharmaceutical company is attempting to determine which type of people to hire. This is an example of: <span class="zh">一間製藥公司的經理正嘗試決定聘請哪類人才。這是以下哪一項的例子：</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li class="correct"><span class="letter">A.</span> ✅ organizing <span class="zh">組織</span></li>
+            <li><span class="letter">B.</span> controlling <span class="zh">控制</span></li>
+            <li><span class="letter">C.</span> planning <span class="zh">規劃</span></li>
+            <li><span class="letter">D.</span> leading <span class="zh">領導</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>A. organizing（組織）</div>
+          <div class="explain"><strong>💡 解釋：</strong>L10：Organizing = 「You arrange tasks, people, and other resources to accomplish the work.」決定請邊類人，即係安排「人」呢項資源，所以屬 organizing。Planning 係定目標同決定點樣達成。</div>
+        </div>        <div class="qa-item" id="ex8-q2">
+          <div class="q"><strong><span class="qnum">2</span>Q2：</strong> Managers who implement the policies and plans of the organization and coordinate the activities of lower levels are called: <span class="zh">負責執行組織的政策與計劃，並協調下層活動的經理稱為：</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> top managers <span class="zh">高層經理</span></li>
+            <li class="correct"><span class="letter">B.</span> ✅ middle managers <span class="zh">中層經理</span></li>
+            <li><span class="letter">C.</span> first level managers <span class="zh">第一線經理</span></li>
+            <li><span class="letter">D.</span> functional managers <span class="zh">職能經理</span></li>
+            <li><span class="letter">E.</span> general managers <span class="zh">總經理／綜合經理</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>B. middle managers（中層經理）</div>
+          <div class="explain"><strong>💡 解釋：</strong>L10 原文：Middle managers – implement the policies and plans of the top managers above them and supervise and coordinate the activities of the first-line managers below them。</div>
+        </div>        <div class="qa-item" id="ex8-q3">
+          <div class="q"><strong><span class="qnum">3</span>Q3：</strong> Which of the following is an example of an interpersonal role? <span class="zh">以下哪一項是人際角色的例子？</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> Entrepreneur <span class="zh">創業者</span></li>
+            <li class="correct"><span class="letter">B.</span> ✅ Figurehead <span class="zh">名義領袖／代表人</span></li>
+            <li><span class="letter">C.</span> Negotiator <span class="zh">談判者</span></li>
+            <li><span class="letter">D.</span> Spokesperson <span class="zh">發言人</span></li>
+            <li><span class="letter">E.</span> Monitor <span class="zh">監察者</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>B. Figurehead（名義領袖）</div>
+          <div class="explain"><strong>💡 解釋：</strong>Mintzberg 三類角色（L10）：人際 Interpersonal = figurehead, leader, liaison；資訊 Informational = monitor, disseminator, spokesperson；決策 Decisional = entrepreneur, disturbance handler, resource allocator, negotiator。所以只有 Figurehead 屬人際角色。</div>
+        </div>        <div class="qa-item" id="ex8-q4">
+          <div class="q"><strong><span class="qnum">4</span>Q4：</strong> ________ focuses on managing the production and delivery of an organization&#x27;s products or services. <span class="zh">＿＿＿＿專注於管理組織產品或服務的生產與交付。</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> Operations research <span class="zh">運籌學／作業研究</span></li>
+            <li><span class="letter">B.</span> Management science <span class="zh">管理科學</span></li>
+            <li><span class="letter">C.</span> Administrative management <span class="zh">行政管理</span></li>
+            <li class="correct"><span class="letter">D.</span> ✅ Operations management <span class="zh">營運管理</span></li>
+            <li><span class="letter">E.</span> Scientific management <span class="zh">科學管理</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>D. Operations management（營運管理）</div>
+          <div class="explain"><strong>💡 解釋：</strong>L10 原文：Operations management focuses on managing the production and delivery of an organization’s products or services more effectively。Management science 就係用數學模型改善決策。</div>
+        </div>        <div class="qa-item" id="ex8-q5">
+          <div class="q"><strong><span class="qnum">5</span>Q5：</strong> Which of the following approaches is the best example of a manager using the contingency viewpoint? <span class="zh">以下哪一種做法最能代表經理運用權變觀點？</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> Simplifying the steps of the work process <span class="zh">簡化工作流程的步驟</span></li>
+            <li><span class="letter">B.</span> Using motivational techniques to boost worker productivity <span class="zh">運用激勵技巧提升員工生產力</span></li>
+            <li><span class="letter">C.</span> Performing a motion study <span class="zh">進行動作研究</span></li>
+            <li class="correct"><span class="letter">D.</span> ✅ Assessing the particular situation and deciding what to do <span class="zh">評估具體情況再決定怎樣做</span></li>
+            <li><span class="letter">E.</span> Purchasing new technology to improve efficiency <span class="zh">購買新技術以提高效率</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>D. Assessing the particular situation and deciding what to do</div>
+          <div class="explain"><strong>💡 解釋：</strong>L10：Contingency viewpoint emphasizes that a manager’s approach should vary according to the individual and the environmental situation（按個別情況而定）。A、C 屬科學管理，B 屬行為觀點。</div>
+        </div>        <div class="qa-item" id="ex8-q6">
+          <div class="q"><strong><span class="qnum">6</span>Q6：</strong> To create a learning organization, managers must perform three key functions or roles: build a commitment to learning, work to generate ideas with impact, and <span class="zh">要建立學習型組織，經理必須履行三項關鍵職能或角色：建立對學習的承諾、努力產生有影響力的構想，以及＿＿＿</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li class="correct"><span class="letter">A.</span> ✅ work to generalize ideas with impact. <span class="zh">努力推廣有影響力的構想。</span></li>
+            <li><span class="letter">B.</span> work to create chaos to generate new ideas. <span class="zh">努力製造混亂以產生新構想。</span></li>
+            <li><span class="letter">C.</span> minimize self-stress to project positive image. <span class="zh">減少自身壓力以展現正面形象。</span></li>
+            <li><span class="letter">D.</span> be nice to employees. <span class="zh">善待員工。</span></li>
+            <li><span class="letter">E.</span> heighten conflict to implement new ideas <span class="zh">加劇衝突以推行新構想</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>A. work to generalize ideas with impact.</div>
+          <div class="explain"><strong>💡 解釋：</strong>L10 三項：Build a commitment to learning；Work to generate ideas with impact；Work to generalize ideas with impact。留意 generate（產生）同 generalize（推廣、普及）只差幾個字母，好易揀錯。</div>
+        </div>        <div class="qa-item" id="ex8-q7">
+          <div class="q"><strong><span class="qnum">7</span>Q7：</strong> Which of the following does NOT create a psychologically safe and comforting environment? <span class="zh">以下哪一項並不能營造心理上安全而舒適的環境？</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> Reward risk taking <span class="zh">獎勵冒險</span></li>
+            <li><span class="letter">B.</span> A climate that reduces conflict <span class="zh">減少衝突的氛圍</span></li>
+            <li class="correct"><span class="letter">C.</span> 🔶 Promoting individual work <span class="zh">提倡個人（單獨）工作</span></li>
+            <li><span class="letter">D.</span> Increasing communication <span class="zh">增加溝通</span></li>
+            <li><span class="letter">E.</span> Increase cooperation <span class="zh">增加合作</span></li>
+          </ul>
+          <div class="answer inferred uncertain"><strong>🔶 講義推斷答案（非 Moodle 官方答案）· 不確定：</strong>C. Promoting individual work（提倡個人工作）</div>
+          <div class="explain"><strong>💡 解釋：</strong>L10–L16 講義冇直接講「psychologically safe and comforting environment」，所以呢題屬推斷、有少少不確定。按一般理解，心理安全環境靠合作、溝通、減少衝突同獎勵嘗試；「提倡個人（單獨）工作」同團隊合作相反，所以最可能係答案。</div>
+        </div>        <div class="qa-item" id="ex8-q8">
+          <div class="q"><strong><span class="qnum">8</span>Q8：</strong> __________ is/are the organization&#x27;s capabilities in management and technology that are applied to converting inputs into outputs. <span class="zh">＿＿＿＿＿＿是組織在管理與技術方面的能力，用於將投入轉化為產出。</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> Feedback <span class="zh">回饋</span></li>
+            <li><span class="letter">B.</span> Organizational processes <span class="zh">組織流程</span></li>
+            <li><span class="letter">C.</span> Inputs <span class="zh">投入</span></li>
+            <li><span class="letter">D.</span> Outputs <span class="zh">產出</span></li>
+            <li class="correct"><span class="letter">E.</span> ✅ Transformational processes <span class="zh">轉化過程</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>E. Transformational processes（轉化過程）</div>
+          <div class="explain"><strong>💡 解釋：</strong>L10 Systems Viewpoint 圖：Transformational processes – The organization’s capabilities in management and technology that are applied to converting inputs into outputs。字眼同題目完全一樣。Feedback 係環境對產出的反應資訊。</div>
+        </div>        <div class="qa-item" id="ex8-q9">
+          <div class="q"><strong><span class="qnum">9</span>Q9：</strong> The problem with the classical approach is that it: <span class="zh">古典觀點的問題在於它：</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> Is too complicated <span class="zh">太複雜</span></li>
+            <li><span class="letter">B.</span> Is rational <span class="zh">是理性的</span></li>
+            <li><span class="letter">C.</span> Overemphasizes human needs <span class="zh">過分強調人的需要</span></li>
+            <li><span class="letter">D.</span> Doesn&#x27;t improve productivity <span class="zh">不能提高生產力</span></li>
+            <li class="correct"><span class="letter">E.</span> ✅ Views humans as cogs in a machine <span class="zh">把人視為機器中的齒輪</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>E. Views humans as cogs in a machine</div>
+          <div class="explain"><strong>💡 解釋：</strong>L10：The Problem – Mechanistic – Tends to view humans as cogs within a machine, not taking into account the importance of human needs。</div>
+        </div>        <div class="qa-item" id="ex8-q10">
+          <div class="q"><strong><span class="qnum">10</span>Q10：</strong> Robert has a picture in his mind of the whole process by which his company produces applesauce. This is an example of a ______________ skill. <span class="zh">Robert 腦海中有一幅公司生產蘋果醬整個過程的圖像。這是＿＿＿＿＿＿＿＿技能的例子。</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> physical <span class="zh">體能</span></li>
+            <li><span class="letter">B.</span> technical <span class="zh">技術</span></li>
+            <li class="correct"><span class="letter">C.</span> ✅ conceptual <span class="zh">概念</span></li>
+            <li><span class="letter">D.</span> intuitive <span class="zh">直覺</span></li>
+            <li><span class="letter">E.</span> human <span class="zh">人際</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>C. conceptual（概念技能）</div>
+          <div class="explain"><strong>💡 解釋：</strong>L10：Conceptual skills – the ability to think analytically, to visualize an organization as a whole and understand how the parts work together。「睇到成個流程」＝ conceptual。</div>
+        </div>        <div class="qa-item" id="ex8-q11">
+          <div class="q"><strong><span class="qnum">11</span>Q11：</strong> Jose, a manager, buys pizza and sodas once a week for an informal lunch for her employees. Jose is exercising ______ skills. <span class="zh">經理 Jose 每週一次買薄餅和汽水，與員工舉行非正式午餐。Jose 正在運用＿＿＿＿＿＿技能。</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> conceptual <span class="zh">概念</span></li>
+            <li><span class="letter">B.</span> intuitive <span class="zh">直覺</span></li>
+            <li class="correct"><span class="letter">C.</span> ✅ human <span class="zh">人際</span></li>
+            <li><span class="letter">D.</span> liaison <span class="zh">聯絡</span></li>
+            <li><span class="letter">E.</span> technical <span class="zh">技術</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>C. human（人際技能）</div>
+          <div class="explain"><strong>💡 解釋：</strong>L10：Human skills – the ability to work well in cooperation with other people to get things done。同員工建立良好關係屬人際技能。Liaison 係 Mintzberg 嘅角色，唔係技能。</div>
+        </div>        <div class="qa-item" id="ex8-q12">
+          <div class="q"><strong><span class="qnum">12</span>Q12：</strong> Jo, a managing partner of a law firm, understands tax law. This means she has a ______________ skill. <span class="zh">律師事務所的管理合夥人 Jo 懂得稅法。這表示她具備＿＿＿＿＿＿＿＿技能。</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li class="correct"><span class="letter">A.</span> ✅ technical <span class="zh">技術</span></li>
+            <li><span class="letter">B.</span> intuitive <span class="zh">直覺</span></li>
+            <li><span class="letter">C.</span> human <span class="zh">人際</span></li>
+            <li><span class="letter">D.</span> physical <span class="zh">體能</span></li>
+            <li><span class="letter">E.</span> conceptual <span class="zh">概念</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>A. technical（技術技能）</div>
+          <div class="explain"><strong>💡 解釋：</strong>L10：Technical skills – the job-specific knowledge needed to perform well in a specialized field。稅法係專業範疇知識。</div>
+        </div>        <div class="qa-item" id="ex8-q13">
+          <div class="q"><strong><span class="qnum">13</span>Q13：</strong> In a nonprofit organization, the biggest measure of success is how much profit (or loss) it generates. <span class="zh">在非牟利組織中，衡量成功的最大標準是它產生多少利潤（或虧損）。</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> TRUE <span class="zh">對</span></li>
+            <li class="correct"><span class="letter">B.</span> ✅ FALSE <span class="zh">錯</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>B. FALSE</div>
+          <div class="explain"><strong>💡 解釋：</strong>講義冇直接講非牟利組織嘅成功指標，但非牟利組織本身唔以牟利為目標，所以句子應該係 FALSE。</div>
+        </div>        <div class="qa-item" id="ex8-q14">
+          <div class="q"><strong><span class="qnum">14</span>Q14：</strong> The &quot;management process&quot; is the same as the &quot;four management functions.&quot; <span class="zh">「管理過程」與「四大管理功能」是相同的。</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> FALSE <span class="zh">錯</span></li>
+            <li class="correct"><span class="letter">B.</span> ✅ TRUE <span class="zh">對</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>B. TRUE</div>
+          <div class="explain"><strong>💡 解釋：</strong>L10：管理係透過 Planning, organizing, leading, and controlling 整合人手工作。四個功能就係管理過程。留意選項次序：A 係 FALSE，B 係 TRUE。</div>
+        </div>        <div class="qa-item" id="ex8-q15">
+          <div class="q"><strong><span class="qnum">15</span>Q15：</strong> Managers sometimes need to manage by ethical standards, but sometimes the profit motive should dominate managers&#x27; decision-making. <span class="zh">經理有時需要按道德標準管理，但有時利潤動機應主導經理的決策。</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li class="correct"><span class="letter">A.</span> 🔶 FALSE <span class="zh">錯</span></li>
+            <li><span class="letter">B.</span> TRUE <span class="zh">對</span></li>
+          </ul>
+          <div class="answer inferred uncertain"><strong>🔶 講義推斷答案（非 Moodle 官方答案）· 不確定：</strong>A. FALSE</div>
+          <div class="explain"><strong>💡 解釋：</strong>講義冇一句直接對應。L10 將「Managing for ethical standards」列為管理挑戰之一，L11 亦強調經理的道德責任；句子後半句話利潤可以凌駕道德，所以推斷係 FALSE，但有少少不確定。留意選項：A 係 FALSE。</div>
+        </div>        <div class="qa-item" id="ex8-q16">
+          <div class="q"><strong><span class="qnum">16</span>Q16：</strong> To deal with ambiguous problems with far-reaching potential, a manager needs technical skills. <span class="zh">要處理影響深遠的模糊問題，經理需要技術技能。</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> TRUE <span class="zh">對</span></li>
+            <li class="correct"><span class="letter">B.</span> ✅ FALSE <span class="zh">錯</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>B. FALSE</div>
+          <div class="explain"><strong>💡 解釋：</strong>影響深遠、模糊嘅問題要用 conceptual skills（分析思考、從整體睇問題），唔係技術技能，所以係 FALSE。</div>
+        </div>        <div class="qa-item" id="ex8-q17">
+          <div class="q"><strong><span class="qnum">17</span>Q17：</strong> A manager of Marketing is a general manager. <span class="zh">市場營銷經理是總經理（綜合經理）。</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li class="correct"><span class="letter">A.</span> ✅ FALSE <span class="zh">錯</span></li>
+            <li><span class="letter">B.</span> TRUE <span class="zh">對</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>A. FALSE</div>
+          <div class="explain"><strong>💡 解釋：</strong>L10：Functional manager – responsible for just one organizational activity；General manager – responsible for several organizational activities。Marketing 只係一個職能，所以係 functional manager，句子 FALSE。</div>
+        </div>        <div class="qa-item" id="ex8-q18">
+          <div class="q"><strong><span class="qnum">18</span>Q18：</strong> A manager&#x27;s effect on the organization is multiplied beyond the results achievable by just one person. <span class="zh">經理對組織的影響會倍增，超越一個人所能達致的成果。</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> FALSE <span class="zh">錯</span></li>
+            <li class="correct"><span class="letter">B.</span> ✅ TRUE <span class="zh">對</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>B. TRUE</div>
+          <div class="explain"><strong>💡 解釋：</strong>L10 Rewards of Practicing Management：You can stretch your abilities and magnify your range（經理可以透過他人放大自己的影響力），所以係 TRUE。</div>
+        </div>        <div class="qa-item" id="ex8-q19">
+          <div class="q"><strong><span class="qnum">19</span>Q19：</strong> A functional manager is responsible for several organizational activities. <span class="zh">職能經理負責多項組織活動。</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li class="correct"><span class="letter">A.</span> ✅ FALSE <span class="zh">錯</span></li>
+            <li><span class="letter">B.</span> TRUE <span class="zh">對</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>A. FALSE</div>
+          <div class="explain"><strong>💡 解釋：</strong>L10：Functional manager – responsible for just one organizational activity；負責 several activities 嘅係 general manager。所以 FALSE。</div>
+        </div>        <div class="qa-item" id="ex8-q20">
+          <div class="q"><strong><span class="qnum">20</span>Q20：</strong> Effectiveness means to use resources wisely and cost-effectively, and efficiency means making the right decisions and carrying them out to achieve goals. <span class="zh">成效（effectiveness）是指明智而具成本效益地運用資源，而效率（efficiency）是指作出正確決定並加以執行以達成目標。</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> TRUE <span class="zh">對</span></li>
+            <li class="correct"><span class="letter">B.</span> ✅ FALSE <span class="zh">錯</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>B. FALSE</div>
+          <div class="explain"><strong>💡 解釋：</strong>兩個定義掉轉咗：Efficiency（效率）＝善用資源、以最低成本做事（doing things right）；Effectiveness（成效）＝做對的事、達成目標（doing the right things）。所以句子 FALSE。</div>
+        </div>      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Exercise 09 ============ -->
+<section class="chapter" id="ex9">
+  <h2><span class="num">9</span>Exercise #09 <span class="zh" style="font-size:.95rem;font-weight:400;">工作環境與道德責任、全球管理</span> <span class="score inferred-score">9 題 · 講義推斷答案</span></h2>
+  <div class="example">
+    <div class="head">涵蓋範圍：Lecture #11 The Working Environment &amp; Ethical Responsibilities、Lecture #12 Global Management <span class="tag">Attempt review 冇顯示答案</span></div>
+    <div class="body">
+      <div class="qa-list">
+        <div class="qa-item" id="ex9-q1">
+          <div class="q"><strong><span class="qnum">1</span>Q1：</strong> Match the following definitions with their corresponding players of the task environment. <span class="zh">將以下定義與其對應的任務環境參與者配對。（配對題）</span> <span class="marks">Marked out of 11.00</span></div>
+          <div class="tablewrap"><table class="match">
+            <tr><th>定義 Definition</th><th>對應參與者 Matching player（講義推斷）</th></tr>
+            <tr><td><strong>People or organizations that compete for customers or resources</strong> <span class="zh">與其他組織爭奪顧客或資源的個人或組織</span></td><td><span class="m-ans">🔷 Competitors</span> <span class="zh">競爭者</span></td></tr>
+            <tr><td><strong>Person or organization that provides raw materials, services, equipment, labor or energy to other organizations</strong> <span class="zh">向其他組織提供原材料、服務、設備、勞動力或能源的個人或組織</span></td><td><span class="m-ans">🔷 Suppliers</span> <span class="zh">供應商</span></td></tr>
+            <tr><td><strong>Such as unions &amp; associations</strong> <span class="zh">例如工會和協會</span></td><td><span class="m-ans">🔷 Employee Organizations</span> <span class="zh">員工組織</span></td></tr>
+            <tr><td><strong>It has tremendous power to rapidly and widely disseminate news both good and bad</strong> <span class="zh">擁有巨大力量，能迅速而廣泛地傳播好消息和壞消息</span></td><td><span class="m-ans">🔷 Mass Media</span> <span class="zh">大眾傳媒</span></td></tr>
+            <tr><td><strong>Groups whose members try to influence specific issues</strong> <span class="zh">成員試圖影響特定議題的團體</span></td><td><span class="m-ans">🔷 Special interest groups</span> <span class="zh">特殊利益團體</span></td></tr>
+            <tr><td><strong>Regulatory agencies that establish ground rules under which organizations may operate</strong> <span class="zh">制定組織營運基本規則的監管機構</span></td><td><span class="m-ans">🔷 Government regulators</span> <span class="zh">政府監管機構</span></td></tr>
+            <tr><td><strong>Firms need loans from commercial banks, investment banks, and insurance companies</strong> <span class="zh">企業需要向商業銀行、投資銀行和保險公司貸款</span></td><td><span class="m-ans">🔷 Financial Institutions</span> <span class="zh">金融機構</span></td></tr>
+            <tr><td><strong>Those who pay to use an organization’s goods or services</strong> <span class="zh">付費使用組織產品或服務的人</span></td><td><span class="m-ans">🔷 Customers</span> <span class="zh">顧客</span></td></tr>
+            <tr><td><strong>Two organizations who join forces to achieve advantages neither can perform as well alone</strong> <span class="zh">兩個組織聯手，以取得任何一方單獨都無法做得那麼好的優勢</span></td><td><span class="m-ans">🔷 Strategic allies</span> <span class="zh">策略盟友</span></td></tr>
+            <tr><td><strong>Such as schools, municipal governments, families, and merchants rely on firms for support</strong> <span class="zh">例如學校、市政府、家庭和商戶，依賴企業的支持</span></td><td><span class="m-ans">🔷 Local Communities</span> <span class="zh">本地社區</span></td></tr>
+            <tr><td><strong>Person or organization that helps another organization sell its goods or services to customers</strong> <span class="zh">協助另一組織向顧客銷售其產品或服務的個人或組織</span></td><td><span class="m-ans">🔷 Distributors</span> <span class="zh">分銷商</span></td></tr>
+          </table></div>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>如上表，11 項定義逐一對應 L11 講義列出的任務環境參與者。</div>
+          <div class="explain"><strong>💡 解釋：</strong>L11 任務環境（task environment）共 11 類參與者，定義幾乎逐字相同。容易混淆：Suppliers（提供原材料等）vs Distributors（幫手將貨賣俾顧客）；Special interest groups（影響特定議題）vs Employee Organizations（工會、協會）；Mass Media 關鍵字係「rapidly and widely disseminate news」。</div>
+        </div>        <div class="qa-item" id="ex9-q2">
+          <div class="q"><strong><span class="qnum">2</span>Q2：</strong> Match the type of manager with their corresponding best statement. <span class="zh">將經理類型與其最貼切的說法配對。（配對題）</span> <span class="marks">Marked out of 3.00</span></div>
+          <div class="tablewrap"><table class="match">
+            <tr><th>說法 Statement</th><th>經理類型 Type of manager（講義推斷）</th></tr>
+            <tr><td><strong>“We know best!”</strong> <span class="zh">「我們最清楚！」</span></td><td><span class="m-ans">🔷 Ethnocentric managers</span> <span class="zh">民族中心型經理</span></td></tr>
+            <tr><td><strong>“They know best!”</strong> <span class="zh">「他們最清楚！」</span></td><td><span class="m-ans">🔷 Polycentric managers</span> <span class="zh">多元中心型經理</span></td></tr>
+            <tr><td><strong>“What’s best is what’s effective, despite of origin!”</strong> <span class="zh">「不論來源，最有效的就是最好的！」</span></td><td><span class="m-ans">🔷 Geocentric managers</span> <span class="zh">全球中心型經理</span></td></tr>
+          </table></div>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>“We know best!” → Ethnocentric；“They know best!” → Polycentric；“What’s best is what’s effective, despite of origin!” → Geocentric。</div>
+          <div class="explain"><strong>💡 解釋：</strong>L12：Ethnocentric managers—“we know best”（認為本國文化優越）；Polycentric managers—“they know best”（認為當地經理最了解當地）；Geocentric managers—“what’s best is what’s effective, despite of origin”（揀最有效嘅做法，唔理嚟自邊度）。</div>
+        </div>        <div class="qa-item" id="ex9-q3">
+          <div class="q"><strong><span class="qnum">3</span>Q3：</strong> <span class="zh">（拖拉填空題：將詞語庫的詞語拖入空格）</span> <span class="marks">Marked out of 10.00</span></div>
+          <div class="bank"><strong>詞語庫 Word bank：</strong> <span class="chip">Strategic alliances<span class="zh">策略聯盟</span></span> <span class="chip">Offshoring<span class="zh">離岸外包</span></span> <span class="chip">Exporting<span class="zh">出口</span></span> <span class="chip">Licensing<span class="zh">授權經營</span></span> <span class="chip">Importing<span class="zh">進口</span></span> <span class="chip">Countertrading<span class="zh">對銷貿易／易貨</span></span> <span class="chip">Wholly-owned<span class="zh">全資擁有</span></span> <span class="chip">Global outsourcing<span class="zh">全球外包</span></span> <span class="chip">Joint ventures<span class="zh">合資企業</span></span> <span class="chip">Greenfield venture<span class="zh">綠地投資</span></span></div>
+
+          <div class="cloze">
+            <p><span class="blank">Global outsourcing<span class="zh">全球外包</span></span> or <span class="blank">offshoring<span class="zh">離岸外包</span></span> is defined as using suppliers outside the country to provide goods and services.<br> <span class="zh">＿＿＿或＿＿＿的定義是利用國外供應商提供貨品和服務。</span></p>
+            <p><span class="blank">Importing<span class="zh">進口</span></span>, a firm buys goods outside the country and resells them domestically.<br> <span class="zh">＿＿＿：企業在國外購買貨品，再在國內轉售。</span></p>
+            <p><span class="blank">Exporting<span class="zh">出口</span></span>, a firm produces goods domestically and sells them outside the country.<br> <span class="zh">＿＿＿：企業在國內生產貨品，再銷售到國外。</span></p>
+            <p><span class="blank">Countertrading<span class="zh">對銷貿易</span></span> means bartering goods for goods.<br> <span class="zh">＿＿＿是指以貨易貨。</span></p>
+            <p><span class="blank">Licensing<span class="zh">授權經營</span></span> a firm allows a foreign company to pay it a fee to make or distribute the firm’s product or service.<br> <span class="zh">＿＿＿：企業容許外國公司支付費用，以製造或分銷該企業的產品或服務。</span></p>
+            <p>Franchising a firm allows a foreign company to pay it a fee and a share of the profit in return for using the firm’s brand name and a package of materials and services.<br> <span class="zh">特許經營（題目已給出）：企業容許外國公司支付費用及分享利潤，以換取使用該企業的品牌名稱以及一整套物料和服務。</span></p>
+            <p><span class="blank">Joint ventures<span class="zh">合資企業</span></span> or <span class="blank">Strategic alliances<span class="zh">策略聯盟</span></span> are formed with a foreign company to share the risks and rewards of starting a new enterprise together in a foreign country.<br> <span class="zh">＿＿＿或＿＿＿：與外國公司組成，共同分擔在國外開創新企業的風險與回報。</span></p>
+            <p><span class="blank">Wholly-owned<span class="zh">全資擁有的</span></span> subsidiary - a foreign subsidiary that is totally owned and controlled by an organization.<br> <span class="zh">＿＿＿子公司：由組織完全擁有和控制的外國子公司。</span></p>
+            <p><span class="blank">Greenfield venture<span class="zh">綠地投資</span></span> - a foreign subsidiary that the owning organization has built from scratch.<br> <span class="zh">＿＿＿：由擁有組織從零開始建立的外國子公司。</span></p>
+          </div>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>Global outsourcing / Offshoring；Importing；Exporting；Countertrading；Licensing；（Franchising 已給出）；Joint ventures / Strategic alliances；Wholly-owned；Greenfield venture。</div>
+          <div class="explain"><strong>💡 解釋：</strong>L12「Five Ways of Expanding Internationally」原文同題目幾乎一樣。分辨重點：Importing 係「國外買、國內賣」；Exporting 係「國內生產、國外賣」；Licensing 只收 fee，Franchising 收 fee 加 share of the profit；Wholly-owned subsidiary 係「完全擁有」，Greenfield venture 係「built from scratch（從零建立）」。兩個「or」空格，兩個詞語可以互換位置。</div>
+        </div>        <div class="qa-item" id="ex9-q4">
+          <div class="q"><strong><span class="qnum">4</span>Q4：</strong> ______ are the relatively permanent and deeply held underlying beliefs and attitudes that help determine a person&#x27;s behavior. <span class="zh">＿＿＿＿是相對持久、根深蒂固的基本信念和態度，有助決定一個人的行為。</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li class="correct"><span class="letter">A.</span> ✅ Values <span class="zh">價值觀</span></li>
+            <li><span class="letter">B.</span> Value system <span class="zh">價值體系</span></li>
+            <li><span class="letter">C.</span> Ethics <span class="zh">道德／倫理</span></li>
+            <li><span class="letter">D.</span> Ethical behavior <span class="zh">道德行為</span></li>
+            <li><span class="letter">E.</span> Morals <span class="zh">道德觀念</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>A. Values（價值觀）</div>
+          <div class="explain"><strong>💡 解釋：</strong>L15：Values – abstract ideals that guide one’s thinking and behavior across all situations（指導思想與行為的抽象理念）。題目講「help determine a person’s behavior」，所以係 Values。</div>
+        </div>        <div class="qa-item" id="ex9-q5">
+          <div class="q"><strong><span class="qnum">5</span>Q5：</strong> The movement of goods and services among nations without political or economic obstruction is called: <span class="zh">貨品和服務在國家之間流動而不受政治或經濟阻礙，稱為：</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li class="correct"><span class="letter">A.</span> ✅ free trade <span class="zh">自由貿易</span></li>
+            <li><span class="letter">B.</span> embargo <span class="zh">禁運</span></li>
+            <li><span class="letter">C.</span> trade protectionism <span class="zh">貿易保護主義</span></li>
+            <li><span class="letter">D.</span> trade policy <span class="zh">貿易政策</span></li>
+            <li><span class="letter">E.</span> privatization <span class="zh">私有化</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>A. free trade（自由貿易）</div>
+          <div class="explain"><strong>💡 解釋：</strong>「冇政治或經濟阻礙」即係冇關稅、配額等貿易壁壘，所以係 free trade。Embargo（L12：complete ban on the import or export of certain products）同 trade protectionism 剛好相反。</div>
+        </div>        <div class="qa-item" id="ex9-q6">
+          <div class="q"><strong><span class="qnum">6</span>Q6：</strong> A manager attempting to decide what decision will result in the individual&#x27;s best long-term interests, is engaged in the _____ approach. <span class="zh">經理嘗試決定哪一個決定會帶來個人最佳的長遠利益，他正在運用＿＿＿＿＿方法。</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> justice <span class="zh">公正</span></li>
+            <li><span class="letter">B.</span> utilitarian <span class="zh">功利主義</span></li>
+            <li class="correct"><span class="letter">C.</span> ✅ individual <span class="zh">個人</span></li>
+            <li><span class="letter">D.</span> moral-rights <span class="zh">道德權利</span></li>
+            <li><span class="letter">E.</span> environmental <span class="zh">環境</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>C. individual（個人方法）</div>
+          <div class="explain"><strong>💡 解釋：</strong>L11 四種處理道德困境的方法：Utilitarian – for the greatest good for the greatest number of people；Individual – for the individual’s best long-term interest, which ultimately are in everyone’s self-interest；Moral-rights – respect for the fundamental rights of human beings；Justice – respect for impartial standards of fairness and equity。關鍵字「individual’s best long-term interests」。</div>
+        </div>        <div class="qa-item" id="ex9-q7">
+          <div class="q"><strong><span class="qnum">7</span>Q7：</strong> Standards of right and wrong that influence behavior is known as: <span class="zh">影響行為的是非標準稱為：</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> Value system <span class="zh">價值體系</span></li>
+            <li class="correct"><span class="letter">B.</span> ✅ Ethics <span class="zh">道德／倫理</span></li>
+            <li><span class="letter">C.</span> Morals <span class="zh">道德觀念</span></li>
+            <li><span class="letter">D.</span> Values <span class="zh">價值觀</span></li>
+            <li><span class="letter">E.</span> Ethical behavior <span class="zh">道德行為</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>B. Ethics（道德／倫理）</div>
+          <div class="explain"><strong>💡 解釋：</strong>L11 原文：Ethics are the standards of right and wrong that influence behavior。同 Q4 比較：Values 係「underlying beliefs and attitudes」，Ethics 係「standards of right and wrong」。</div>
+        </div>        <div class="qa-item" id="ex9-q8">
+          <div class="q"><strong><span class="qnum">8</span>Q8：</strong> Unemployment rates are relevant to _____________ forces in an organization&#x27;s general environment. <span class="zh">失業率與組織一般環境中的＿＿＿＿＿＿＿＿＿力量有關。</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li class="correct"><span class="letter">A.</span> ✅ economic <span class="zh">經濟</span></li>
+            <li><span class="letter">B.</span> political-legal <span class="zh">政治法律</span></li>
+            <li><span class="letter">C.</span> technological <span class="zh">科技</span></li>
+            <li><span class="letter">D.</span> demographic <span class="zh">人口</span></li>
+            <li><span class="letter">E.</span> sociocultural <span class="zh">社會文化</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>A. economic（經濟力量）</div>
+          <div class="explain"><strong>💡 解釋：</strong>L11：Economic forces consist of the general economic conditions and trends – unemployment, inflation, interest rates, economic growth。</div>
+        </div>        <div class="qa-item" id="ex9-q9">
+          <div class="q"><strong><span class="qnum">9</span>Q9：</strong> One reason NOT given in the lectures for why companies expand internationally is: <span class="zh">講義中沒有列出的公司向國際擴展的原因是：</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li class="correct"><span class="letter">A.</span> ✅ more diverse employees <span class="zh">更多元化的員工</span></li>
+            <li><span class="letter">B.</span> avoiding tariffs and quotas <span class="zh">避開關稅和配額</span></li>
+            <li><span class="letter">C.</span> opportunities to enter new markets <span class="zh">進入新市場的機會</span></li>
+            <li><span class="letter">D.</span> greater access to capital <span class="zh">更容易取得資本</span></li>
+            <li><span class="letter">E.</span> more or better quality suppliers <span class="zh">更多或更優質的供應商</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>A. more diverse employees（更多元化的員工）</div>
+          <div class="explain"><strong>💡 解釋：</strong>L12「Why Companies Expand Internationally?」列咗五個原因：Availability of supplies（→ E）；New markets（→ C）；Lower labor costs；Access to finance capital（→ D）；Avoidance of tariffs & import quotas（→ B）。冇提員工多元化，所以答案係 A。留意題目有 NOT。</div>
+        </div>      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Exercise 10 ============ -->
+<section class="chapter" id="ex10">
+  <h2><span class="num">10</span>Exercise #10 <span class="zh" style="font-size:.95rem;font-weight:400;">規劃 Planning</span> <span class="score inferred-score">18 題 · 講義推斷答案</span></h2>
+  <div class="example">
+    <div class="head">涵蓋範圍：Lecture #13 Planning <span class="tag">Attempt review 冇顯示答案</span></div>
+    <div class="body">
+      <div class="qa-list">
+        <div class="qa-item" id="ex10-q1">
+          <div class="q"><strong><span class="qnum">1</span>Q1：</strong> <span class="zh">（拖拉填空題）</span> <span class="marks">Marked out of 3.00</span></div>
+          <div class="bank"><strong>詞語庫 Word bank：</strong> <span class="chip">Engineering<span class="zh">工程</span></span> <span class="chip">Entrepreneurial<span class="zh">創業</span></span> <span class="chip">Administrative<span class="zh">行政</span></span></div>
+
+          <div class="cloze">
+            <p><span class="blank">Engineering<span class="zh">工程</span></span> – producing and delivering the products.<br> <span class="zh">＿＿＿－生產及交付產品。</span></p>
+            <p><span class="blank">Administrative<span class="zh">行政</span></span> – establishing roles, relationships, and organizational processes.<br> <span class="zh">＿＿－建立角色、關係和組織流程。</span></p>
+            <p><span class="blank">Entrepreneurial<span class="zh">創業</span></span> – selecting and adjusting products and markets.<br> <span class="zh">＿＿－選擇及調整產品和市場。</span></p>
+          </div>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>producing and delivering the products → Engineering；establishing roles, relationships, and organizational processes → Administrative；selecting and adjusting products and markets → Entrepreneurial。</div>
+          <div class="explain"><strong>💡 解釋：</strong>L13 The Adaptive Cycle：企業不斷循環處理三種業務問題－Entrepreneurial（selecting and adjusting products and markets）、Engineering（producing and delivering the products）、Administrative（establishing roles, relationships, and organizational processes）。</div>
+        </div>        <div class="qa-item" id="ex10-q2">
+          <div class="q"><strong><span class="qnum">2</span>Q2：</strong> <span class="zh">（拖拉填空題；[___] 代表原題的空格）</span> <span class="marks">Marked out of 6.00</span></div>
+          <div class="bank"><strong>詞語庫 Word bank：</strong> <span class="chip">availability bias<span class="zh">可得性偏差</span></span> <span class="chip">sunk cost bias<span class="zh">沉沒成本偏差</span></span> <span class="chip">adjustment bias<span class="zh">調整偏差</span></span> <span class="chip">confirmation bias<span class="zh">確認偏差</span></span> <span class="chip">escalation of commitment<span class="zh">承諾升級</span></span> <span class="chip">representativeness bias<span class="zh">代表性偏差</span></span></div>
+          <div class="tablewrap"><table class="match">
+            <tr><th>句子 Sentence</th><th>空格答案 Answer（講義推斷）</th></tr>
+            <tr><td><strong>When managers use only information that is readily available from memory to make judgments, an [___] exists.</strong> <span class="zh">當經理只利用記憶中容易取得的資訊來作出判斷時，就存在＿＿＿。</span></td><td><span class="m-ans">🔷 availability bias</span> <span class="zh">可得性偏差</span></td></tr>
+            <tr><td><strong>When people seek information to support their point of view and discount data that do not, a [___] exists.</strong> <span class="zh">當人們尋找支持自己觀點的資訊，並忽略不支持的資料時，就存在＿＿＿。</span></td><td><span class="m-ans">🔷 confirmation bias</span> <span class="zh">確認偏差</span></td></tr>
+            <tr><td><strong>A [___] refers to the tendency to generalize from a small sample or a single event.</strong> <span class="zh">＿＿＿是指從少量樣本或單一事件作出概括的傾向。</span></td><td><span class="m-ans">🔷 representativeness bias</span> <span class="zh">代表性偏差</span></td></tr>
+            <tr><td><strong>When managers add up all the money already spent on a project and conclude it is too costly to simply abandon it, [___] exists.</strong> <span class="zh">當經理把項目已花費的所有金錢加起來，認為成本太高而不能輕易放棄時，就存在＿＿＿。</span></td><td><span class="m-ans">🔷 sunk cost bias</span> <span class="zh">沉沒成本偏差</span></td></tr>
+            <tr><td><strong>The tendency to make decisions based on an initial figure is [___].</strong> <span class="zh">根據最初的數字作出決定的傾向是＿＿＿。</span></td><td><span class="m-ans">🔷 adjustment bias</span> <span class="zh">調整偏差</span></td></tr>
+            <tr><td><strong>The [___] occurs when decision makers increase their commitment to a project despite negative information about it.</strong> <span class="zh">當決策者即使收到關於項目的負面資訊，仍增加對項目的投入時，就出現＿＿＿。</span></td><td><span class="m-ans">🔷 escalation of commitment</span> <span class="zh">承諾升級</span></td></tr>
+          </table></div>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>availability bias；confirmation bias；representativeness bias；sunk cost bias；adjustment bias；escalation of commitment。</div>
+          <div class="explain"><strong>💡 解釋：</strong>L13「Common Decision-Making Biases」六句同題目逐字一樣。易混淆：sunk cost bias 係「已經使咗嘅錢，唔捨得放棄」；escalation of commitment 係「見到負面資訊仍然加碼投入」；availability bias 係「用記憶中容易諗起嘅資訊」；representativeness bias 係「以小樣本或單一事件推斷全部」。</div>
+        </div>        <div class="qa-item" id="ex10-q3">
+          <div class="q"><strong><span class="qnum">3</span>Q3：</strong> Which of the following is NOT a benefit of planning? <span class="zh">以下哪一項不是規劃的好處？</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> Helps you check on your progress <span class="zh">幫助你檢查進度</span></li>
+            <li><span class="letter">B.</span> Helps you cope with uncertainty <span class="zh">幫助你應付不確定性</span></li>
+            <li><span class="letter">C.</span> Helps you think ahead <span class="zh">幫助你預先思考</span></li>
+            <li><span class="letter">D.</span> Helps you coordinate activities <span class="zh">幫助你協調各項活動</span></li>
+            <li class="correct"><span class="letter">E.</span> 🔶 Helps you compare your results to a standard <span class="zh">幫助你將結果與標準比較</span></li>
+          </ul>
+          <div class="answer inferred uncertain"><strong>🔶 講義推斷答案（非 Moodle 官方答案）· 不確定：</strong>E. Helps you compare your results to a standard</div>
+          <div class="explain"><strong>💡 解釋：</strong>L13 冇列出「planning 的好處」清單，所以屬推斷。「將結果同標準比較」係 controlling 嘅工作（L10：Controlling – You monitor performance, compare it with goals, and take corrective action），而 B 對應 L13 標題「Planning: Coping with Uncertainty」。留意題目有 NOT。</div>
+        </div>        <div class="qa-item" id="ex10-q4">
+          <div class="q"><strong><span class="qnum">4</span>Q4：</strong> Which of the following would be associated with operational planning? <span class="zh">以下哪一項與營運規劃有關？</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li class="correct"><span class="letter">A.</span> ✅ Direct daily tasks of non managerial personnel <span class="zh">指揮非管理人員的日常工作</span></li>
+            <li><span class="letter">B.</span> Managers pay attention to the environment outside of the organization. <span class="zh">經理關注組織以外的環境。</span></li>
+            <li><span class="letter">C.</span> Make decisions without clearly defined procedures <span class="zh">在沒有明確程序下作決定</span></li>
+            <li><span class="letter">D.</span> Decisions about the overall direction of the organization <span class="zh">關於組織整體方向的決定</span></li>
+            <li><span class="letter">E.</span> Implement policies and plans of top management. <span class="zh">執行高層管理的政策和計劃。</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>A. Direct daily tasks of non managerial personnel</div>
+          <div class="explain"><strong>💡 解釋：</strong>L13：Operational planning – First-line managers determine how to accomplish specific tasks with available resources within the next 1-52 weeks；L10：First-line managers – make short-term operating decisions, directing the daily tasks of nonmanagerial personnel。D 係 top managers（strategic planning），E 係 middle managers。</div>
+        </div>        <div class="qa-item" id="ex10-q5">
+          <div class="q"><strong><span class="qnum">5</span>Q5：</strong> The constant feedback loop designed to ensure plans stay headed in the right direction is called the: <span class="zh">為確保計劃朝正確方向前進而設計的持續回饋循環稱為：</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li class="correct"><span class="letter">A.</span> ✅ planning/control cycle <span class="zh">規劃／控制循環</span></li>
+            <li><span class="letter">B.</span> control/planning system <span class="zh">控制／規劃系統</span></li>
+            <li><span class="letter">C.</span> Means-end chain <span class="zh">手段－目的鏈</span></li>
+            <li><span class="letter">D.</span> Both A and B but not C <span class="zh">A 和 B 兩者，但不包括 C</span></li>
+            <li><span class="letter">E.</span> None of the above <span class="zh">以上皆非</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>A. planning/control cycle（規劃／控制循環）</div>
+          <div class="explain"><strong>💡 解釋：</strong>L13 The Planning/Control Cycle：Make the plan → Carry out the plan → Control the direction by comparing results with the plan → Control the direction by taking corrective action。</div>
+        </div>        <div class="qa-item" id="ex10-q6">
+          <div class="q"><strong><span class="qnum">6</span>Q6：</strong> Project planning is most often followed by: <span class="zh">項目規劃之後最常接著的是：</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li class="correct"><span class="letter">A.</span> 🔶 Project management <span class="zh">項目管理</span></li>
+            <li><span class="letter">B.</span> Task management <span class="zh">任務管理</span></li>
+            <li><span class="letter">C.</span> Project maintenance <span class="zh">項目維護</span></li>
+            <li><span class="letter">D.</span> Activities management <span class="zh">活動管理</span></li>
+            <li><span class="letter">E.</span> None of the above <span class="zh">以上皆非</span></li>
+          </ul>
+          <div class="answer inferred uncertain"><strong>🔶 講義推斷答案（非 Moodle 官方答案）· 不確定：</strong>A. Project management（項目管理）</div>
+          <div class="explain"><strong>💡 解釋：</strong>L13–L16 講義冇直接講呢點，屬推斷。L13 只提到 Project 係 single-use plan（比 programme 範圍細）。一般理解係：先做 project planning，之後就係 project management（執行同管理項目），所以較可能係 A，但唔肯定。</div>
+        </div>        <div class="qa-item" id="ex10-q7">
+          <div class="q"><strong><span class="qnum">7</span>Q7：</strong> An organization that keeps costs and prices low in targeting a narrow market is pursing a strategy of: <span class="zh">一家以狹窄市場為目標、保持低成本和低價格的組織，正在採用的策略是：</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> Cost leadership <span class="zh">成本領先</span></li>
+            <li><span class="letter">B.</span> Focused differentiation <span class="zh">聚焦差異化</span></li>
+            <li><span class="letter">C.</span> Differentiation <span class="zh">差異化</span></li>
+            <li class="correct"><span class="letter">D.</span> ✅ Cost focus <span class="zh">成本聚焦</span></li>
+            <li><span class="letter">E.</span> Retrenchment <span class="zh">緊縮</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>D. Cost focus（成本聚焦）</div>
+          <div class="explain"><strong>💡 解釋：</strong>L13 Porter 四種競爭策略：Cost-leadership＝低成本＋wide market；Cost-focus＝keep the costs of a product below those of competitors and to target a narrow market。關鍵字「low costs」＋「narrow market」＝ Cost focus。</div>
+        </div>        <div class="qa-item" id="ex10-q8">
+          <div class="q"><strong><span class="qnum">8</span>Q8：</strong> Generic strategies include: <span class="zh">通用策略包括：</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> Growth, stability, retrenchment <span class="zh">成長、穩定、緊縮</span></li>
+            <li><span class="letter">B.</span> SWOT <span class="zh">SWOT 分析</span></li>
+            <li><span class="letter">C.</span> Introduction, growth, maturity, decline <span class="zh">導入、成長、成熟、衰退</span></li>
+            <li><span class="letter">D.</span> Prospector, defender, analyzer, reactor <span class="zh">探勘者、防禦者、分析者、反應者</span></li>
+            <li class="correct"><span class="letter">E.</span> ✅ Cost leadership, differentiation, cost focus, focused differentiation <span class="zh">成本領先、差異化、成本聚焦、聚焦差異化</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>E. Cost leadership, differentiation, cost focus, focused differentiation</div>
+          <div class="explain"><strong>💡 解釋：</strong>Porter’s Four Competitive Strategies（L13）又叫 generic strategies（通用策略）。D 係 Miles and Snow 嘅 four basic strategy types；A 似 grand strategies（但 grand strategies 係 growth, stability, defensive）。</div>
+        </div>        <div class="qa-item" id="ex10-q9">
+          <div class="q"><strong><span class="qnum">9</span>Q9：</strong> The benefit of the single-product company is: <span class="zh">單一產品公司的好處是：</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> no need for management <span class="zh">不需要管理</span></li>
+            <li><span class="letter">B.</span> multi-channel <span class="zh">多渠道</span></li>
+            <li><span class="letter">C.</span> diversification <span class="zh">多元化</span></li>
+            <li class="correct"><span class="letter">D.</span> ✅ focus <span class="zh">專注</span></li>
+            <li><span class="letter">E.</span> differentiation <span class="zh">差異化</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>D. focus（專注）</div>
+          <div class="explain"><strong>💡 解釋：</strong>L13：Single-product strategy – company makes and sells only one product within its market；Benefit: focus；Risk: vulnerability。</div>
+        </div>        <div class="qa-item" id="ex10-q10">
+          <div class="q"><strong><span class="qnum">10</span>Q10：</strong> A good strategic plan contains all but one of the following. Which one? <span class="zh">一個好的策略計劃包含以下各項，但其中一項除外。是哪一項？</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> SMART goals <span class="zh">SMART 目標</span></li>
+            <li><span class="letter">B.</span> How goals will be achieved <span class="zh">如何達成目標</span></li>
+            <li><span class="letter">C.</span> The organization&#x27;s general goals <span class="zh">組織的總體目標</span></li>
+            <li><span class="letter">D.</span> Profit and growth goals <span class="zh">利潤與成長目標</span></li>
+            <li class="correct"><span class="letter">E.</span> 🔶 Corrective action <span class="zh">糾正行動</span></li>
+          </ul>
+          <div class="answer inferred uncertain"><strong>🔶 講義推斷答案（非 Moodle 官方答案）· 不確定：</strong>E. Corrective action（糾正行動）</div>
+          <div class="explain"><strong>💡 解釋：</strong>L13 冇列出「good strategic plan 包含咩」，屬推斷。L13：Strategic planning determines not only the organization’s long-term goals, but also the ways the organization should achieve them（→ B、C）。Corrective action 係 controlling 嘅步驟（L16 control process 第 4 步），唔係計劃本身嘅內容，所以較可能係 E。留意「all but one」即係揀例外。</div>
+        </div>        <div class="qa-item" id="ex10-q11">
+          <div class="q"><strong><span class="qnum">11</span>Q11：</strong> The &quot;grand strategies&quot; are: <span class="zh">「總體策略」是：</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> Cost-leadership, differentiation, cost focus, focused differentiation <span class="zh">成本領先、差異化、成本聚焦、聚焦差異化</span></li>
+            <li><span class="letter">B.</span> Defender, prospector, analyzer, reactor <span class="zh">防禦者、探勘者、分析者、反應者</span></li>
+            <li><span class="letter">C.</span> &quot;SWOT&quot; <span class="zh">SWOT</span></li>
+            <li><span class="letter">D.</span> Introduction, growth, maturity, decline <span class="zh">導入、成長、成熟、衰退</span></li>
+            <li class="correct"><span class="letter">E.</span> ✅ Growth, stability, defensive <span class="zh">成長、穩定、防禦</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>E. Growth, stability, defensive</div>
+          <div class="explain"><strong>💡 解釋：</strong>L13 Common Grand Strategies：Growth strategy、Stability、Defensive。留意 A 係 Porter 競爭策略，B 係 Miles and Snow 基本策略類型。</div>
+        </div>        <div class="qa-item" id="ex10-q12">
+          <div class="q"><strong><span class="qnum">12</span>Q12：</strong> When analyzing the &quot;O&quot; in SWOT analysis, a manager might be assessing: <span class="zh">在分析 SWOT 中的「O」時，經理可能正在評估：</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> High service levels <span class="zh">高服務水平</span></li>
+            <li><span class="letter">B.</span> Absenteeism among employees <span class="zh">員工缺勤</span></li>
+            <li><span class="letter">C.</span> Good financial position <span class="zh">良好的財務狀況</span></li>
+            <li class="correct"><span class="letter">D.</span> ✅ Competitors&#x27; actions <span class="zh">競爭者的行動</span></li>
+            <li><span class="letter">E.</span> Good morale among workers <span class="zh">員工士氣良好</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>D. Competitors' actions（競爭者的行動）</div>
+          <div class="explain"><strong>💡 解釋：</strong>SWOT：Strengths / Weaknesses 係內部因素；Opportunities / Threats 係外部環境因素（L13）。A、C、E 係內部優勢，B 係內部弱點；只有 D 競爭者行動屬外部。</div>
+        </div>        <div class="qa-item" id="ex10-q13">
+          <div class="q"><strong><span class="qnum">13</span>Q13：</strong> Karen has just completed an assessment that indicates that her employees lack technological expertise for a new product line. She has engaged in analysis of her firm&#x27;s: <span class="zh">Karen 剛完成一項評估，顯示她的員工缺乏新產品線所需的技術專業知識。她所分析的是公司的：</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> Opportunities <span class="zh">機會</span></li>
+            <li class="correct"><span class="letter">B.</span> ✅ Weaknesses <span class="zh">弱點</span></li>
+            <li><span class="letter">C.</span> Threats <span class="zh">威脅</span></li>
+            <li><span class="letter">D.</span> Strengths <span class="zh">優勢</span></li>
+            <li><span class="letter">E.</span> Structure <span class="zh">結構</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>B. Weaknesses（弱點）</div>
+          <div class="explain"><strong>💡 解釋：</strong>員工缺乏技術係公司內部嘅負面因素，屬 Weaknesses（L13：drawbacks that hinder an organization in executing strategies）。</div>
+        </div>        <div class="qa-item" id="ex10-q14">
+          <div class="q"><strong><span class="qnum">14</span>Q14：</strong> Bad planning usually results from all of these except: <span class="zh">不良規劃通常源於以下各項，但其中一項除外：</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> information overload. <span class="zh">資訊超載。</span></li>
+            <li><span class="letter">B.</span> ineffective group dynamics. <span class="zh">無效的群體互動。</span></li>
+            <li class="correct"><span class="letter">C.</span> 🔶 lack of competition in the industry. <span class="zh">行業缺乏競爭。</span></li>
+            <li><span class="letter">D.</span> faulty assumptions about the future. <span class="zh">對未來的錯誤假設。</span></li>
+            <li><span class="letter">E.</span> poor assessment of an organization&#x27;s capabilities. <span class="zh">對組織能力的評估不佳。</span></li>
+          </ul>
+          <div class="answer inferred uncertain"><strong>🔶 講義推斷答案（非 Moodle 官方答案）· 不確定：</strong>C. lack of competition in the industry.（行業缺乏競爭）</div>
+          <div class="explain"><strong>💡 解釋：</strong>L13 冇列出「bad planning 的原因」，屬推斷。A、B、D、E 都係規劃過程本身嘅問題；「行業缺乏競爭」係外部環境狀況，唔係規劃出錯嘅原因，所以較可能係例外 C。</div>
+        </div>        <div class="qa-item" id="ex10-q15">
+          <div class="q"><strong><span class="qnum">15</span>Q15：</strong> Which of the following is a question that should NOT be answered by a company&#x27;s mission statement? <span class="zh">以下哪一條問題不應由公司的使命宣言回答？</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li class="correct"><span class="letter">A.</span> 🔶 Does it clarify purpose and direction? <span class="zh">它是否清楚說明目的和方向？</span></li>
+            <li><span class="letter">B.</span> What is our attitude toward our employees? <span class="zh">我們對員工的態度是甚麼？</span></li>
+            <li><span class="letter">C.</span> Who are our customers? <span class="zh">我們的顧客是誰？</span></li>
+            <li><span class="letter">D.</span> In what geographical areas do we compete? <span class="zh">我們在哪些地理區域競爭？</span></li>
+            <li><span class="letter">E.</span> What is our basic technology? <span class="zh">我們的基本技術是甚麼？</span></li>
+          </ul>
+          <div class="answer inferred uncertain"><strong>🔶 講義推斷答案（非 Moodle 官方答案）· 不確定：</strong>A. Does it clarify purpose and direction?</div>
+          <div class="explain"><strong>💡 解釋：</strong>B–E 都係使命宣言要回答嘅內容問題（關於公司本身）；A 係問「使命宣言寫得好唔好」，係評價使命宣言嘅問題，唔係使命宣言本身要回答嘅問題。L13：Mission statement – “Why we are here?” It expresses the purpose of the organization。屬推斷。</div>
+        </div>        <div class="qa-item" id="ex10-q16">
+          <div class="q"><strong><span class="qnum">16</span>Q16：</strong> Which of the following is not a step in the rational decision making model? <span class="zh">以下哪一項不是理性決策模型的步驟？</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li class="correct"><span class="letter">A.</span> ✅ Evaluate the chosen solutions ability to take advantage of an opportunity <span class="zh">評估所選方案把握機會的能力</span></li>
+            <li><span class="letter">B.</span> Evaluate alternatives and select a solution <span class="zh">評估各個替代方案並選擇一個方案</span></li>
+            <li><span class="letter">C.</span> Implement and evaluate the solution chosen <span class="zh">執行並評估所選方案</span></li>
+            <li><span class="letter">D.</span> Think up alternative solutions <span class="zh">構思替代方案</span></li>
+            <li><span class="letter">E.</span> Identify the problem or opportunity <span class="zh">找出問題或機會</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>A. Evaluate the chosen solutions ability to take advantage of an opportunity</div>
+          <div class="explain"><strong>💡 解釋：</strong>L13 理性決策模型四步：Stage 1 Identify the problem or opportunity → Stage 2 Think up alternative solutions → Stage 3 Evaluate alternatives & select a solution → Stage 4 Implement & evaluate the solution chosen。A 唔喺入面。</div>
+        </div>        <div class="qa-item" id="ex10-q17">
+          <div class="q"><strong><span class="qnum">17</span>Q17：</strong> The advantages of group decision making include the following, except: <span class="zh">群體決策的優點包括以下各項，但其中一項除外：</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> Deeper commitment to the decision <span class="zh">對決策有更深的承諾</span></li>
+            <li><span class="letter">B.</span> Intellectual stimulation <span class="zh">智力激發</span></li>
+            <li><span class="letter">C.</span> Better understanding of decision rationale <span class="zh">更了解決策的理據</span></li>
+            <li><span class="letter">D.</span> Greater pool of knowledge <span class="zh">更大的知識庫</span></li>
+            <li class="correct"><span class="letter">E.</span> ✅ Satisficing <span class="zh">滿意即可（滿足化）</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>E. Satisficing（滿意即可）</div>
+          <div class="explain"><strong>💡 解釋：</strong>L13 Group Decision Making－Advantages：Greater pool of knowledge、Different perspectives、Intellectual stimulation、Better understanding of decision rationale、Deeper commitment to the decision。Satisficing 列喺 Disadvantages。</div>
+        </div>        <div class="qa-item" id="ex10-q18">
+          <div class="q"><strong><span class="qnum">18</span>Q18：</strong> The disadvantages of group decision making include the following, except: <span class="zh">群體決策的缺點包括以下各項，但其中一項除外：</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> Goal displacement <span class="zh">目標置換</span></li>
+            <li class="correct"><span class="letter">B.</span> ✅ Different perspectives <span class="zh">不同的觀點</span></li>
+            <li><span class="letter">C.</span> Satisficing <span class="zh">滿意即可（滿足化）</span></li>
+            <li><span class="letter">D.</span> Groupthink <span class="zh">群體思維</span></li>
+            <li><span class="letter">E.</span> A few people dominate or intimidate <span class="zh">少數人支配或恐嚇他人</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>B. Different perspectives（不同的觀點）</div>
+          <div class="explain"><strong>💡 解釋：</strong>L13 Disadvantages：A few people dominate or intimidate、Satisficing、Goal displacement、Groupthink。Different perspectives 係優點，所以係例外。</div>
+        </div>      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Exercise 11 ============ -->
+<section class="chapter" id="ex11">
+  <h2><span class="num">11</span>Exercise #11 <span class="zh" style="font-size:.95rem;font-weight:400;">組織、領導與控制</span> <span class="score inferred-score">20 題 · 講義推斷答案</span></h2>
+  <div class="example">
+    <div class="head">涵蓋範圍：Lecture #14 Organizing、#15 Leading、#16 Controlling（Q20 屬 #10 Management Theory） <span class="tag">Attempt review 冇顯示答案</span></div>
+    <div class="body">
+      <div class="qa-list">
+        <div class="qa-item" id="ex11-q1">
+          <div class="q"><strong><span class="qnum">1</span>Q1：</strong> The obligation you have to perform the tasks assigned to you is called ____________. <span class="zh">你履行被指派任務的義務稱為＿＿＿＿＿＿＿＿。</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> Authority <span class="zh">權力／職權</span></li>
+            <li class="correct"><span class="letter">B.</span> ✅ Responsibility <span class="zh">責任</span></li>
+            <li><span class="letter">C.</span> Delegation <span class="zh">授權</span></li>
+            <li><span class="letter">D.</span> Accountability <span class="zh">問責</span></li>
+            <li><span class="letter">E.</span> Position power <span class="zh">職位權力</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>B. Responsibility（責任）</div>
+          <div class="explain"><strong>💡 解釋：</strong>L14：Responsibility – obligation you have to perform the tasks assigned to you。分辨：Authority＝管理職位本身擁有、可作決定及運用資源的權利；Accountability＝經理必須向上級報告並解釋工作結果；Delegation＝將管理權力與責任分配給較低層的過程。</div>
+        </div>        <div class="qa-item" id="ex11-q2">
+          <div class="q"><strong><span class="qnum">2</span>Q2：</strong> In a mechanistic organization, <span class="zh">在機械式組織中，</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> Informal communication <span class="zh">溝通是非正式的</span></li>
+            <li><span class="letter">B.</span> Authority is decentralized <span class="zh">權力是分散的</span></li>
+            <li class="correct"><span class="letter">C.</span> ✅ Tasks and rules are clearly specified <span class="zh">任務和規則有明確規定</span></li>
+            <li><span class="letter">D.</span> Employees are loosely supervised <span class="zh">員工受到寬鬆監督</span></li>
+            <li><span class="letter">E.</span> Many teams and task forces <span class="zh">有很多團隊和專案小組</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>C. Tasks and rules are clearly specified</div>
+          <div class="explain"><strong>💡 解釋：</strong>L14 Mechanistic：Centralized hierarchy of authority、Many rules and procedures、Specialized tasks、Formalized communication、Few teams or task forces、Narrow span of control。A、B、E 都係 organic organization 嘅特徵。</div>
+        </div>        <div class="qa-item" id="ex11-q3">
+          <div class="q"><strong><span class="qnum">3</span>Q3：</strong> An organization&#x27;s _________ is a control mechanism for making sure the right people do the right things at the right time. <span class="zh">組織的＿＿＿＿＿是一種控制機制，確保適當的人在適當的時間做適當的事。</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> Span of control <span class="zh">控制幅度</span></li>
+            <li><span class="letter">B.</span> Decentralization of authority <span class="zh">權力分散</span></li>
+            <li><span class="letter">C.</span> Division of labor <span class="zh">分工</span></li>
+            <li><span class="letter">D.</span> Strategic plan <span class="zh">策略計劃</span></li>
+            <li class="correct"><span class="letter">E.</span> ✅ Chain of command <span class="zh">指揮鏈</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>E. Chain of command（指揮鏈）</div>
+          <div class="explain"><strong>💡 解釋：</strong>L14 原文：Hierarchy of authority (or chain of command) – control mechanism for making sure the right people do the right things at the right time。</div>
+        </div>        <div class="qa-item" id="ex11-q4">
+          <div class="q"><strong><span class="qnum">4</span>Q4：</strong> In giving feedback to a subordinate, a manager should: <span class="zh">經理向下屬提供回饋時，應該：</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> Deliver feedback through a one-way communication process <span class="zh">透過單向溝通過程傳達回饋</span></li>
+            <li><span class="letter">B.</span> Avoid giving negative feedback <span class="zh">避免給予負面回饋</span></li>
+            <li><span class="letter">C.</span> Communicate her general impression of the subordinate <span class="zh">傳達她對下屬的一般印象</span></li>
+            <li><span class="letter">D.</span> Save giving feedback for annual or semi-annual formal appraisals <span class="zh">把回饋留待每年或每半年的正式考核才給予</span></li>
+            <li class="correct"><span class="letter">E.</span> 🔶 Keep &quot;diaries&quot; about specific incidents of subordinates&#x27; performance <span class="zh">就下屬表現的具體事件記錄「日誌」</span></li>
+          </ul>
+          <div class="answer inferred uncertain"><strong>🔶 講義推斷答案（非 Moodle 官方答案）· 不確定：</strong>E. Keep "diaries" about specific incidents of subordinates' performance</div>
+          <div class="explain"><strong>💡 解釋：</strong>L14 只講到 formal appraisal 同 informal appraisal（Effective Performance Feedback），冇提「diaries」，屬推斷。其他選項都係明顯唔好嘅做法（單向溝通、迴避負面回饋、只講一般印象、拖延回饋），所以較可能係 E：記錄具體事件，回饋先會具體。</div>
+        </div>        <div class="qa-item" id="ex11-q5">
+          <div class="q"><strong><span class="qnum">5</span>Q5：</strong> The type of interview that is most likely to cause managers problems because of its potential for bias and questionable legality is the: <span class="zh">最可能因潛在偏見和合法性受質疑而令經理遇到問題的面試類型是：</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> Realistic job preview <span class="zh">實際工作預覽</span></li>
+            <li><span class="letter">B.</span> Behavioral description interview <span class="zh">行為描述面試</span></li>
+            <li class="correct"><span class="letter">C.</span> ✅ Unstructured interview <span class="zh">非結構化面試</span></li>
+            <li><span class="letter">D.</span> Performance interview <span class="zh">表現面試</span></li>
+            <li><span class="letter">E.</span> Situational interview <span class="zh">情境面試</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>C. Unstructured interview（非結構化面試）</div>
+          <div class="explain"><strong>💡 解釋：</strong>L14：Unstructured interview – no fixed set of questions and no systematic scoring procedure；Structured interview – 每個申請人都問相同問題，並同標準答案比較。冇固定問題同評分，所以最易有偏見。</div>
+        </div>        <div class="qa-item" id="ex11-q6">
+          <div class="q"><strong><span class="qnum">6</span>Q6：</strong> Pat and Dale are both managers at ABC Company. Pat wants to decorate the office in light blue, and Dale wants to decorate in tan. This issue is important to Pat, but not to Dale. Dale should adopt a(an) ________ conflict-handling style. <span class="zh">Pat 和 Dale 都是 ABC 公司的經理。Pat 想把辦公室裝飾成淺藍色，Dale 想裝飾成棕褐色。這個問題對 Pat 很重要，但對 Dale 不重要。Dale 應採用＿＿＿＿衝突處理風格。</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">a.</span> collaborating <span class="zh">合作</span></li>
+            <li><span class="letter">b.</span> avoiding <span class="zh">迴避</span></li>
+            <li class="correct"><span class="letter">c.</span> ✅ accommodating <span class="zh">遷就</span></li>
+            <li><span class="letter">d.</span> compromising <span class="zh">妥協</span></li>
+            <li><span class="letter">e.</span> forcing <span class="zh">強制</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>c. accommodating（遷就）</div>
+          <div class="explain"><strong>💡 解釋：</strong>L15 五種衝突處理風格：Avoiding、Accommodating – “Let’s do it your way”、Forcing、Compromising、Collaborating。件事對自己唔重要、對對方重要，就順應對方，即 accommodating。</div>
+        </div>        <div class="qa-item" id="ex11-q7">
+          <div class="q"><strong><span class="qnum">7</span>Q7：</strong> The power that managers have that results from their formal positions within organizations is called ________ power. <span class="zh">經理因其在組織內的正式職位而擁有的權力稱為＿＿＿＿權力。</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">a.</span> punishment <span class="zh">懲罰</span></li>
+            <li><span class="letter">b.</span> reward <span class="zh">獎賞</span></li>
+            <li><span class="letter">c.</span> referent <span class="zh">參照</span></li>
+            <li class="correct"><span class="letter">d.</span> ✅ legitimate <span class="zh">合法／法定</span></li>
+            <li><span class="letter">e.</span> expert <span class="zh">專家</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>d. legitimate power（合法權力）</div>
+          <div class="explain"><strong>💡 解釋：</strong>L15：Legitimate power – results from managers’ formal positions within the organization。</div>
+        </div>        <div class="qa-item" id="ex11-q8">
+          <div class="q"><strong><span class="qnum">8</span>Q8：</strong> The influence tactic that tries to convince someone by using reason, logic, or facts is <span class="zh">嘗試以理由、邏輯或事實說服他人的影響策略是</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">a.</span> consultation. <span class="zh">徵詢。</span></li>
+            <li><span class="letter">b.</span> ingratiating tactics. <span class="zh">討好策略。</span></li>
+            <li class="correct"><span class="letter">c.</span> ✅ rational persuasion. <span class="zh">理性說服。</span></li>
+            <li><span class="letter">d.</span> inspirational appeals. <span class="zh">感性訴求。</span></li>
+            <li><span class="letter">e.</span> personal appeals. <span class="zh">私人情誼訴求。</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>c. rational persuasion（理性說服）</div>
+          <div class="explain"><strong>💡 解釋：</strong>L15：Rational persuasion – convincing someone by using logic, reason, or facts。</div>
+        </div>        <div class="qa-item" id="ex11-q9">
+          <div class="q"><strong><span class="qnum">9</span>Q9：</strong> The process by which a company compares its performance with that of high-performing organizations is called: <span class="zh">公司將自身表現與高績效組織的表現作比較的過程稱為：</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> Outsourcing <span class="zh">外包</span></li>
+            <li class="correct"><span class="letter">B.</span> ✅ Benchmarking <span class="zh">標竿比較</span></li>
+            <li><span class="letter">C.</span> Statistical process control <span class="zh">統計過程控制</span></li>
+            <li><span class="letter">D.</span> Continuous improvement <span class="zh">持續改進</span></li>
+            <li><span class="letter">E.</span> Feedforward control <span class="zh">前饋控制</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>B. Benchmarking（標竿比較）</div>
+          <div class="explain"><strong>💡 解釋：</strong>L16 講義冇出現 benchmarking 一詞，屬按定義推斷：「同高績效組織比較表現」就係標竿比較。</div>
+        </div>        <div class="qa-item" id="ex11-q10">
+          <div class="q"><strong><span class="qnum">10</span>Q10：</strong> Examples of barrier to control success include the following, except: <span class="zh">控制成功的障礙包括以下各項，但其中一項除外：</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li class="correct"><span class="letter">A.</span> ✅ High employee participation <span class="zh">員工高度參與</span></li>
+            <li><span class="letter">B.</span> Overemphasis on one instead of multiple approaches <span class="zh">過分強調單一而非多種方法</span></li>
+            <li><span class="letter">C.</span> Overemphasis on paperwork <span class="zh">過分強調文書工作</span></li>
+            <li><span class="letter">D.</span> Overemphasis on means instead of ends <span class="zh">過分強調手段而非目的</span></li>
+            <li><span class="letter">E.</span> Too much control <span class="zh">控制過多</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>A. High employee participation（員工高度參與）</div>
+          <div class="explain"><strong>💡 解釋：</strong>L16 Barriers to Control Success：Too much control、Too little employee participation、Overemphasis on means instead of ends、Overemphasis on paperwork、Overemphasis on one instead of multiple approaches。障礙係「參與太少」，所以「高度參與」係例外。</div>
+        </div>        <div class="qa-item" id="ex11-q11">
+          <div class="q"><strong><span class="qnum">11</span>Q11：</strong> Gambling casinos require their dealers to have licenses, observe them using closed circuit TV, and require detailed reports at the end of each shift. These organizations have overcome the barrier of: <span class="zh">賭場要求荷官持有執照、用閉路電視監察他們，並要求每更結束時提交詳細報告。這些組織克服了哪一種障礙：</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> Overemphasis on paperwork <span class="zh">過分強調文書工作</span></li>
+            <li class="correct"><span class="letter">B.</span> ✅ Overemphasis on one instead of multiple approaches <span class="zh">過分強調單一而非多種方法</span></li>
+            <li><span class="letter">C.</span> Too much control <span class="zh">控制過多</span></li>
+            <li><span class="letter">D.</span> Overemphasis on means instead of ends <span class="zh">過分強調手段而非目的</span></li>
+            <li><span class="letter">E.</span> Too little participation <span class="zh">參與太少</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>B. Overemphasis on one instead of multiple approaches</div>
+          <div class="explain"><strong>💡 解釋：</strong>賭場同時用三種方法控制（執照、閉路電視、報告），即係用 multiple approaches，所以克服咗「過分強調單一方法」。屬按 L16 障礙清單推斷。</div>
+        </div>        <div class="qa-item" id="ex11-q12">
+          <div class="q"><strong><span class="qnum">12</span>Q12：</strong> Standards are best measured when they can be made qualitative. <span class="zh">當標準可以定為定性時，最能衡量標準。</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> TRUE <span class="zh">對</span></li>
+            <li class="correct"><span class="letter">B.</span> ✅ FALSE <span class="zh">錯</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>B. FALSE</div>
+          <div class="explain"><strong>💡 解釋：</strong>L16：performance standard is the desired performance level for a given goal – best measured when they can be made quantifiable（量化），唔係 qualitative（定性）。所以 FALSE。</div>
+        </div>        <div class="qa-item" id="ex11-q13">
+          <div class="q"><strong><span class="qnum">13</span>Q13：</strong> Bureaucratic organizations are more likely to try to exert too much control. <span class="zh">官僚式組織較可能試圖施加過多控制。</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> FALSE <span class="zh">錯</span></li>
+            <li class="correct"><span class="letter">B.</span> ✅ TRUE <span class="zh">對</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>B. TRUE</div>
+          <div class="explain"><strong>💡 解釋：</strong>官僚式組織規則多、層級嚴（L10 Weber、L14 mechanistic），較易出現「too much control」（L16 障礙之一）。講義冇直接一句，屬推斷。留意選項：A 係 FALSE，B 係 TRUE。</div>
+        </div>        <div class="qa-item" id="ex11-q14">
+          <div class="q"><strong><span class="qnum">14</span>Q14：</strong> The purpose of controlling is to make sure that performance meets objectives. <span class="zh">控制的目的是確保績效符合目標。</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> FALSE <span class="zh">錯</span></li>
+            <li class="correct"><span class="letter">B.</span> ✅ TRUE <span class="zh">對</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>B. TRUE</div>
+          <div class="explain"><strong>💡 解釋：</strong>L16：Control – monitoring performance, comparing it with goals, and taking corrective action as needed；圖中 Controlling → For effective performance。</div>
+        </div>        <div class="qa-item" id="ex11-q15">
+          <div class="q"><strong><span class="qnum">15</span>Q15：</strong> Strategic control is monitoring performance to insure that day-to-day goals are being met and taking corrective action when needed. <span class="zh">策略控制是監察績效，以確保日常目標得以達成，並在需要時採取糾正行動。</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li class="correct"><span class="letter">A.</span> ✅ FALSE <span class="zh">錯</span></li>
+            <li><span class="letter">B.</span> TRUE <span class="zh">對</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>A. FALSE</div>
+          <div class="explain"><strong>💡 解釋：</strong>L16：Strategic control – monitoring performance to ensure that strategic plans are being implemented；「day-to-day goals（日常目標）」係 Operational control 嘅定義。句子將兩者撈亂，所以 FALSE。</div>
+        </div>        <div class="qa-item" id="ex11-q16">
+          <div class="q"><strong><span class="qnum">16</span>Q16：</strong> Control systems can reduce labor costs but cannot increase product delivery cycles. <span class="zh">控制系統可以降低勞動成本，但不能增加產品交付週期。</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> TRUE <span class="zh">對</span></li>
+            <li><span class="letter">B.</span> FALSE <span class="zh">錯</span></li>
+          </ul>
+          <div class="answer inferred uncertain"><strong>🔶 講義推斷答案（非 Moodle 官方答案）· 不確定：</strong>無法確定。句子意思含糊：「increase product delivery cycles」字面係「延長交付週期」（通常係壞事），但亦可能想講「加快交付」。L16 只講控制可以 reduce costs, increase productivity（Why Is Control Needed?），冇講交付週期，所以唔作肯定判斷。</div>
+          <div class="explain"><strong>💡 解釋：</strong>呢句可能係題庫句子出錯或漏字。溫習時記住：控制有助降低成本、提高生產力；至於呢句本身係 TRUE 定 FALSE，講義判斷唔到。</div>
+        </div>        <div class="qa-item" id="ex11-q17">
+          <div class="q"><strong><span class="qnum">17</span>Q17：</strong> Which of the following is an example of an informational resource control? <span class="zh">以下哪一項是資訊資源控制的例子？</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> Performance evaluation <span class="zh">績效評估</span></li>
+            <li class="correct"><span class="letter">B.</span> 🔶 Inventory management system <span class="zh">存貨管理系統</span></li>
+            <li><span class="letter">C.</span> Accounts receivable data <span class="zh">應收帳款資料</span></li>
+            <li><span class="letter">D.</span> Employee job satisfaction survey <span class="zh">員工工作滿意度調查</span></li>
+            <li><span class="letter">E.</span> Production schedule <span class="zh">生產排程</span></li>
+          </ul>
+          <div class="answer inferred uncertain"><strong>🔶 講義推斷答案（非 Moodle 官方答案）· 不確定：</strong>B. Inventory management system（存貨管理系統）</div>
+          <div class="explain"><strong>💡 解釋：</strong>L16 Six Areas of Control：Informational（information resources）。存貨管理系統屬資訊系統，所以較可能係 B；但 C 應收帳款資料同 E 生產排程都同資訊有關（C 偏財務、E 偏實體／生產），講義冇舉例，所以有少少不確定。A、D 屬人力資源控制。</div>
+        </div>        <div class="qa-item" id="ex11-q18">
+          <div class="q"><strong><span class="qnum">18</span>Q18：</strong> Which of the following is the most bureaucratic organization? <span class="zh">以下哪一個是最官僚式的組織？</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> Levi Strauss <span class="zh">Levi Strauss</span></li>
+            <li><span class="letter">B.</span> Southwest Airlines <span class="zh">西南航空</span></li>
+            <li><span class="letter">C.</span> General Electric <span class="zh">通用電氣</span></li>
+            <li class="correct"><span class="letter">D.</span> ✅ U.S. Army <span class="zh">美國陸軍</span></li>
+            <li><span class="letter">E.</span> Ritz Carlton <span class="zh">麗思卡爾頓</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>D. U.S. Army（美國陸軍）</div>
+          <div class="explain"><strong>💡 解釋：</strong>軍隊層級分明、規則嚴格，最接近官僚式組織。講義冇列出呢啲公司作比較，屬推斷。</div>
+        </div>        <div class="qa-item" id="ex11-q19">
+          <div class="q"><strong><span class="qnum">19</span>Q19：</strong> A _____ control style uses rules, regulations, and authority to elicit employee compliance. <span class="zh">＿＿＿＿＿控制風格利用規則、規章和權威來使員工遵從。</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> Decentralized <span class="zh">分散式</span></li>
+            <li class="correct"><span class="letter">B.</span> ✅ Bureaucratic <span class="zh">官僚式</span></li>
+            <li><span class="letter">C.</span> Clan <span class="zh">部族式</span></li>
+            <li><span class="letter">D.</span> Market <span class="zh">市場式</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>B. Bureaucratic（官僚式）</div>
+          <div class="explain"><strong>💡 解釋：</strong>靠規則、規章同權威令人遵從，就係官僚式控制。L16 冇直接定義三種控制風格，屬推斷。</div>
+        </div>        <div class="qa-item" id="ex11-q20">
+          <div class="q"><strong><span class="qnum">20</span>Q20：</strong> Which of the following is NOT a challenge a manager will deal with in the 21st century? <span class="zh">以下哪一項不是經理在 21 世紀要面對的挑戰？</span> <span class="marks">Marked out of 1.00</span></div>
+          <ul class="opts">
+            <li><span class="letter">A.</span> Competitive advantage <span class="zh">競爭優勢</span></li>
+            <li><span class="letter">B.</span> Ethical standards <span class="zh">道德標準</span></li>
+            <li class="correct"><span class="letter">C.</span> ✅ Leadership vacuum <span class="zh">領導真空</span></li>
+            <li><span class="letter">D.</span> Globalization <span class="zh">全球化</span></li>
+            <li><span class="letter">E.</span> Diversity <span class="zh">多元化</span></li>
+          </ul>
+          <div class="answer inferred"><strong>🔷 講義推斷答案（非 Moodle 官方答案）：</strong>C. Leadership vacuum（領導真空）</div>
+          <div class="explain"><strong>💡 解釋：</strong>L10 The Management Challenges：competitive advantage、diversity、globalization、information technology、ethical standards、sustainability、your own happiness & life goals。冇「leadership vacuum」，所以答案係 C。</div>
+        </div>      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Case: Not Everything Goes as We Think It Will ============ -->
+<section class="chapter" id="ne">
+  <h2><span class="num">C1</span>Exercise - Not Everything Goes as We Think It Will <span class="score">10/10 · 100%</span></h2>
+  <div class="example">
+    <div class="head">個案 Case（Lecture #13 Planning 相關） <span class="tag important">Moodle 官方答案</span></div>
+    <div class="body">
+      <div class="case">
+        <h3>Information</h3>
+            <p><strong>Case: <em>Not Everything Goes as We Think It Will</em></strong><br><span class="zh">個案：<em>事情並非總如我們所想</em></span></p>
+            <p>In December 2012, the Executive Management Committee of the Foolproof Wood Stove Company made a recommendation to the President that the employee cafeteria be air-conditioned The Committee’s recommendation was based on the fact that the temperature in the foundry and the other production area was often over 38 degrees Celsius, and, because company profits for the fiscal year had been good, the Committee felt that the employees were entitled to share in the profits. The air-conditioned cafeteria would represent management’s appreciation of the employees’ good work.<br><span class="zh">2012 年 12 月，Foolproof 柴爐公司的行政管理委員會向總裁建議為員工飯堂安裝空調。委員會的建議是基於鑄造廠及其他生產區的溫度經常超過攝氏 38 度；而且由於公司該財政年度的利潤理想，委員會認為員工有權分享利潤。有空調的飯堂將代表管理層對員工良好工作的讚賞。</span></p>
+            <p>At the end of the following year, the Executive Management Committee held a meeting and reviewed the company’s operation for the past year. Again, profits were high, labor productivity had been good, and labor turnover had been low. The Committee unanimously agreed that the employees deserved additional recognition for their work, and the group considered how to show management’s appreciation. Since the company cafeteria had been air-conditioned during the past year on the recommendation of the Committee, the Chairman and other members wondered if this sort of action was appreciated by the employees. In the course of discussion, the Chairman asked the Personnel Director to send a questionnaire to a sample of fifty employees and obtain their reaction to the air-conditioned cafeteria. The Committee agreed to meet again in two weeks and hear a report from the Personnel Director.<br><span class="zh">翌年年底，行政管理委員會開會檢討公司過去一年的營運。利潤再次很高，勞動生產力良好，員工流失率亦低。委員會一致同意員工的工作值得更多肯定，並考慮如何表達管理層的讚賞。由於公司飯堂在過去一年按委員會的建議安裝了空調，主席及其他成員想知道員工是否欣賞這類做法。討論期間，主席請人事總監向五十名員工的樣本發出問卷，了解他們對空調飯堂的反應。委員會同意兩星期後再開會，聽取人事總監的報告。</span></p>
+            <p>The Personnel Director mailed a simple form to fifty employees and asked for the following information: “Please state your reaction to the air-conditioned cafeteria.” Of the fifty forms mailed, forty-six were returned. The answers could be classified generally as follows:<br><span class="zh">人事總監向五十名員工寄出一份簡單表格，要求提供以下資料：「請說明你對空調飯堂的反應。」寄出的五十份表格中，收回四十六份。答案大致可分類如下：</span></p>
+            <div class="tablewrap"><table>
+              <tr><th>Reaction <span class="zh">反應</span></th><th>Total Number <span class="zh">總人數</span></th></tr>
+              <tr><td>“I didn’t know it was air-conditioned.” <span class="zh">「我不知道飯堂有空調。」</span></td><td>16</td></tr>
+              <tr><td>“I never eat there.” <span class="zh">「我從不在那裏吃飯。」</span></td><td>8</td></tr>
+              <tr><td>“I wish the entire plant were air-conditioned.” <span class="zh">「我希望整個廠房都有空調。」</span></td><td>8</td></tr>
+              <tr><td>“If management could spend money like that, they should pay us more.” <span class="zh">「如果管理層可以這樣花錢，他們應該給我們加薪。」</span></td><td>6</td></tr>
+              <tr><td>“That is a cafeteria for management people.” <span class="zh">「那是管理層人員的飯堂。」</span></td><td>4</td></tr>
+              <tr><td>“It’s ok.” <span class="zh">「還可以。」</span></td><td>2</td></tr>
+              <tr><td>Miscellaneous comments <span class="zh">其他意見</span></td><td>2</td></tr>
+            </table></div>
+      </div>
+      <div class="qa-list">
+        <div class="qa-item" id="ne-q1">
+          <div class="q"><strong><span class="qnum">1</span>Q1：</strong> Do the results of the survey indicate that the employees are ungrateful about the air-conditioning in the cafeteria? <span class="zh">調查結果是否顯示員工對飯堂的空調不知感恩？</span> <span class="marks">Mark 1.00 out of 1.00 · Correct</span></div>
+          <ul class="opts">
+            <li><span class="letter"></span> True <span class="zh">是</span></li>
+            <li class="correct"><span class="letter"></span> ✅ False <span class="zh">否</span> <span class="yourpick">（你的答案 Your answer ✔）</span></li>
+          </ul>
+          <div class="answer official"><strong>✔ Moodle 官方答案：</strong>False</div>
+          <div class="feedback"><strong>Moodle 回饋 Feedback：</strong>
+            <ul>
+              <li>Based on the results of the survey, employees are not ungrateful about the air-conditioning. It seems that most of the employees make no use of the cafeteria. <span class="zh">根據調查結果，員工並非對空調不知感恩。看來大部分員工都沒有使用飯堂。</span></li>
+              <li>If they are really ungrateful, why again, profits were high, labor productivity had been good, and labor turnover had been low? <span class="zh">如果他們真的不知感恩，為何利潤再次很高、勞動生產力良好、員工流失率又低？</span></li>
+              <li>There is only a small rate of employees complained. <span class="zh">只有少數員工有抱怨。</span></li>
+            </ul>
+            <p>The correct answer is 'False'.</p>
+          </div>
+          <div class="explain"><strong>💡 解釋：</strong>陷阱：睇落員工反應冷淡，但原因係大部分人唔知有空調或者唔用飯堂，唔等於唔識感恩。</div>
+        </div>        <div class="qa-item" id="ne-q2">
+          <div class="q"><strong><span class="qnum">2</span>Q2：</strong> Were the reasons management wanted to air-condition the cafeteria very good ones? <span class="zh">管理層想為飯堂安裝空調的理由是否很好？</span> <span class="marks">Mark 1.00 out of 1.00 · Correct</span></div>
+          <ul class="opts">
+            <li class="correct"><span class="letter"></span> ✅ True <span class="zh">是</span> <span class="yourpick">（你的答案 Your answer ✔）</span></li>
+            <li><span class="letter"></span> False <span class="zh">否</span></li>
+          </ul>
+          <div class="answer official"><strong>✔ Moodle 官方答案：</strong>True</div>
+          <div class="feedback"><strong>Moodle 回饋 Feedback：</strong>
+            <ul>
+              <li>The main reason was good: The air-conditioned cafeteria would represent management’s appreciation of the employees’ good work. <span class="zh">主要理由是好的：有空調的飯堂代表管理層對員工良好工作的讚賞。</span></li>
+              <li>They would like to have a more comfortable and more pleasant Making the environment more pleasant because reducing temperature is not possiblet is hot is a secondary issue, not really the main reason. <span class="zh">他們想令環境更舒適、更愉快；因為降低溫度並不可行（原文如此），天氣熱只是次要問題，並非真正的主要理由。</span></li>
+              <li>They want to motivate their employees. However, the reward chosen was not good. <span class="zh">他們想激勵員工。不過，所選擇的獎勵並不好。</span></li>
+            </ul>
+            <p>The correct answer is 'True'.</p>
+          </div>
+          <div class="explain"><strong>💡 解釋：</strong>留意：動機（表達讚賞、激勵員工）係好嘅，但揀錯咗獎勵方式，而且冇事先了解員工需要。所以「理由」係好，但「做法」有問題。</div>
+        </div>        <div class="qa-item" id="ne-q3">
+          <div class="q"><strong><span class="qnum">3</span>Q3：</strong> Based upon the survey results, what should have been done by management in terms of planning? <span class="zh">根據調查結果，管理層在規劃方面本應做些甚麼？（文字作答題）</span> <span class="marks">Not graded</span></div>
+          <div class="myanswer"><strong>📝 你的作答 Your response（Attempt review 原文）：</strong>
+            <p><strong>Ask the workers first</strong> <span class="zh">先詢問員工</span><br>Management did not ask employees what they wanted. They should ask workers about their needs before spending money. <span class="zh">管理層沒有詢問員工想要甚麼。他們應在花錢之前先詢問員工的需要。</span></p>
+            <p><strong>Understand the real problem</strong> <span class="zh">了解真正的問題</span><br>The foundry was very hot (over 38 degrees Celsius). Employees wanted air-conditioning in the whole plant, not just the cafeteria. Management should look at the working conditions in the whole factory. <span class="zh">鑄造廠非常熱（超過攝氏 38 度）。員工想整個廠房都有空調，而不只是飯堂。管理層應審視整個工廠的工作環境。</span></p>
+            <p><strong>Communicate clearly</strong> <span class="zh">清楚溝通</span><br>Many workers did not know the cafeteria had air-conditioning, or they thought it was only for managers. Management should tell employees about new changes clearly. <span class="zh">很多工人不知道飯堂有空調，或以為飯堂只供經理使用。管理層應清楚告知員工新的改變。</span></p>
+            <p><strong>Check the results</strong> <span class="zh">檢查結果</span><br>Management should check if employees actually use the cafeteria before choosing to upgrade it. <span class="zh">管理層應在決定改善飯堂之前，先檢查員工是否真的使用飯堂。</span></p>
+          </div>
+          <div class="feedback"><strong>Moodle 回饋／建議答案 Suggested answer（原文）：</strong>
+            <p>Management's main mistake was poor planning and poor understanding of employee needs before investing in the reward. <span class="zh">管理層的主要錯誤是在投資於獎勵之前規劃不善，以及不了解員工的需要。</span></p>
+            <p><strong>What Management Missed?</strong> <span class="zh">管理層忽略了甚麼？</span></p>
+            <ul>
+              <li>They assumed that air-conditioning the cafeteria would be seen as a reward. The survey results show that many employees would have preferred other benefits, such as higher pay or better working conditions in the production areas. <span class="zh">他們假設為飯堂裝空調會被視為獎勵。調查結果顯示，很多員工寧願要其他福利，例如加薪或改善生產區的工作環境。</span></li>
+              <li>They did not analyze employee usage of the cafeteria before installing the air conditioning. They addressed the wrong problem, they believe that a comfortable place for breaks and meals would be appreciated rather than identifying other benefits or rewards. <span class="zh">他們在安裝空調前沒有分析員工使用飯堂的情況。他們處理了錯誤的問題：他們以為一個舒適的休息和用餐地方會受歡迎，而沒有找出其他福利或獎勵。</span></li>
+              <li>They failed to communicate the purpose of the reward. Employees were unaware that the improvement was intended as recognition for their good performance. Moreover, many of them even know about the air conditioning in the cafeteria. A reward has little motivational value if employees do not know it exists or why it was provided. <span class="zh">他們沒有傳達獎勵的目的。員工不知道這項改善是為了肯定他們的良好表現。而且，很多員工甚至（不）知道飯堂有空調（原文如此）。如果員工不知道獎勵存在或為何提供，獎勵的激勵作用就很小。</span></li>
+              <li>They did not involve employees in the decision-making process. With employee participation, they could know preferred forms of recognition, such as: wage increases, performance bonuses, and so on. Therefore, employee input would have increased acceptance and appreciation of the initiative. <span class="zh">他們沒有讓員工參與決策過程。有員工參與，他們就能知道員工偏好的肯定方式，例如加薪、績效獎金等。因此，員工的意見本可提高對這項措施的接受度和欣賞程度。</span></li>
+            </ul>
+            <p><strong>Planning Lesson</strong> <span class="zh">規劃的啟示</span></p>
+            <p>Before implementing an employee-benefit program, management should, among other things: <span class="zh">在推行員工福利計劃之前，管理層應該（其中包括）：</span></p>
+            <ul>
+              <li>Identify employee needs through surveys, interviews, or focus groups. <span class="zh">透過問卷、訪談或焦點小組了解員工需要。</span></li>
+              <li>Analyze how employees use existing facilities. <span class="zh">分析員工如何使用現有設施。</span></li>
+              <li>Evaluate alternative rewards and their impact. <span class="zh">評估其他獎勵方案及其影響。</span></li>
+              <li>Communicate clearly why a benefit is being provided. <span class="zh">清楚說明為何提供某項福利。</span></li>
+              <li>Ensure the reward aligns with employees' priorities. <span class="zh">確保獎勵符合員工的優先考慮。</span></li>
+            </ul>
+            <p>The key planning failure was that management designed a reward based on its own assumptions rather than on employee needs and preferences. Because many employees did not use the cafeteria, did not know about the air-conditioning, or would have preferred higher pay or improved working conditions, the investment failed to achieve its intended goal of increasing employee appreciation and motivation. <span class="zh">關鍵的規劃失敗在於：管理層根據自己的假設，而不是根據員工的需要和偏好來設計獎勵。由於很多員工不用飯堂、不知道有空調，或寧願加薪或改善工作環境，這項投資未能達致提高員工感激和激勵的原定目標。</span></p>
+          </div>
+        </div>        <div class="qa-item" id="ne-q4">
+          <div class="q"><strong><span class="qnum">4</span>Q4：</strong> How much did you agree with the suggested answers? <span class="zh">你有多同意建議的答案？</span> <span class="marks">Mark 8.00 out of 8.00 · Correct</span></div>
+          <ul class="opts">
+            <li class="correct"><span class="letter">a.</span> ✅ I agree more than disagree with the suggested solution. <span class="zh">我對建議的解決方案同意多於不同意。</span></li>
+            <li class="correct"><span class="letter">b.</span> ✅ I agree with the suggested solutions. <span class="zh">我同意建議的解決方案。</span> <span class="yourpick">（你的答案 Your answer ✔）</span></li>
+            <li class="correct"><span class="letter">c.</span> ✅ I disagree with the suggested solutions. <span class="zh">我不同意建議的解決方案。</span></li>
+            <li class="correct"><span class="letter">d.</span> ✅ I disagree more than agree with the suggested solution. <span class="zh">我對建議的解決方案不同意多於同意。</span></li>
+          </ul>
+          <div class="answer official"><strong>✔ Moodle 官方答案：</strong>四個選項全部都列為正確答案（I agree with the suggested solutions., I agree more than disagree with the suggested solution., I disagree more than agree with the suggested solution., I disagree with the suggested solutions.）</div>
+          <div class="feedback"><strong>Moodle 回饋 Feedback：</strong>
+            <p>Your answer is correct. <span class="zh">你的答案正確。</span><br>This is a way to know how you are feeling about the case study. <span class="zh">這是了解你對這個個案研究感受的一種方式。</span></p>
+            <p>The correct answers are:<br>I agree with the suggested solutions.,<br>I agree more than disagree with the suggested solution.,<br>I disagree more than agree with the suggested solution.,<br>I disagree with the suggested solutions.</p>
+          </div>
+        </div>      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Case: JetBlue Airways ============ -->
+<section class="chapter" id="jb">
+  <h2><span class="num">C2</span>Exercise - JetBlue Airways <span class="score">4/5 · 80%</span></h2>
+  <div class="example">
+    <div class="head">個案 Case（Lecture #13 Planning：Grand strategy、SWOT） <span class="tag important">Moodle 官方答案</span></div>
+    <div class="body">
+      <div class="case">
+        <h3>Information</h3>
+            <p>David Neeleman, founder and CEO of JetBlue Airways discusses the debut of his airline with Matt Lauer of the Today Show. The odds are against the survival of any start-up airline. After all, no airline founded since 1996 has endured, and there have been only a few survivors within the last 25 years. So what makes JetBlue different? According to Neeleman, several factors set JetBlue apart. In addition to Neeleman’s extensive experience in the airline industry, JetBlue is heavily capitalized. With the extensive capital raised, JetBlue was able to purchase new, technologically advanced planes to operate. The firm has a well-formulated strategic plan prepared by a talented group of top managers. From a passenger’s perspective, planes have a wider cabin, wider leather seats, more overhead cargo room, and access to 24 channels of Direct TV for each and every passenger.<br><span class="zh">JetBlue 航空的創辦人兼行政總裁 David Neeleman 與《Today Show》的 Matt Lauer 討論他的航空公司的首次亮相。任何新成立的航空公司能夠生存的機會都不大。畢竟，1996 年以來成立的航空公司沒有一家能持續經營，而過去 25 年內也只有少數倖存者。那麼 JetBlue 有何不同？據 Neeleman 所說，有幾個因素令 JetBlue 與眾不同。除了 Neeleman 在航空業的豐富經驗外，JetBlue 的資本非常雄厚。憑藉籌集到的大量資本，JetBlue 能夠購買全新、技術先進的飛機營運。公司有一份由一群有才華的高層經理擬定、周詳的策略計劃。從乘客的角度來看，飛機的機艙更寬闊、皮革座椅更寬、頭頂行李空間更大，而且每位乘客都可以收看 24 個 Direct TV 頻道。</span></p>
+            <p>JetBlue’s pricing strategy incorporates a price range that is narrower than those of its competitors. While matching competitors for advanced purchases, the most expensive JetBlue price will be $159. According to CEO Neeleman, “people will always be able to call JetBlue and get a low fare.” For the next several years, the company plans to add a new plane to its fleet every five weeks, until they cover 30 cities throughout the United States.<br><span class="zh">JetBlue 的定價策略包含一個比競爭對手更窄的價格範圍。雖然提前購票的價格與競爭對手相同，但 JetBlue 最貴的票價是 159 美元。據行政總裁 Neeleman 所說：「人們隨時都可以致電 JetBlue 並獲得低票價。」在未來幾年，公司計劃每五星期為機隊增加一架新飛機，直至覆蓋全美 30 個城市。</span></p>
+            <p>Travel expert Peter Greenburg thinks JetBlue has several advantages over most new airlines. They are capitalized at $130 million and already have 82 planes on order. Unlike most other start-ups, JetBlue is not flying out of a “fortress hub” of a major carrier or based in a location where flying space is already heavily controlled. Instead, JetBlue is based at JFK Airport in New York, where there is considerable flexibility for flight allocations. (JFK is slot-controlled only between 3 p.m. and 8 p.m.). Finally, JetBlue is aiming for airports that are either under-served or totally ignored by the major airlines. Greenburg believes these factors give JetBlue a head start over other new carriers.<br><span class="zh">旅遊專家 Peter Greenburg 認為 JetBlue 比大多數新航空公司有幾個優勢。他們的資本額為 1.3 億美元，並已訂購 82 架飛機。與大多數其他新公司不同，JetBlue 並非從大型航空公司的「堡壘樞紐」起飛，也不是設於飛行空間已被嚴格控制的地點。相反，JetBlue 以紐約甘迺迪機場（JFK）為基地，那裏在航班分配上有相當大的彈性。（JFK 只在下午 3 時至晚上 8 時之間實行時段管制。）最後，JetBlue 瞄準大型航空公司服務不足或完全忽略的機場。Greenburg 相信這些因素令 JetBlue 比其他新航空公司佔先。</span></p>
+            <p>Even with the most technologically advanced planes in the air, luxurious leather seats, and Direct TV, CEO Neeleman believes that its employees will set Jet Blue apart from competitors. The goal is to hire the best people, train them well, and “bring humanity back to air travel.” While the planes are nice, it’s the people that make the difference.<br><span class="zh">即使擁有空中技術最先進的飛機、豪華皮革座椅和 Direct TV，行政總裁 Neeleman 仍相信員工才會令 Jet Blue 有別於競爭對手。目標是聘請最優秀的人才、好好培訓他們，並「把人性帶回航空旅行」。飛機雖然很好，但真正帶來分別的是人。</span></p>
+      </div>
+      <div class="qa-list">
+        <div class="qa-item" id="jb-q1">
+          <div class="q"><strong><span class="qnum">1</span>Q1：</strong> A grand strategy explains how the organisation’s mission is to be accomplished. Which one is evident in this case? <span class="zh">總體策略說明如何達成組織的使命。本個案顯示的是哪一種？</span> <span class="marks">Mark 1.00 out of 1.00 · Correct</span></div>
+          <ul class="opts">
+            <li class="correct"><span class="letter">a.</span> ✅ growth strategy <span class="zh">成長策略</span> <span class="yourpick">（你的答案 Your answer ✔）</span></li>
+            <li><span class="letter">b.</span> stability strategy <span class="zh">穩定策略</span></li>
+            <li><span class="letter">c.</span> defensive strategy <span class="zh">防禦策略</span></li>
+            <li><span class="letter">d.</span> none of the above <span class="zh">以上皆非</span></li>
+          </ul>
+          <div class="answer official"><strong>✔ Moodle 官方答案：</strong>growth strategy</div>
+          <div class="feedback"><strong>Moodle 回饋 Feedback：</strong>
+            <p>Your answer is correct.<br>The three common grand strategies include growth, stability, and defensive. A growth strategy involves expansion. A stability grand strategy involves little or no significant change. A defensive grand strategy involves reduction in the organization’s efforts. JetBlue is clearly utilizing a growth strategy as it seeks to expand operations.<br>The correct answer is:<br>growth strategy</p>
+            <p class="zh">三種常見的總體策略包括成長、穩定和防禦。成長策略涉及擴張。穩定總體策略涉及很少或沒有重大改變。防禦總體策略涉及減少組織的投入。JetBlue 明顯採用成長策略，因為它正尋求擴展業務。</p>
+          </div>
+        </div>        <div class="qa-item" id="jb-q2">
+          <div class="q"><strong><span class="qnum">2</span>Q2：</strong> The starting point in establishing a grand strategy is often a SWOT analysis. How would you analyze JetBlue Airways? <span class="zh">制定總體策略的起點往往是 SWOT 分析。你會如何分析 JetBlue 航空？（配對題）</span> <span class="marks">Mark 3.00 out of 4.00 · Partially correct</span></div>
+          <div class="tablewrap"><table class="match">
+            <tr><th>陳述 Statement</th><th>你的答案 Your answer</th><th>Moodle 官方答案 Official</th></tr>
+            <tr><td>The price range is narrower than those of it competitors. <span class="zh">價格範圍比競爭對手更窄。</span></td><td class="wrongpick-cell">✘ Strength <span class="zh">優勢</span>（答錯）</td><td class="correct">✅ Weakness <span class="zh">弱點</span></td></tr>
+            <tr><td>CEO has extensive experience in the airline industry. <span class="zh">行政總裁在航空業有豐富經驗。</span></td><td>✔ Strength <span class="zh">優勢</span></td><td class="correct">Strength <span class="zh">優勢</span></td></tr>
+            <tr><td>The competition from the fewer, but strong survivors. <span class="zh">來自數目較少但實力強大的倖存者的競爭。</span></td><td>✔ Threats <span class="zh">威脅</span></td><td class="correct">Threats <span class="zh">威脅</span></td></tr>
+            <tr><td>JetBlue is aiming for airports that are under-served or totally ignored by the major airlines. <span class="zh">JetBlue 瞄準大型航空公司服務不足或完全忽略的機場。</span></td><td>✔ Opportunities <span class="zh">機會</span></td><td class="correct">Opportunities <span class="zh">機會</span></td></tr>
+          </table></div>
+          <div class="wrong"><strong>❌ 你答錯的一項：</strong>「The price range is narrower than those of it competitors.」你揀咗 <strong>Strength</strong>，Moodle 官方答案係 <strong>Weakness</strong>。</div>
+          <div class="answer official"><strong>✔ Moodle 官方答案：</strong>The price range is narrower than those of it competitors. → Weakness；CEO has extensive experience in the airline industry. → Strength；The competition from the fewer, but strong survivors. → Threats；JetBlue is aiming for airports that are under-served or totally ignored by the major airlines. → Opportunities</div>
+          <div class="feedback"><strong>Moodle 回饋 Feedback（原文）：</strong>
+            <p>Your answer is partially correct.<br>You have correctly selected 3.</p>
+            <p><strong>Strengths</strong> - The internal positive aspects that are under control and upon which you may capitalize in planning. <span class="zh">優勢－在掌控之內、可在規劃時加以利用的內部正面因素。</span><br>
+            JetBlue Airways is heavily capitalized. <span class="zh">JetBlue 航空資本非常雄厚。</span><br>
+            CEO has extensive experience in the airline industry. <span class="zh">行政總裁在航空業有豐富經驗。</span><br>
+            JetBlue is not flying out of a “fortress hub” of a major carrier and not based in a location where flying space is heavily controlled. <span class="zh">JetBlue 並非從大型航空公司的「堡壘樞紐」起飛，也不是設於飛行空間被嚴格控制的地點。</span><br>
+            An efficient fleet of aircraft. <span class="zh">高效率的機隊。</span></p>
+            <p><strong>Weaknesses</strong> - The internal negative aspects that are under your control and that you may plan to improve. <span class="zh">弱點－在你掌控之內、可計劃改善的內部負面因素。</span><br>
+            The price range is narrower than those of its competitors. (However it matches competitors for advanced purchases, it could become a problem in future). <span class="zh">價格範圍比競爭對手更窄。（雖然提前購票價格與競爭對手相同，但將來可能成為問題。）</span></p>
+            <p><strong>Opportunities</strong> - The external positive conditions that you do not control but of which you can plan to take advantage. <span class="zh">機會－你不能控制、但可計劃加以利用的外部正面條件。</span><br>
+            JetBlue is aiming for airports that are under-served or totally ignored by the major airlines. <span class="zh">JetBlue 瞄準大型航空公司服務不足或完全忽略的機場。</span></p>
+            <p><strong>Threats</strong> - The negative external conditions that you do not control but the effect of which you may be able to lessen. <span class="zh">威脅－你不能控制、但可能減輕其影響的外部負面條件。</span><br>
+            The competition from the fewer, but strong survivors. <span class="zh">來自數目較少但實力強大的倖存者的競爭。</span></p>
+            <p>The correct answer is: The price range is narrower than those of it competitors. → Weakness, CEO has extensive experience in the airline industry. → Strength, The competition from the fewer, but strong survivors. → Threats, JetBlue is aiming for airports that are under-served or totally ignored by the major airlines. → Opportunities</p>
+          </div>
+          <div class="explain"><strong>💡 解釋：</strong>點解「價格範圍較窄」係 Weakness？雖然平價聽落係賣點，但 Moodle 官方回饋將佢歸類為內部負面因素：最高票價只係 $159，代表可以收取高價嘅空間有限，將來可能成為問題。判斷 SWOT 時，除咗分清內部（S/W）同外部（O/T），仲要睇佢對公司係正面定負面。</div>
+        </div>      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  CISC3028 Entrepreneurship · 期末 Exercises 中英對照 · 整理自 UM Moodle Attempt Review 及 Lecture #10–#16 · <a href="cisc3028/index.html">返回 CISC3028 主頁</a>
+</footer>
+
+</div>
+</div>
+<script>
+(function(){
+  var sidebar=document.getElementById('sidebar');
+  var toggle=document.getElementById('sidebarToggle');
+  var wrap=document.getElementById('pageWrap');
+  function isMobile(){return window.innerWidth<=860;}
+  function setState(hidden){
+    sidebar.classList.toggle('collapsed',hidden);
+    wrap.classList.toggle('full',hidden||isMobile());
+    try{localStorage.setItem('cisc3028_sidebar_hidden',hidden?'1':'0');}catch(e){}
+  }
+  var saved=null;
+  try{saved=localStorage.getItem('cisc3028_sidebar_hidden');}catch(e){}
+  setState(isMobile() ? (saved===null ? true : saved==='1') : saved==='1');
+  toggle.addEventListener('click',function(){
+    setState(!sidebar.classList.contains('collapsed'));
+  });
+  sidebar.addEventListener('click',function(e){
+    if(e.target.tagName==='A' && isMobile()){ setState(true); }
+  });
+  window.addEventListener('resize',function(){
+    wrap.classList.toggle('full', sidebar.classList.contains('collapsed') || isMobile());
+  });
+})();
+</script>
+</body>
+</html>

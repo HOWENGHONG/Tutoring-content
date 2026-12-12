@@ -165,6 +165,7 @@
 | --- | --- |
 | 期中溫習筆記（Ch1–9） | [開啟](https://howenghong.github.io/Tutoring-content/cisc3028/midterm_notes.html) |
 | Exercises 01–07 | [開啟](https://howenghong.github.io/Tutoring-content/cisc3028/exercises.html) |
+| 期末 Exercises 中英對照（Exercise #08–#11 + 兩個 Case） | [開啟](https://howenghong.github.io/Tutoring-content/cisc3028/final_exercises.html) |
 | Socrative 01–04 | [開啟](https://howenghong.github.io/Tutoring-content/cisc3028/socrative.html) |
 | Past Paper 詳解 | [開啟](https://howenghong.github.io/Tutoring-content/cisc3028/pastpaper.html) |
 | 1 小時考試速記 | [開啟](https://howenghong.github.io/Tutoring-content/cisc3028/hourreview.html) |
@@ -214,6 +215,7 @@ campusloop/         CampusLoop 示範
 
 | 日期 | 更新內容 |
 | --- | --- |
+| 2026 年 12 月 | 新增 CISC3028 期末 Exercises 中英對照（Exercise #08–#11、Not Everything Goes as We Think It Will、JetBlue Airways） |
 | 2026 年 12 月 | CISC3011 期末改成回報的卷面：Part A 十題不定項（每題 5 分）＋ Part B 四題筆試（12、12、13、13）。新增兩份模擬卷。舊的 20 題單選改標成補充練習。第 14 週仍不編造 |
 | 2026 年 12 月 | 新增 CISC3011 練習卷詳解（5 題、100 分，中英對照）。Q1–Q3 為 Lecture 1–6，Q4–Q5 為第 6 週之後。不是真題。Eigenfaces 標明不在已公布的第 7–13 週投影片 |
 | 2026 年 12 月 | 新增 CISC3011 期末（Week 7–14）：雙語筆記、生字表、1 小時速記、重點、兩份選擇題模擬。第 8 週只含 scale space part 1，壓縮用 lecture 11 part 2，第 14 週深度學習投影片未附。期中 Lecture 1–6 頁面保留 |
